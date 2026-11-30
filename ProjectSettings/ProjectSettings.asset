@@ -167,7 +167,7 @@ PlayerSettings:
   - {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   - {fileID: 11400000, guid: 3f5b5dff67a942289a9defa416b206f3, type: 2}
   - {fileID: 11400000, guid: de9a5d4ca90e000409e218c59562361c, type: 2}
-  - {fileID: 11400000, guid: 2efb45f7799fbb844aa6b31d2d28ec91, type: 2}
+  - {fileID: 11400000, guid: a1940a9a3894615419b797f2f7be58a7, type: 2}
   metroInputSource: 0
   wsaTransparentSwapchain: 0
   xboxOneDisableKinectGpuReservation: 1
