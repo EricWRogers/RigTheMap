@@ -7,9 +7,11 @@
       "generator": "Ninja",
       "binaryDir": "${sourceDir}/build/release",
       "cacheVariables": {
+        "CMAKE_C_COMPILER": "gcc",
+        "CMAKE_CXX_COMPILER": "g++",
         "CMAKE_BUILD_TYPE": "Release",
         "CANIS_ENABLE_EDITOR": "ON",
-        "CANIS_ENABLE_CSHARP": "ON",
+        "CANIS_ENABLE_CSHARP": "OFF",
         "CANIS_ENABLE_OPENXR": "OFF",
         "BUILD_TESTING": "OFF",
         "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
