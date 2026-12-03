@@ -210,7 +210,8 @@ void NetworkGame::Reset()
 {
     state = Simulation{};
     m_outgoing = m_inputSequence = m_revision = m_received = 0;
-    m_broadcast = m_assemblyAge = 0;
+    m_accumulator = 0;
+    m_assemblyAge = 0;
     m_tick = m_lastMotionTick = 0;
     m_motionRevision = 0;
     m_motionAssembly = {};
@@ -254,18 +255,30 @@ void NetworkGame::Send(const std::string &_action, const std::string &_payload)
     }
     m_pending.push_back({++m_outgoing, _action, _payload});
 }
-void NetworkGame::Update(float _dt)
+void NetworkGame::Update(float _deltaTime)
 {
-    if (net.IsOffline() || !IsFinite(_dt) || _dt <= 0 || _dt > .25f)
+    if (net.IsOffline() || !IsFinite(_deltaTime) || _deltaTime <= 0 || _deltaTime > .25f)
         return;
-    auto local = net.GetLocalClientId();
-    // IsConnected is mode != Offline, not the WELCOME handshake.
+    // Wait for WELCOME to assign a local client ID before starting the clock.
+    const auto local = net.GetLocalClientId();
     if (!local)
         return;
-    m_tick += _dt * PlayerMotion::tickRate;
+
+    constexpr double step = 1.0 / PlayerMotion::tickRate;
+    m_accumulator += _deltaTime;
+    while (m_accumulator >= step)
+    {
+        m_accumulator -= step;
+        Tick(static_cast<float>(step), local);
+    }
+}
+
+void NetworkGame::Tick(float _dt, std::uint32_t _local)
+{
+    ++m_tick;
     std::string ack;
     uint64_t acknowledged;
-    if (net.TryGetGameState(AckKey(local), ack) && Number(ack, acknowledged))
+    if (net.TryGetGameState(AckKey(_local), ack) && Number(ack, acknowledged))
         while (!m_pending.empty() && m_pending.front().sequence <= acknowledged)
             m_pending.pop_front();
     if (!m_pending.empty())
@@ -342,10 +355,19 @@ void NetworkGame::Update(float _dt)
                 continue;
             }
             last = seq;
+            auto &player = state.players.at(a.senderClientId);
+            // One transport poll can deliver several inputs before we simulate.
+            const bool alreadyBuffered = kind == "I" && m_inputAge[a.senderClientId] == 0;
+            const bool jump = alreadyBuffered && player.input.jump;
+            const bool fire = alreadyBuffered && player.input.fire;
             if (!state.Action(a.senderClientId, command, payload))
                 ++rejected;
-            else if (command == "input")
+            else if (kind == "I")
+            {
+                player.input.jump = player.input.jump || jump;
+                player.input.fire = player.input.fire || fire;
                 m_inputAge[a.senderClientId] = 0;
+            }
             if (kind == "R")
                 net.PublishGameState(AckKey(a.senderClientId), std::to_string(last));
         }
@@ -367,10 +389,10 @@ void NetworkGame::Update(float _dt)
             for (std::size_t i = 0; i < movement.size(); ++i)
                 net.PublishGameState(MotionKey(i), movement[i]);
 
-        m_broadcast -= _dt;
-        if (m_broadcast <= 0)
+        static_assert(PlayerMotion::tickRate % snapshotRate == 0);
+        constexpr int ticksPerSnapshot = PlayerMotion::tickRate / snapshotRate;
+        if ((m_motionRevision - 1) % ticksPerSnapshot == 0)
         {
-            m_broadcast = .05f;
             auto chunks = Wire::Pack(++m_revision, state.Snapshot());
             if (chunks.empty())
                 ++deliveryFailures;
@@ -434,6 +456,6 @@ void NetworkGame::Update(float _dt)
                 m_assemblyAge = 0;
             }
         }
-        UpdatePrediction(local, _dt);
+        UpdatePrediction(_local, _dt);
     }
 }

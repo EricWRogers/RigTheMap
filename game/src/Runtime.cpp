@@ -218,8 +218,6 @@ bool Runtime::PrepareScene()
         m_view.Controller()->SetFixedStep([this](float _step) {
             if (m_practice)
                 PracticeTick(_step);
-            else
-                m_game.Update(_step);
         });
         WireWorld();
         if (m_pendingPractice >= 0)
@@ -296,5 +294,6 @@ void Runtime::Update(float _dt)
             Send("return");
     }
     UpdatePlayer(id, _dt);
+    m_game.Update(_dt);
     DrawScreen(id, _dt);
 }

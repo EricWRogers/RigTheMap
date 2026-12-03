@@ -299,8 +299,13 @@ void surfaces()
     CHECK(std::abs(p.position.z + .0705f) < .0001f);
     p.position = {};
     p.surface = Surface::Slippery;
-    s.Tick(.1f);
-    CHECK(std::abs(p.position.z + (.47f * 2.2f * .989f + .47f * .05f)) < .0001f);
+    auto faster = s;
+    s.Tick(1.f / 60.f);
+    faster.Tick(1.f / 120.f);
+    faster.Tick(1.f / 120.f);
+    constexpr float planar = .47f / 6;
+    CHECK(std::abs(p.position.z + (planar * 2.2f * .989f + planar * .05f)) < .0001f);
+    CHECK(std::abs(faster.players.at(1).position.z - p.position.z) < .001f);
     p.surface = Surface::Bouncy;
     p.position = {};
     p.velocity = 0;
@@ -312,7 +317,9 @@ void surfaces()
     s.Tick(.01f);
     CHECK(p.health == 100);
     s.phase = Phase::Fight;
-    s.Tick(.01f);
+    s.Tick(1.f / 120.f);
+    CHECK(p.health == 99.5f);
+    s.Tick(1.f / 120.f);
     CHECK(p.health == 99);
     p.surface = Surface::Normal;
     p.knockback = {10, 0, 0};
@@ -594,7 +601,7 @@ void saturatingStats()
                 t.health = 1;
                 t.surface = Detail::Surface::Spikey;
             }
-            s.Tick(.01f);
+            s.Tick(1.f / 60.f);
             CHECK(t.health == 0);
             CHECK(t.deaths == expected(1) && t.points == expected(3));
             CHECK(a.kills == (cause == 0 ? expected(1) : initial));

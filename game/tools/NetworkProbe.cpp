@@ -37,8 +37,8 @@ int main(int argc, char **argv)
     int last = -1, reloadStage = 0, lastRound = 0;
     while (elapsed < 28)
     {
-        std::this_thread::sleep_for(std::chrono::milliseconds(16));
-        constexpr float dt = 1.f / 60;
+        constexpr float dt = 1.f / PlayerMotion::tickRate;
+        std::this_thread::sleep_for(std::chrono::duration<float>(dt));
         elapsed += dt;
         net.Update(dt);
         game.Update(dt);

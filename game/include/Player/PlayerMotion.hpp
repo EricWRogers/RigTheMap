@@ -19,13 +19,13 @@ struct PlayerPose
 class PlayerMotion
 {
   public:
-    static constexpr float tickRate = 60.f;
+    static constexpr int tickRate = 120;
 
     void Record(const Simulation &_match, double _tick);
     static std::string Snapshot(const Simulation &_match);
     bool Restore(std::string_view _snapshot, double _tick);
     void Advance(float _deltaTime);
-    PlayerPose Sample(const Player &_player, Phase _phase, int _round, bool _local) const;
+    PlayerPose Sample(const Player &_player, Phase _phase, int _round) const;
 
   private:
     struct SampledPlayer

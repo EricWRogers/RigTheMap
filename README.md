@@ -145,7 +145,9 @@ Press Delete to clear an existing value while the field has focus.
   [ConstructionTool](game/src/Construction/ConstructionTool.cpp) explains placement
   rejections to the local player.
 - [NetworkGame](game/src/Multiplayer/NetworkGame.cpp) uses Canis NetworkSession for
-  direct and relay play. The host validates commands and publishes snapshots.
+  direct and relay play. The host validates commands, publishes movement at
+  120 Hz, and sends full match snapshots at 60 Hz. Remote players interpolate
+  with a two-tick buffer of about 16.7 ms.
 - [Presentation](game/src/Presentation.cpp) spawns the player, HUD,
   and menu, then connects their live instances.
   [CombatFeedback](game/src/Effects/CombatFeedback.cpp) plays confirmed combat

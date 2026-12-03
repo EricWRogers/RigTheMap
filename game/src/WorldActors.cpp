@@ -34,7 +34,7 @@ void WorldActors::Show(const Simulation &_match, const MatchAssets &_assets, std
             view.entity.SetActive(false);
     for (const auto &[id, player] : _match.players)
     {
-        const auto visual = _motion ? _motion->Sample(player, _match.phase, _match.round, false)
+        const auto visual = _motion ? _motion->Sample(player, _match.phase, _match.round)
                                     : PlayerPose{player.position, player.input, player.grounded};
         ShowAvatar(m_avatars[id], player, visual, _assets, id == _localPlayer, _deltaTime);
     }

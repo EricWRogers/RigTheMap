@@ -5,11 +5,11 @@
 #include <sstream>
 namespace
 {
-std::uint64_t Revision(Canis::NetworkSession &_net)
+std::uint64_t Revision(Canis::NetworkSession &_net, const char *_key)
 {
     std::string chunk, version;
     std::uint64_t revision = 0;
-    assert(_net.TryGetGameState("rtm_move_0", chunk));
+    assert(_net.TryGetGameState(_key, chunk));
     std::istringstream packet(chunk);
     assert(packet >> version >> revision);
     return revision;
@@ -26,33 +26,31 @@ void CheckInterpolation()
     player.input.yaw = Canis::TAU - .1f;
     assert(motion.Restore(PlayerMotion::Snapshot(state), 10));
     player.position.x = .1f;
-    player.input.yaw = .1f;
-    assert(motion.Restore(PlayerMotion::Snapshot(state), 11));
-    player.position.x = .2f;
     assert(motion.Restore(PlayerMotion::Snapshot(state), 12));
+    player.position.x = .2f;
+    player.input.yaw = .1f;
+    assert(motion.Restore(PlayerMotion::Snapshot(state), 14));
 
-    motion.Advance(2.f / PlayerMotion::tickRate);
-    auto remote = motion.Sample(player, state.phase, state.round, false);
-    auto local = motion.Sample(player, state.phase, state.round, true);
-    assert(Canis::Abs(remote.position.x - .05f) < .001f);
-    assert(Canis::Abs(local.position.x - .15f) < .001f);
+    motion.Advance(4.f / PlayerMotion::tickRate);
+    auto remote = motion.Sample(player, state.phase, state.round);
+    assert(Canis::Abs(remote.position.x - .15f) < .001f);
     assert(Canis::Abs(Canis::Remainder(remote.input.yaw, Canis::TAU)) < .001f);
 
     player.position = {20, 0, 0};
     ++player.deaths;
-    assert(motion.Restore(PlayerMotion::Snapshot(state), 13));
-    assert(motion.Sample(player, state.phase, state.round, false).position == player.position);
+    assert(motion.Restore(PlayerMotion::Snapshot(state), 16));
+    assert(motion.Sample(player, state.phase, state.round).position == player.position);
 
     state.phase = Phase::Build;
     player.position = {0, 0, -20};
-    assert(motion.Restore(PlayerMotion::Snapshot(state), 14));
-    assert(motion.Sample(player, state.phase, state.round, true).position == player.position);
+    assert(motion.Restore(PlayerMotion::Snapshot(state), 18));
+    assert(motion.Sample(player, state.phase, state.round).position == player.position);
 }
 
 void CheckLocalPrediction()
 {
     using namespace Canis;
-    constexpr float step = 1.f / 60.f;
+    constexpr float step = 1.f / PlayerMotion::tickRate;
     Simulation state;
     assert(state.Add(1, "Host") && state.Add(2, "Guest"));
     state.phase = Phase::Fight;
@@ -123,11 +121,17 @@ int main()
     game.Update(1.f / 60);
     assert(game.state.blocks.size() == 1 && player.health == 100);
     assert(game.rejected == 7);
-    // Let the actual StrateGun placement cooldown expire, publishing on every fixed tick.
-    const auto before = Revision(net);
-    for (int i = 0; i < 65; ++i)
-        game.Update(1.f / 60);
-    assert(Revision(net) == before + 65);
+    // Two frame rates exercise accumulated substeps and catch-up.
+    const auto beforeMotion = Revision(net, "rtm_move_0");
+    const auto beforeSnapshot = Revision(net, "rtm_chunk_0");
+    for (int i = 0; i < 240; ++i)
+        game.Update(1.f / 240.f);
+    assert(Revision(net, "rtm_move_0") == beforeMotion + 120);
+    assert(Revision(net, "rtm_chunk_0") == beforeSnapshot + 60);
+    for (int i = 0; i < 60; ++i)
+        game.Update(1.f / 60.f);
+    assert(Revision(net, "rtm_move_0") == beforeMotion + 240);
+    assert(Revision(net, "rtm_chunk_0") == beforeSnapshot + 120);
     // Unreliable input sequence 100 must not suppress reliable action sequence 3.
     net.SendGameAction("rtm2", "2 I 100 input 30203020302030203020302030");
     net.SendGameAction("rtm2", "2 R 3 place 32202d332030");

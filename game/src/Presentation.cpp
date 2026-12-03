@@ -100,7 +100,7 @@ void Presentation::Draw(const Simulation &_match, uint32_t _local, const MenuFra
         _motion->Advance(dt);
     Vector3 feet{0};
     if (player)
-        feet = _motion && _guest ? _motion->Sample(*player, _match.phase, _match.round, true).position : player->position;
+        feet = _motion && _guest ? _motion->Sample(*player, _match.phase, _match.round).position : player->position;
     if (_predictedFeet)
         feet = *_predictedFeet;
     rig.Aim(player ? &feet : nullptr, _look);

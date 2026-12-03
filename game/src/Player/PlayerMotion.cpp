@@ -8,6 +8,7 @@ using namespace Canis;
 
 namespace
 {
+constexpr double interpolationDelayTicks = 2; // About 16.7 ms at 120 Hz.
 constexpr std::size_t headerBytes = 2;
 constexpr std::size_t playerBytes = 29;
 constexpr std::size_t maxPlayers = 32;
@@ -120,12 +121,12 @@ void PlayerMotion::Append(Frame _frame, Phase _phase, int _round)
     m_phase = _phase;
     m_round = _round;
     if (m_frames.empty())
-        m_renderTick = _frame.tick - 2;
+        m_renderTick = _frame.tick - interpolationDelayTicks;
     else if (_frame.tick <= m_frames.back().tick)
         m_frames.pop_back();
 
     m_frames.push_back(std::move(_frame));
-    if (m_frames.size() > 12)
+    if (m_frames.size() > PlayerMotion::tickRate / 5)
         m_frames.pop_front();
 }
 
@@ -134,12 +135,11 @@ void PlayerMotion::Advance(float _deltaTime)
     if (m_frames.empty())
         return;
     const double latest = m_frames.back().tick;
-    // Keep roughly two ticks in hand. Small speed corrections absorb arrival
-    // jitter without jumping the render clock forward on every new snapshot.
-    const float drift = static_cast<float>(latest - 2 - m_renderTick);
-    const float speed = Clamp(1.f + drift * .15f, .75f, 1.25f);
+    // Small speed corrections absorb arrival jitter between snapshots.
+    const float drift = static_cast<float>(latest - interpolationDelayTicks - m_renderTick);
+    const float speed = Clamp(1.f + drift * .075f, .75f, 1.25f);
     m_renderTick = std::clamp(m_renderTick + _deltaTime * tickRate * speed,
-                              latest - 6, latest);
+                              latest - 3 * interpolationDelayTicks, latest);
 }
 
 const PlayerMotion::SampledPlayer *PlayerMotion::Find(const Frame &_frame, std::uint32_t _id)
@@ -148,13 +148,13 @@ const PlayerMotion::SampledPlayer *PlayerMotion::Find(const Frame &_frame, std::
     return it != _frame.players.end() && it->id == _id ? &*it : nullptr;
 }
 
-PlayerPose PlayerMotion::Sample(const Player &_player, Phase _phase, int _round, bool _local) const
+PlayerPose PlayerMotion::Sample(const Player &_player, Phase _phase, int _round) const
 {
     const PlayerPose current{_player.position, _player.input, _player.grounded};
     if (m_frames.empty() || _phase != m_phase || _round != m_round)
         return current;
 
-    const double tick = m_renderTick + (_local ? 1 : 0);
+    const double tick = m_renderTick;
     auto right = std::ranges::upper_bound(m_frames, tick, {}, &Frame::tick);
     if (right == m_frames.end())
         --right;

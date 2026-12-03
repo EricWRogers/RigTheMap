@@ -1,6 +1,6 @@
 #pragma once
 
-#include <Player/Player.hpp>
+#include <Player/PlayerMotion.hpp>
 #include <Rounds.hpp>
 #include <deque>
 #include <optional>
@@ -30,5 +30,5 @@ class LocalPrediction
     int m_round = 0;
     Vec3 m_correction{0};
     float m_renderRemainder = 0;
-    float m_step = 1.f / 60.f;
+    float m_step = 1.f / PlayerMotion::tickRate;
 };

@@ -43,7 +43,8 @@ void LocalPrediction::Step(const Simulation &_match, std::uint64_t _sequence, De
     m_step = _deltaTime;
     m_renderRemainder -= _deltaTime;
     m_pending.push_back({_sequence, _input, _deltaTime});
-    if (m_pending.size() > 32)
+    // Keep roughly half a second of unacknowledged moves.
+    if (m_pending.size() > 64)
         m_pending.pop_front();
     Apply(_match, m_pending.back());
 }

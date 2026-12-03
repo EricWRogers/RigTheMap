@@ -24,6 +24,8 @@ std::string FormatInput(const Detail::MoveIntent &_input);
 class NetworkGame
 {
   public:
+    static constexpr int snapshotRate = 60;
+
     explicit NetworkGame(Canis::NetworkSession &_session) : net(_session)
     {
     }
@@ -46,7 +48,8 @@ class NetworkGame
     };
     std::deque<Pending> m_pending;
     uint64_t m_outgoing = 0, m_inputSequence = 0, m_revision = 0, m_received = 0;
-    float m_broadcast = 0, m_assemblyAge = 0;
+    double m_accumulator = 0;
+    float m_assemblyAge = 0;
     std::uint64_t m_motionRevision = 0;
     double m_lastMotionTick = 0;
     Wire::Assembly m_motionAssembly;
@@ -61,6 +64,7 @@ class NetworkGame
     std::uint64_t m_confirmedRevision = 0;
     double m_confirmedTick = 0;
 
+    void Tick(float _deltaTime, std::uint32_t _local);
     void UpdatePrediction(std::uint32_t _local, float _deltaTime);
     bool PredictionReady() const;
 };

@@ -597,12 +597,17 @@ void Simulation::MovePlayer(Player &_player, Player::Surface _surface, float _dt
     }
     if (_surface == Surface::Slippery)
     {
-        Vec3 planar{delta.x, 0, delta.z};
+        // Keep ice momentum in units of displacement per original 60 Hz step.
+        const float stepScale = _dt * 60.f;
+        const Vec3 planar = Vec3{delta.x, 0, delta.z} / stepScale;
         if (Dot(_player.slippery, _player.slippery) < .0001f)
             _player.slippery = planar * 2.2f;
-        _player.slippery = _player.slippery * .989f + planar * .05f;
-        delta.x = _player.slippery.x;
-        delta.z = _player.slippery.z;
+        constexpr float retention = .989f;
+        const float decay = Pow(retention, stepScale);
+        const float traction = .05f * (1.f - decay) / (1.f - retention);
+        _player.slippery = _player.slippery * decay + planar * traction;
+        delta.x = _player.slippery.x * stepScale;
+        delta.z = _player.slippery.z * stepScale;
     }
     else if (_surface != Surface::Sticky)
         _player.slippery = {};
@@ -702,7 +707,7 @@ void Simulation::Tick(float _dt)
         const auto surface = SurfaceAt(p);
         if (surface == Surface::Spikey && phase == Phase::Fight)
         {
-            p.health = Max(0.f, p.health - 1);
+            p.health = Max(0.f, p.health - 60.f * _dt);
             if (p.health == 0)
             {
                 AddStat(p.deaths, 1);
