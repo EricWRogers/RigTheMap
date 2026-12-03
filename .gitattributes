@@ -1,0 +1,14 @@
+# Keep text checkouts consistent across platforms.
+* text=auto eol=lf
+
+# Windows command scripts use CRLF.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Keep binary asset bytes intact.
+*.bin -text
+*.glb -text
+*.png -text
+*.probe -text
+*.ttf -text
+*.wav -text
