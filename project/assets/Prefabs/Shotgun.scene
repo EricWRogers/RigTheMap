@@ -1,0 +1,132 @@
+Entities:
+- Entity: 2188570240084932666
+  Name: Shotgun
+  Active: true
+  Canis::Transform:
+    active: true
+    position:
+    - 0
+    - 0
+    - 0
+    rotation:
+    - 0
+    - 0
+    - 0
+    - 1
+    scale:
+    - 1
+    - 1
+    - 1
+    parent: 0
+    children:
+    - 13762130539352197069
+    - 9875981382614748093
+    - 2206676229345750475
+    - 1837079573059684566
+  WeaponVisual:
+    muzzle: 9875981382614748093
+    firstPersonGrip:
+    - 0.29
+    - -0.34
+    - -0.5
+    holdPitch: 0
+    rightGrip: 2206676229345750475
+    leftGrip: 1837079573059684566
+    worldScale: 1.2
+    worldGripOffset:
+    - 0
+    - -0.018
+    - -0.034
+- Entity: 13762130539352197069
+  Name: Model
+  Active: true
+  Canis::Transform:
+    active: true
+    position:
+    - 0
+    - 0.09
+    - -0.16
+    rotation:
+    - 0
+    - 0
+    - 0
+    - 1
+    scale:
+    - 0.92
+    - 0.92
+    - 0.92
+    parent: 2188570240084932666
+    children: []
+  Canis::Model:
+    ModelAsset:
+      uuid: 6996879490707415682
+  Canis::Material:
+    color:
+    - 1
+    - 1
+    - 1
+    - 1
+    MaterialAsset:
+      uuid: 2806637269615113191
+    MaterialSlots:
+    - uuid: 2806637269615113191
+- Entity: 9875981382614748093
+  Name: Muzzle
+  Active: true
+  Canis::Transform:
+    active: true
+    position:
+    - 0
+    - 0.151
+    - -0.635
+    rotation:
+    - 0
+    - 0
+    - 0
+    - 1
+    scale:
+    - 1
+    - 1
+    - 1
+    parent: 2188570240084932666
+    children: []
+- Entity: 2206676229345750475
+  Name: Right Hand Grip
+  Active: true
+  Canis::Transform:
+    active: true
+    position:
+    - 0.016
+    - 0.028
+    - -0.105
+    rotation:
+    - 0
+    - 0
+    - 0
+    - 1
+    scale:
+    - 1
+    - 1
+    - 1
+    parent: 2188570240084932666
+    children: []
+- Entity: 1837079573059684566
+  Name: Left Hand Grip
+  Active: true
+  Canis::Transform:
+    active: true
+    position:
+    - -0.028
+    - 0.105
+    - -0.335
+    rotation:
+    - 0
+    - 0
+    - 0
+    - 1
+    scale:
+    - 1
+    - 1
+    - 1
+    parent: 2188570240084932666
+    children: []

@@ -1,9 +1,8 @@
-#include <RigTheMap/Weapons/WeaponMotion.hpp>
+#include <Weapons/WeaponMotion.hpp>
 #include <cassert>
 #include <cmath>
 #include <iostream>
 #include <limits>
-using namespace RigTheMap;
 int main()
 {
     const auto rest = SampleHammerSwing(0);

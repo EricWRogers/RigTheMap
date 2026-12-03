@@ -6,7 +6,7 @@
 #include <Canis/App.hpp>
 #include <Canis/Debug.hpp>
 
-#include <RigTheMap/Runtime.hpp>
+#include <Runtime.hpp>
 #include <RegisterScripts.generated.hpp>
 
 using namespace Canis;
@@ -28,19 +28,19 @@ extern "C"
         input.EnableMap(InputMap::UI);
 
         Debug::Log("Game initialized.");
-        return new RigTheMap::Runtime(app);
+        return new Runtime(app);
     }
 
     void GameUpdate(void* _app, float _deltaTime, void* _data)
     {
         (void)_app;
-        static_cast<RigTheMap::Runtime*>(_data)->Update(_deltaTime);
+        static_cast<Runtime*>(_data)->Update(_deltaTime);
     }
 
     void GameShutdown(void* _app, void* _data)
     {
         App& app = *static_cast<App*>(_app);
-        delete static_cast<RigTheMap::Runtime*>(_data);
+        delete static_cast<Runtime*>(_data);
         app.scene.GetInputManager().actionInputProvider = {};
         app.scene.GetInputManager().Actions().UnregisterSchema();
         UnRegisterGeneratedScripts(app);

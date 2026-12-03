@@ -1,0 +1,1088 @@
+Entities:
+- Entity: 13313161492125231099
+  Name: Game HUD
+  Active: true
+  Canis::Transform:
+    active: true
+    position:
+    - 0
+    - 0
+    - 0
+    scale:
+    - 1
+    - 1
+    - 1
+    rotation:
+    - 0
+    - 0
+    - 0
+    - 1
+    parent: 0
+    children:
+    - 7582696498007456369
+    - 7271204548054504503
+    - 2074356332732409894
+    - 11716298500155830417
+    - 10883551548728106006
+    - 17276280389236361299
+    - 8357725297388687997
+    - 5304758250516943197
+    - 2575451464607332196
+    - 13645207272627022007
+    - 2632051541771838594
+    - 4562703377057385505
+  Canis::RectLayout:
+    size:
+    - 1280
+    - 720
+    anchorMin:
+    - 0.5
+    - 0.5
+    anchorMax:
+    - 0.5
+    - 0.5
+    pivot:
+    - 0.5
+    - 0.5
+  Canis::Canvas:
+    active: true
+    renderMode: 0
+    scaleMode: 1
+    screenSize:
+    - 1280
+    - 720
+    navigationEnabled: false
+    receivesEvents: false
+  GameHud:
+    healthFill: 2383363448302701044
+    healthLabel: 12640973116007784839
+    livesLabel: 2074356332732409894
+    ammoPanel: 11716298500155830417
+    ammoFill: 1544381869769863671
+    ammoLabel: 13467151188203432753
+    weaponLabel: 10883551548728106006
+    reloadLabel: 17276280389236361299
+    buildLabel: 8357725297388687997
+    roundLabel: 5304758250516943197
+    noticeLabel: 2575451464607332196
+    reticle: 13645207272627022007
+    hitMarker: 2632051541771838594
+    defaultReticle:
+      uuid: 10170388538428409634
+    sharkReticle:
+      uuid: 14800887802388457058
+    shotgunReticle:
+      uuid: 664579821381543894
+    reloadReticle:
+      uuid: 10154183280569782573
+  SuperPupUtilities::Helper::Timer:
+    active: false
+  PlayerFeedback:
+    hurtSound:
+      uuid: 5594538673377597483
+    deathSound:
+      uuid: 14104194781478996454
+    respawnSound:
+      uuid: 11600127997868471074
+    damageOverlay: 7582696498007456369
+    flashSeconds: 0.35
+    sharkOverlay: 4562703377057385505
+  SuperPupUtilities::Helper::Health:
+    maxHealth: 100
+    currentHealth: 100
+    healthChanged:
+    - target: 13313161492125231099
+      script: GameHud
+      method: OnHealthChanged
+      enabled: true
+      mode: Dynamic
+    hurt:
+    - target: 13313161492125231099
+      script: PlayerFeedback
+      method: OnHurt
+      enabled: true
+      mode: Dynamic
+    outOfHealth:
+    - target: 13313161492125231099
+      script: PlayerFeedback
+      method: OnDeath
+      enabled: true
+      mode: Dynamic
+- Entity: 7582696498007456369
+  Name: Damage and blindness
+  Active: false
+  Canis::Transform:
+    active: true
+    position:
+    - 0
+    - 0
+    - -1
+    scale:
+    - 1
+    - 1
+    - 1
+    rotation:
+    - 0
+    - 0
+    - 0
+    - 1
+    parent: 13313161492125231099
+    children: []
+  Canis::RectLayout:
+    size:
+    - 1280
+    - 720
+    anchorMin:
+    - 0
+    - 1
+    anchorMax:
+    - 0
+    - 1
+    pivot:
+    - 0
+    - 1
+  Canis::Sprite2D:
+    color:
+    - 1
+    - 0
+    - 0
+    - 0
+    uv:
+    - 0
+    - 0
+    - 1
+    - 1
+    TextureAsset:
+      uuid: 16060716090729117806
+- Entity: 7271204548054504503
+  Name: Health track
+  Active: true
+  Canis::Transform:
+    active: true
+    position:
+    - 26
+    - 30
+    - 0
+    scale:
+    - 1
+    - 1
+    - 1
+    rotation:
+    - 0
+    - 0
+    - 0
+    - 1
+    parent: 13313161492125231099
+    children:
+    - 2383363448302701044
+    - 12640973116007784839
+  Canis::RectLayout:
+    size:
+    - 195
+    - 12
+    anchorMin:
+    - 0
+    - 0
+    anchorMax:
+    - 0
+    - 0
+    pivot:
+    - 0
+    - 0
+  Canis::Sprite2D:
+    color:
+    - 0.045
+    - 0.052
+    - 0.065
+    - 0.82
+    uv:
+    - 0
+    - 0
+    - 1
+    - 1
+    TextureAsset:
+      uuid: 16060716090729117806
+- Entity: 2383363448302701044
+  Name: Health fill
+  Active: true
+  Canis::Transform:
+    active: true
+    position:
+    - 4
+    - -3
+    - 0.02
+    scale:
+    - 1
+    - 1
+    - 1
+    rotation:
+    - 0
+    - 0
+    - 0
+    - 1
+    parent: 7271204548054504503
+    children: []
+  Canis::RectLayout:
+    size:
+    - 187
+    - 6
+    anchorMin:
+    - 0
+    - 1
+    anchorMax:
+    - 0
+    - 1
+    pivot:
+    - 0
+    - 1
+  Canis::Sprite2D:
+    color:
+    - 0.29
+    - 0.83
+    - 0.43
+    - 0.75
+    uv:
+    - 0
+    - 0
+    - 1
+    - 1
+    TextureAsset:
+      uuid: 16060716090729117806
+- Entity: 12640973116007784839
+  Name: Health label
+  Active: true
+  Canis::Transform:
+    active: true
+    position:
+    - 0
+    - 0
+    - 0.02
+    scale:
+    - 1
+    - 1
+    - 1
+    rotation:
+    - 0
+    - 0
+    - 0
+    - 1
+    parent: 7271204548054504503
+    children: []
+  Canis::RectLayout:
+    size:
+    - 290
+    - 28
+    anchorMin:
+    - 0
+    - 1
+    anchorMax:
+    - 0
+    - 1
+    pivot:
+    - 0
+    - 1
+  Canis::Text:
+    text: HEALTH
+    color:
+    - 1
+    - 1
+    - 1
+    - 1
+    alignment: 2
+    FontAsset:
+      uuid: 10418184929937753720
+      fontSize: 16
+- Entity: 2074356332732409894
+  Name: Lives
+  Active: true
+  Canis::Transform:
+    active: true
+    position:
+    - 26
+    - 46
+    - 0.02
+    scale:
+    - 1
+    - 1
+    - 1
+    rotation:
+    - 0
+    - 0
+    - 0
+    - 1
+    parent: 13313161492125231099
+    children: []
+  Canis::RectLayout:
+    size:
+    - 220
+    - 36
+    anchorMin:
+    - 0
+    - 0
+    anchorMax:
+    - 0
+    - 0
+    pivot:
+    - 0
+    - 0
+  Canis::Text:
+    text: ''
+    color:
+    - 1
+    - 1
+    - 1
+    - 1
+    alignment: 0
+    FontAsset:
+      uuid: 10418184929937753720
+      fontSize: 15
+- Entity: 11716298500155830417
+  Name: Ammo panel
+  Active: true
+  Canis::Transform:
+    active: true
+    position:
+    - -26
+    - 23
+    - 0.01
+    scale:
+    - 1
+    - 1
+    - 1
+    rotation:
+    - 0
+    - 0
+    - 0
+    - 1
+    parent: 13313161492125231099
+    children:
+    - 12046991536555256850
+    - 13467151188203432753
+  Canis::RectLayout:
+    size:
+    - 232
+    - 34
+    anchorMin:
+    - 1
+    - 0
+    anchorMax:
+    - 1
+    - 0
+    pivot:
+    - 1
+    - 0
+- Entity: 12046991536555256850
+  Name: Ammo track
+  Active: true
+  Canis::Transform:
+    active: true
+    position:
+    - 69
+    - -11
+    - 0
+    scale:
+    - 1
+    - 1
+    - 1
+    rotation:
+    - 0
+    - 0
+    - 0
+    - 1
+    parent: 11716298500155830417
+    children:
+    - 1544381869769863671
+    - 17504996612185722200
+  Canis::RectLayout:
+    size:
+    - 164
+    - 12
+    anchorMin:
+    - 0
+    - 1
+    anchorMax:
+    - 0
+    - 1
+    pivot:
+    - 0
+    - 1
+  Canis::Sprite2D:
+    color:
+    - 0.045
+    - 0.052
+    - 0.065
+    - 0.82
+    uv:
+    - 0
+    - 0
+    - 1
+    - 1
+    TextureAsset:
+      uuid: 16060716090729117806
+- Entity: 1544381869769863671
+  Name: Ammo fill
+  Active: true
+  Canis::Transform:
+    active: true
+    position:
+    - 4
+    - -3
+    - 0.02
+    scale:
+    - 1
+    - 1
+    - 1
+    rotation:
+    - 0
+    - 0
+    - 0
+    - 1
+    parent: 12046991536555256850
+    children: []
+  Canis::RectLayout:
+    size:
+    - 156
+    - 6
+    anchorMin:
+    - 0
+    - 1
+    anchorMax:
+    - 0
+    - 1
+    pivot:
+    - 0
+    - 1
+  Canis::Sprite2D:
+    color:
+    - 0.25
+    - 0.67
+    - 0.88
+    - 0.82
+    uv:
+    - 0
+    - 0
+    - 1
+    - 1
+    TextureAsset:
+      uuid: 16060716090729117806
+- Entity: 17504996612185722200
+  Name: Ammo caption
+  Active: true
+  Canis::Transform:
+    active: true
+    position:
+    - 0
+    - 0
+    - 0.02
+    scale:
+    - 1
+    - 1
+    - 1
+    rotation:
+    - 0
+    - 0
+    - 0
+    - 1
+    parent: 12046991536555256850
+    children: []
+  Canis::RectLayout:
+    size:
+    - 210
+    - 28
+    anchorMin:
+    - 0
+    - 1
+    anchorMax:
+    - 0
+    - 1
+    pivot:
+    - 0
+    - 1
+  Canis::Text:
+    text: ''
+    color:
+    - 1
+    - 1
+    - 1
+    - 1
+    alignment: 2
+    FontAsset:
+      uuid: 10418184929937753720
+      fontSize: 16
+- Entity: 13467151188203432753
+  Name: Ammo label
+  Active: true
+  Canis::Transform:
+    active: true
+    position:
+    - 9
+    - -8
+    - 0.01
+    scale:
+    - 1
+    - 1
+    - 1
+    rotation:
+    - 0
+    - 0
+    - 0
+    - 1
+    parent: 11716298500155830417
+    children: []
+  Canis::RectLayout:
+    size:
+    - 58
+    - 28
+    anchorMin:
+    - 0
+    - 1
+    anchorMax:
+    - 0
+    - 1
+    pivot:
+    - 0
+    - 1
+  Canis::Text:
+    text: ''
+    color:
+    - 1
+    - 1
+    - 1
+    - 1
+    alignment: 1
+    FontAsset:
+      uuid: 10418184929937753720
+      fontSize: 13
+- Entity: 10883551548728106006
+  Name: Weapon name
+  Active: true
+  Canis::Transform:
+    active: true
+    position:
+    - -35
+    - 74
+    - 0.01
+    scale:
+    - 1
+    - 1
+    - 1
+    rotation:
+    - 0
+    - 0
+    - 0
+    - 1
+    parent: 13313161492125231099
+    children: []
+  Canis::RectLayout:
+    size:
+    - 330
+    - 28
+    anchorMin:
+    - 1
+    - 0
+    anchorMax:
+    - 1
+    - 0
+    pivot:
+    - 1
+    - 0
+  Canis::Text:
+    text: ''
+    color:
+    - 1
+    - 1
+    - 1
+    - 1
+    alignment: 1
+    FontAsset:
+      uuid: 10418184929937753720
+      fontSize: 25
+- Entity: 17276280389236361299
+  Name: Reload message
+  Active: true
+  Canis::Transform:
+    active: true
+    position:
+    - -35
+    - 108
+    - 0.01
+    scale:
+    - 1
+    - 1
+    - 1
+    rotation:
+    - 0
+    - 0
+    - 0
+    - 1
+    parent: 13313161492125231099
+    children: []
+  Canis::RectLayout:
+    size:
+    - 280
+    - 27
+    anchorMin:
+    - 1
+    - 0
+    anchorMax:
+    - 1
+    - 0
+    pivot:
+    - 1
+    - 0
+  Canis::Text:
+    text: ''
+    color:
+    - 1
+    - 0.8
+    - 0.15
+    - 1
+    alignment: 1
+    FontAsset:
+      uuid: 10418184929937753720
+      fontSize: 22
+- Entity: 8357725297388687997
+  Name: Selected construction and remaining placements
+  Active: true
+  Canis::Transform:
+    active: true
+    position:
+    - -35
+    - 46
+    - 0.02
+    scale:
+    - 1
+    - 1
+    - 1
+    rotation:
+    - 0
+    - 0
+    - 0
+    - 1
+    parent: 13313161492125231099
+    children: []
+  Canis::RectLayout:
+    size:
+    - 500
+    - 74
+    anchorMin:
+    - 1
+    - 0
+    anchorMax:
+    - 1
+    - 0
+    pivot:
+    - 1
+    - 0
+  Canis::Text:
+    text: ''
+    color:
+    - 1
+    - 1
+    - 1
+    - 1
+    alignment: 1
+    FontAsset:
+      uuid: 10418184929937753720
+      fontSize: 23
+- Entity: 5304758250516943197
+  Name: Round and scores
+  Active: true
+  Canis::Transform:
+    active: true
+    position:
+    - 0
+    - -24
+    - 0.01
+    scale:
+    - 1
+    - 1
+    - 1
+    rotation:
+    - 0
+    - 0
+    - 0
+    - 1
+    parent: 13313161492125231099
+    children: []
+  Canis::RectLayout:
+    size:
+    - 580
+    - 52
+    anchorMin:
+    - 0.5
+    - 1
+    anchorMax:
+    - 0.5
+    - 1
+    pivot:
+    - 0.5
+    - 1
+  Canis::Text:
+    text: ''
+    color:
+    - 1
+    - 1
+    - 1
+    - 1
+    alignment: 2
+    FontAsset:
+      uuid: 10418184929937753720
+      fontSize: 29
+- Entity: 2575451464607332196
+  Name: Match notice
+  Active: true
+  Canis::Transform:
+    active: true
+    position:
+    - 0
+    - -77
+    - 0.01
+    scale:
+    - 1
+    - 1
+    - 1
+    rotation:
+    - 0
+    - 0
+    - 0
+    - 1
+    parent: 13313161492125231099
+    children: []
+  Canis::RectLayout:
+    size:
+    - 620
+    - 32
+    anchorMin:
+    - 0.5
+    - 1
+    anchorMax:
+    - 0.5
+    - 1
+    pivot:
+    - 0.5
+    - 1
+  Canis::Text:
+    text: ''
+    color:
+    - 1
+    - 1
+    - 1
+    - 1
+    alignment: 2
+    FontAsset:
+      uuid: 10418184929937753720
+      fontSize: 21
+- Entity: 13645207272627022007
+  Name: Reticle
+  Active: true
+  Canis::Transform:
+    active: true
+    position:
+    - 0
+    - 0
+    - 0.01
+    scale:
+    - 1
+    - 1
+    - 1
+    rotation:
+    - 0
+    - 0
+    - 0
+    - 1
+    parent: 13313161492125231099
+    children: []
+  Canis::RectLayout:
+    size:
+    - 134
+    - 134
+    anchorMin:
+    - 0.5
+    - 0.5
+    anchorMax:
+    - 0.5
+    - 0.5
+    pivot:
+    - 0.5
+    - 0.5
+  Canis::Sprite2D:
+    color:
+    - 1
+    - 1
+    - 1
+    - 1
+    uv:
+    - 0
+    - 0
+    - 1
+    - 1
+    TextureAsset:
+      uuid: 10170388538428409634
+- Entity: 2632051541771838594
+  Name: Hit marker
+  Active: false
+  Canis::Transform:
+    active: true
+    position:
+    - 0
+    - 0
+    - 0.01
+    scale:
+    - 1
+    - 1
+    - 1
+    rotation:
+    - 0
+    - 0
+    - 0
+    - 1
+    parent: 13313161492125231099
+    children:
+    - 9130630146273945123
+    - 12240097201287146273
+    - 9940509827571496665
+    - 536038680646823732
+  Canis::RectLayout:
+    size:
+    - 40
+    - 40
+    anchorMin:
+    - 0.5
+    - 0.5
+    anchorMax:
+    - 0.5
+    - 0.5
+    pivot:
+    - 0.5
+    - 0.5
+- Entity: 9130630146273945123
+  Name: Hit marker arm 1
+  Active: true
+  Canis::Transform:
+    active: true
+    position:
+    - 9
+    - 9
+    - 0.01
+    scale:
+    - 1
+    - 1
+    - 1
+    rotation:
+    - 0
+    - 0
+    - -0.38268428076468186
+    - 0.923879181092213
+    parent: 2632051541771838594
+    children: []
+  Canis::RectLayout:
+    size:
+    - 10
+    - 2
+    anchorMin:
+    - 0.5
+    - 0.5
+    anchorMax:
+    - 0.5
+    - 0.5
+    pivot:
+    - 0.5
+    - 0.5
+  Canis::Sprite2D:
+    color:
+    - 1
+    - 0.392
+    - 0
+    - 1
+    uv:
+    - 0
+    - 0
+    - 1
+    - 1
+    TextureAsset:
+      uuid: 16060716090729117806
+- Entity: 12240097201287146273
+  Name: Hit marker arm 2
+  Active: true
+  Canis::Transform:
+    active: true
+    position:
+    - -9
+    - 9
+    - 0.01
+    scale:
+    - 1
+    - 1
+    - 1
+    rotation:
+    - 0
+    - 0
+    - 0.38268428076468186
+    - 0.923879181092213
+    parent: 2632051541771838594
+    children: []
+  Canis::RectLayout:
+    size:
+    - 10
+    - 2
+    anchorMin:
+    - 0.5
+    - 0.5
+    anchorMax:
+    - 0.5
+    - 0.5
+    pivot:
+    - 0.5
+    - 0.5
+  Canis::Sprite2D:
+    color:
+    - 1
+    - 0.392
+    - 0
+    - 1
+    uv:
+    - 0
+    - 0
+    - 1
+    - 1
+    TextureAsset:
+      uuid: 16060716090729117806
+- Entity: 9940509827571496665
+  Name: Hit marker arm 3
+  Active: true
+  Canis::Transform:
+    active: true
+    position:
+    - 9
+    - -9
+    - 0.01
+    scale:
+    - 1
+    - 1
+    - 1
+    rotation:
+    - 0
+    - 0
+    - 0.38268428076468186
+    - 0.923879181092213
+    parent: 2632051541771838594
+    children: []
+  Canis::RectLayout:
+    size:
+    - 10
+    - 2
+    anchorMin:
+    - 0.5
+    - 0.5
+    anchorMax:
+    - 0.5
+    - 0.5
+    pivot:
+    - 0.5
+    - 0.5
+  Canis::Sprite2D:
+    color:
+    - 1
+    - 0.392
+    - 0
+    - 1
+    uv:
+    - 0
+    - 0
+    - 1
+    - 1
+    TextureAsset:
+      uuid: 16060716090729117806
+- Entity: 536038680646823732
+  Name: Hit marker arm 4
+  Active: true
+  Canis::Transform:
+    active: true
+    position:
+    - -9
+    - -9
+    - 0.01
+    scale:
+    - 1
+    - 1
+    - 1
+    rotation:
+    - 0
+    - 0
+    - -0.38268428076468186
+    - 0.923879181092213
+    parent: 2632051541771838594
+    children: []
+  Canis::RectLayout:
+    size:
+    - 10
+    - 2
+    anchorMin:
+    - 0.5
+    - 0.5
+    anchorMax:
+    - 0.5
+    - 0.5
+    pivot:
+    - 0.5
+    - 0.5
+  Canis::Sprite2D:
+    color:
+    - 1
+    - 0.392
+    - 0
+    - 1
+    uv:
+    - 0
+    - 0
+    - 1
+    - 1
+    TextureAsset:
+      uuid: 16060716090729117806
+- Entity: 4562703377057385505
+  Name: Shark mouth overlay
+  Active: false
+  Canis::Transform:
+    active: true
+    position:
+    - 0
+    - 0
+    - -0.5
+    rotation:
+    - 0
+    - 0
+    - 0
+    - 1
+    scale:
+    - 1
+    - 1
+    - 1
+    parent: 13313161492125231099
+    children: []
+  Canis::RectLayout:
+    size:
+    - 820
+    - 720
+    anchorMin:
+    - 0.5
+    - 0.5
+    anchorMax:
+    - 0.5
+    - 0.5
+    pivot:
+    - 0.5
+    - 0.5
+  Canis::Sprite2D:
+    color:
+    - 1
+    - 1
+    - 1
+    - 1
+    uv:
+    - 0
+    - 0
+    - 1
+    - 1
+    TextureAsset:
+      uuid: 8617218899663143132

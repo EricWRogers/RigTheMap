@@ -1,0 +1,11 @@
+shader:
+  uuid: 6400860063539446878
+color: [1, 1, 1, 1]
+backFaceCulling: true
+roughnessValue: 1
+metallicValue: 0
+normalScale: 1
+albedo:
+  path: assets/Presentation/textures/fcb976160679a8b408002764d0fd789e.png
+normal:
+  path: assets/Presentation/textures/08822e65f01120f49a2b5f7a3d24e10d.png

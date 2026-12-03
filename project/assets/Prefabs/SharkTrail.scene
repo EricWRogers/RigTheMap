@@ -1,0 +1,53 @@
+Entities:
+- Entity: 17680575157931069810
+  Name: Shark trail
+  Active: true
+  Canis::Transform:
+    active: true
+    position:
+    - 0
+    - 0
+    - 0
+    scale:
+    - 1
+    - 1
+    - 1
+    rotation:
+    - 0
+    - 0
+    - 0
+    - 1
+    parent: 0
+    children: []
+  Canis::ParticleEmitter:
+    playOnStart: false
+    destroyEntityWhenDone: true
+    spriteBurst: true
+    spriteColumns: 8
+    spriteRows: 8
+    spriteFrameCount: 18
+    spriteFrameRate: 48
+    spriteSize:
+    - 0.44
+    - 0.44
+    particleLifetime: 0.21
+    emissionDuration: 0.21
+    startColor:
+    - 0.25
+    - 0.67
+    - 1
+    - 0.58
+    endColor:
+    - 0.25
+    - 0.67
+    - 1
+    - 0
+    spriteScaleRange:
+    - 0.85
+    - 1.15
+    spriteRotationRange:
+    - -0.2
+    - 0.2
+  EffectEmitter:
+    sprite:
+      uuid: 18159773295821324176

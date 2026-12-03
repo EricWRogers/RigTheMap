@@ -1,0 +1,106 @@
+Entities:
+- Entity: 7419558982134983567
+  Name: Hammer
+  Active: true
+  Canis::Transform:
+    active: true
+    position:
+    - 0
+    - 0
+    - 0
+    rotation:
+    - 0
+    - 0
+    - 0
+    - 1
+    scale:
+    - 1
+    - 1
+    - 1
+    parent: 0
+    children:
+    - 10762607612628944793
+    - 3649129718444981710
+    - 13531081064583083562
+  WeaponVisual:
+    muzzle: 0
+    firstPersonGrip:
+    - 0.36
+    - -0.29
+    - -0.57
+    holdPitch: -0.75
+    rightGrip: 3649129718444981710
+    leftGrip: 13531081064583083562
+- Entity: 10762607612628944793
+  Name: Model
+  Active: true
+  Canis::Transform:
+    active: true
+    position:
+    - 0
+    - 0.336
+    - 0
+    rotation:
+    - 0
+    - 0.7071068
+    - 0
+    - 0.7071068
+    scale:
+    - 0.8
+    - 0.8
+    - 0.8
+    parent: 7419558982134983567
+    children: []
+  Canis::Model:
+    ModelAsset:
+      uuid: 11600830635964515115
+  Canis::Material:
+    color:
+    - 1
+    - 1
+    - 1
+    - 1
+    MaterialAsset:
+      uuid: 5434199750352242355
+    MaterialSlots:
+    - uuid: 5434199750352242355
+- Entity: 3649129718444981710
+  Name: Right Hand Grip
+  Active: true
+  Canis::Transform:
+    active: true
+    position:
+    - 0.018
+    - 0.145
+    - 0.006
+    rotation:
+    - 0
+    - 0
+    - 0
+    - 1
+    scale:
+    - 1
+    - 1
+    - 1
+    parent: 7419558982134983567
+    children: []
+- Entity: 13531081064583083562
+  Name: Left Hand Grip
+  Active: true
+  Canis::Transform:
+    active: true
+    position:
+    - -0.024
+    - 0.244
+    - 0.006
+    rotation:
+    - 0
+    - 0
+    - 0
+    - 1
+    scale:
+    - 1
+    - 1
+    - 1
+    parent: 7419558982134983567
+    children: []

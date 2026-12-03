@@ -1,9 +1,9 @@
-#include <RigTheMap/NetworkGame.hpp>
+#include <Multiplayer/NetworkGame.hpp>
 #include <cassert>
 #include <iostream>
 int main()
 {
-    using namespace RigTheMap::Wire;
+    using namespace Wire;
     std::string data(65536, 'x');
     data.replace(100, 6, "|;,\"\\\n");
     auto chunks = Pack(7, data);

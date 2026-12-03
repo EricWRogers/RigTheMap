@@ -1,4 +1,4 @@
-#include <RigTheMap/Simulation.hpp>
+#include <Simulation.hpp>
 #include <cmath>
 #include <iostream>
 #include <limits>
@@ -9,7 +9,6 @@
         if (!(x))                                                                                            \
             throw std::runtime_error(std::string(__func__) + ": " + #x);                                     \
     } while (0)
-using namespace RigTheMap;
 void registry()
 {
     CHECK(weapons.size() == 6);
@@ -286,7 +285,7 @@ void construction()
 }
 void surfaces()
 {
-    using Surface = RigTheMap::Detail::Surface;
+    using Surface = Detail::Surface;
     Simulation s;
     s.Add(1, "A");
     s.Add(2, "B");
@@ -375,8 +374,8 @@ void combat()
     shotgun.Seed(1);
     shotgun.Tick(.01f);
     CHECK(shotgun.players.at(2).health == 65);
-    CHECK(RigTheMap::Detail::Length(shotgun.players.at(1).knockback) > 14);
-    CHECK(RigTheMap::Detail::Length(shotgun.players.at(2).knockback) > 25);
+    CHECK(Detail::Length(shotgun.players.at(1).knockback) > 14);
+    CHECK(Detail::Length(shotgun.players.at(2).knockback) > 25);
     auto six = duel(4);
     six.Tick(.01f);
     CHECK(six.players.at(2).health == 80);

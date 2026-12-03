@@ -1,5 +1,5 @@
 #include <Canis/App.hpp>
-#include <RigTheMap/NetworkGame.hpp>
+#include <Multiplayer/NetworkGame.hpp>
 #include <cassert>
 #include <iostream>
 #include <sstream>
@@ -17,7 +17,6 @@ std::uint64_t Revision(Canis::NetworkSession &_net)
 
 void CheckInterpolation()
 {
-    using namespace RigTheMap;
     Simulation state;
     assert(state.Add(1, "Host"));
     auto &player = state.players.at(1);
@@ -53,7 +52,6 @@ void CheckInterpolation()
 void CheckLocalPrediction()
 {
     using namespace Canis;
-    using namespace RigTheMap;
     constexpr float step = 1.f / 60.f;
     Simulation state;
     assert(state.Add(1, "Host") && state.Add(2, "Guest"));
@@ -98,11 +96,11 @@ int main()
     CheckLocalPrediction();
     Canis::App app;
     auto &net = app.GetNetwork();
-    RigTheMap::NetworkGame game(net);
-    assert(net.Host(0, "Host", "assets/RigTheMap/native_arena.scene"));
+    NetworkGame game(net);
+    assert(net.Host(0, "Host", "assets/native_arena.scene"));
     game.Update(1.f / 60);
     assert(game.state.players.size() == 1);
-    game.state.phase = RigTheMap::Phase::Build;
+    game.state.phase = Phase::Build;
     game.state.remaining = 40;
     auto &player = game.state.players.at(1);
     player.position = {0, 0, 6};

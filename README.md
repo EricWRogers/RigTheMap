@@ -86,10 +86,10 @@ primary weapon, F7 restarts directly in combat and F9 restarts with the build ph
 
 ### Editing menu controls
 
-Open `project/assets/RigTheMap/Prefabs/MatchMenu.scene` and select a button.
+Open `project/assets/Prefabs/MatchMenu.scene` and select a button.
 In its `Canis::UIButton`, choose the target entity, target script, and named
 action. For example, **Play Local** is wired to `MainMenu` → **Play Local**.
-The action registrations are in the page scripts under `game/src/RigTheMap/UI`.
+The action registrations are in the page scripts under `game/src/UI`.
 
 A button's `MenuButton.row` supplies its live label, enabled state, and
 keyboard focus. Its `UIButton` binding chooses the function. On the map
@@ -103,26 +103,26 @@ Press Delete to clear an existing value while the field has focus.
 
 ## Inspector walkthrough
 
-1. Open [MainMenu.scene](project/assets/RigTheMap/MainMenu.scene) and select
+1. Open [MainMenu.scene](project/assets/MainMenu.scene) and select
    **Match director**. Its Inspector contains the menu, lobby, five maps, shared
    prefabs, movement values and round defaults. The map scenes contain
-   [TeamSpawn](game/include/RigTheMap/TeamSpawn.hpp) scripts that mark each team's
+   [TeamSpawn](game/include/TeamSpawn.hpp) scripts that mark each team's
    starting positions. Open the **Player** prefab for construction and combat
    effects, and the **SharkProjectile** prefab for trail settings. Keep the order
    of the map, weapon and construction slots
    when swapping assignments because the host and clients use the slot IDs.
 2. Expand **Match director** and select **Rifle definition**. Drag an audio asset
    onto `reloadSound`, or a scene prefab onto `viewmodel`. Open the assigned
-   [Rifle prefab](project/assets/RigTheMap/Prefabs/Rifle.scene) to edit its model
+   [Rifle prefab](project/assets/Prefabs/Rifle.scene) to edit its model
    and material. The weapon root is the grip, and the **Muzzle** child places
-   its flash and tracer. The [Avatar prefab](project/assets/RigTheMap/Prefabs/Avatar.scene)
+   its flash and tracer. The [Avatar prefab](project/assets/Prefabs/Avatar.scene)
    holds the same weapon prefab at its hand mount. To try the same workflow
    for construction, open **Trench
    Barricade definition** and drag a prefab onto `prefab`. Its bounds control
    the placed structure's collision and should match the replacement mesh.
-3. Open [GameHud.scene](project/assets/RigTheMap/Prefabs/GameHud.scene). Select
+3. Open [GameHud.scene](project/assets/Prefabs/GameHud.scene). Select
    **Game HUD** and drag widgets from the Hierarchy into the
-   [GameHud](game/include/RigTheMap/UI/GameHud.hpp) fields. In the same Inspector,
+   [GameHud](game/include/UI/GameHud.hpp) fields. In the same Inspector,
    expand **Health** and follow its `healthChanged` connection to
    `GameHud.OnHealthChanged`. The match copies the local player's replicated
    health into this component. Its **hurt** and **outOfHealth** signals call
@@ -133,29 +133,29 @@ Press Delete to clear an existing value while the field has focus.
 
 ## Port structure
 
-- [Simulation](game/src/RigTheMap/Simulation.cpp) owns health, movement,
+- [Simulation](game/src/Simulation.cpp) owns health, movement,
   construction, combat, round deadlines and respawns.
-  [Runtime](game/src/RigTheMap/Runtime.cpp) connects those rules to the
+  [Runtime](game/src/Runtime.cpp) connects those rules to the
   native Canis scene and input systems. Static world queries use Canis
   raycasts. Placed structures use editable bounds for authoritative collision.
-- [PlayerController](game/src/RigTheMap/Player/PlayerController.cpp) reads input in
+- [PlayerController](game/src/Player/PlayerController.cpp) reads input in
   `Update` and drives the host and offline simulation in `FixedUpdate`.
-  [WeaponController](game/src/RigTheMap/Weapons/WeaponController.cpp) handles viewmodel
+  [WeaponController](game/src/Weapons/WeaponController.cpp) handles viewmodel
   motion and scene-owned feedback using the SuperPupUtilities TimerManager.
-  [ConstructionTool](game/src/RigTheMap/Construction/ConstructionTool.cpp) explains placement
+  [ConstructionTool](game/src/Construction/ConstructionTool.cpp) explains placement
   rejections to the local player.
-- [NetworkGame](game/src/RigTheMap/NetworkGame.cpp) uses Canis NetworkSession for
+- [NetworkGame](game/src/Multiplayer/NetworkGame.cpp) uses Canis NetworkSession for
   direct and relay play. The host validates commands and publishes snapshots.
-- [Presentation](game/src/RigTheMap/Presentation.cpp) spawns the player, HUD,
+- [Presentation](game/src/Presentation.cpp) spawns the player, HUD,
   and menu, then connects their live instances.
-  [CombatFeedback](game/src/RigTheMap/CombatFeedback.cpp) plays confirmed combat
-  events and signals the hit marker. [CombatEffects](game/src/RigTheMap/CombatEffects.cpp)
+  [CombatFeedback](game/src/Effects/CombatFeedback.cpp) plays confirmed combat
+  events and signals the hit marker. [CombatEffects](game/src/Effects/CombatEffects.cpp)
   uses SuperPupUtilities Bullet for tracers.
-- [ConstructionView](game/src/RigTheMap/Construction/ConstructionView.cpp) owns placement
-  previews, pieces and pickups. [WorldActors](game/src/RigTheMap/WorldActors.cpp)
-  spawns avatars and sharks. [SharkView](game/src/RigTheMap/Weapons/SharkView.cpp) owns
-  each shark's trail. The [Muzzle prefab](project/assets/RigTheMap/Prefabs/Muzzle.scene)
-  contains both the flash and smoke. Each [EffectEmitter](game/src/RigTheMap/EffectEmitter.cpp)
+- [ConstructionView](game/src/Construction/ConstructionView.cpp) owns placement
+  previews, pieces and pickups. [WorldActors](game/src/WorldActors.cpp)
+  spawns avatars and sharks. [SharkView](game/src/Weapons/SharkView.cpp) owns
+  each shark's trail. The [Muzzle prefab](project/assets/Prefabs/Muzzle.scene)
+  contains both the flash and smoke. Each [EffectEmitter](game/src/Effects/EffectEmitter.cpp)
   plays its authored particles in `Ready`.
 
 The HUD uses the layout from Unity's `PlayerHUD.uxml` and `PlayerHUD.uss` with
@@ -171,7 +171,7 @@ Canis supports deterministic, offscreen scene capture. After building:
 
 ```bash
 ./scripts/capture-runtime-scene.sh \
-  assets/RigTheMap/MainMenu.scene validation/rig-the-map.png 1280 720 1
+  assets/MainMenu.scene validation/rig-the-map.png 1280 720 1
 ```
 
 The port was exercised through a full local match, all five map loads, Editor

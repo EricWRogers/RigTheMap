@@ -1,0 +1,28 @@
+shader:
+  path: assets/Maps/GameScene/materials/source-converted/Mat_BlockKit_Glowing_Blue-e60250fb
+color:
+- 1
+- 1
+- 1
+- 1
+roughnessValue: 1
+metallicValue: 1
+specularValue: 0.3
+backFaceCulling: true
+normalScale: 1
+emissionColor:
+- 1
+- 1
+- 1
+- 1
+emissionIntensity: 1.4915854930877686
+albedo:
+  path: assets/Maps/GameScene/textures/source-converted/Mat_BlockKit_Glowing_Blue-e60250fb-albedo.png
+normal:
+  path: assets/Maps/GameScene/textures/source-converted/Mat_BlockKit_Glowing_Blue-e60250fb-normal.png
+roughness:
+  path: assets/Maps/GameScene/textures/source-converted/Mat_BlockKit_Glowing_Blue-e60250fb-roughness-ao.png
+metallic:
+  path: assets/Maps/GameScene/textures/source-converted/Mat_BlockKit_Glowing_Blue-e60250fb-metallic.png
+emission:
+  path: assets/Maps/GameScene/textures/source-converted/Mat_BlockKit_Glowing_Blue-e60250fb-emission.png

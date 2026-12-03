@@ -1,0 +1,13 @@
+shader:
+  path: assets/shaders/model3d
+color:
+  - 0.8301887
+  - 0.8301887
+  - 0.8301887
+  - 1
+roughnessValue: 0.5
+metallicValue: 0
+specularValue: 0.3
+backFaceCulling: true
+albedo:
+  path: assets/Maps/IFestMap1/textures/Cathouse_openPBR_shader1_BaseColor-225eda75.png

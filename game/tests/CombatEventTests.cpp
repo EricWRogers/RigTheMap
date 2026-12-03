@@ -1,11 +1,10 @@
-#include <RigTheMap/CombatEvent.hpp>
-#include <RigTheMap/Simulation.hpp>
+#include <CombatEvent.hpp>
+#include <Simulation.hpp>
 #include <algorithm>
 #include <cmath>
 #include <iostream>
 #include <limits>
 #include <stdexcept>
-using namespace RigTheMap;
 #define CHECK(c)                                                                                             \
     do                                                                                                       \
     {                                                                                                        \

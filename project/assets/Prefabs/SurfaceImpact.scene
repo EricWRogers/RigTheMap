@@ -1,0 +1,53 @@
+Entities:
+- Entity: 6457002417234515822
+  Name: SurfaceImpact
+  Active: true
+  Canis::Transform:
+    active: true
+    position:
+    - 0
+    - 0
+    - 0
+    scale:
+    - 1
+    - 1
+    - 1
+    rotation:
+    - 0
+    - 0
+    - 0
+    - 1
+    parent: 0
+    children: []
+  Canis::ParticleEmitter:
+    playOnStart: false
+    destroyEntityWhenDone: true
+    spriteBurst: true
+    spriteColumns: 2
+    spriteRows: 2
+    spriteFrameCount: 4
+    spriteFrameRate: 24
+    spriteSize:
+    - 0.45
+    - 0.45
+    particleLifetime: 0.19
+    emissionDuration: 0.19
+    startColor:
+    - 0.93
+    - 0.85
+    - 0.7
+    - 0.9
+    endColor:
+    - 0.93
+    - 0.85
+    - 0.7
+    - 0
+    spriteScaleRange:
+    - 0.85
+    - 1.15
+    spriteRotationRange:
+    - -0.2
+    - 0.2
+  EffectEmitter:
+    sprite:
+      uuid: 2469096007352456624

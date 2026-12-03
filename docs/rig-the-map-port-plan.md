@@ -7,7 +7,7 @@ Build a native Canis game that feels like Rig the Map. The defining loop is a sh
 - Use the Unity project at `/home/eric/Git/RigTheMap`, inspected at `7be3e41`, for gameplay, authored values, map scale, and audiovisual references. Start with its weapon registry and assets, player prefabs, placement preview, match rules, and spawn scenes.
 - Use `/home/eric/Git/RigTheMapCanis` for its documented map conversions, asset provenance and playtest evidence. Review reusable rendered assets individually. Write DListers' gameplay in this checkout.
 - Use `/home/eric/Git/SPUTestGround` at `ddf2bb0` for the SuperPupUtilities library brought into DListers. Keep its namespace and mirrored source and header directories.
-- DListers pins Canis at `4b15878`. Keep this engine revision through the first playable slice. Put port-specific code under `game/include/RigTheMap/` and `game/src/RigTheMap/`, and content under `project/assets/RigTheMap/`.
+- DListers pins Canis at `4b15878`. Keep this engine revision through the first playable slice. Put port-specific code under `game/include/` and `game/src/`, and content under `project/assets/`.
 
 ## What to match in play
 
@@ -105,11 +105,11 @@ The playable port gives us a baseline for match rules, five maps, and direct and
 
 ## Effect reference
 
-The effects are authored in [Prefabs](../project/assets/RigTheMap/Prefabs).
+The effects are authored in [Prefabs](../project/assets/Prefabs).
 Combat, construction, and avatar effects are assigned on the **Player** prefab.
 The **SharkProjectile** prefab owns its trail, and the **GameHud** prefab owns
 damage, death, and respawn feedback. Imported textures are in
-[CombatEffects](../project/assets/RigTheMap/CombatEffects). The lifetimes below
+[CombatEffects](../project/assets/CombatEffects). The lifetimes below
 are the Canis settings. File names in the Unity column are from the original
 project's Assets folder.
 

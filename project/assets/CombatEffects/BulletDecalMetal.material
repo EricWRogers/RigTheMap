@@ -1,0 +1,12 @@
+shader:
+  uuid: 6400860063539446878
+albedo:
+  path: assets/CombatEffects/BulletHoleMetalThroughCutout.png
+normal:
+  path: assets/CombatEffects/BulletHoleMetalThroughNormal.png
+color: [1, 1, 1, 1]
+backFaceCulling: true
+normalScale: 0.5
+roughnessValue: 0.496
+metallicValue: 1
+specularValue: 0.2

@@ -1,4 +1,4 @@
-#include <RigTheMap/NetworkGame.hpp>
+#include <Multiplayer/NetworkGame.hpp>
 #include <cassert>
 #include <iostream>
 // Real simulation serialization, not a fabricated protocol response. The retained
@@ -6,12 +6,12 @@
 // the source game's 32-player / 96-placement state.
 int main()
 {
-    RigTheMap::Simulation host, client;
+    Simulation host, client;
     for (uint32_t id = 1; id <= 32; ++id)
         assert(host.Add(id, "Player " + std::to_string(id)));
     for (int i = 0; i < 96; ++i)
     {
-        RigTheMap::Block block;
+        Block block;
         block.owner = 1 + i % 32;
         block.kind = i % 7;
         block.x = float(i % 12) * 3;
@@ -19,9 +19,9 @@ int main()
         host.blocks.push_back(block);
     }
     auto source = host.Snapshot();
-    assert(source.size() > 1130 && source.size() <= RigTheMap::Wire::maxBytes);
-    auto chunks = RigTheMap::Wire::Pack(1, source);
-    RigTheMap::Wire::Assembly assembly;
+    assert(source.size() > 1130 && source.size() <= Wire::maxBytes);
+    auto chunks = Wire::Pack(1, source);
+    Wire::Assembly assembly;
     uint64_t revision = 0;
     std::string snapshot;
     for (size_t i = 1; i < chunks.size(); ++i)
@@ -51,7 +51,7 @@ int main()
             p.kills = p.deaths = 101;
             p.points = 1001;
             source = host.Snapshot();
-            chunks = RigTheMap::Wire::Pack(++nextRevision, source);
+            chunks = Wire::Pack(++nextRevision, source);
             bool complete = false;
             for (auto it = chunks.rbegin(); it != chunks.rend(); ++it)
                 complete = assembly.Accept(*it, revision, snapshot) || complete;

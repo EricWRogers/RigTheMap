@@ -1,0 +1,21 @@
+shader:
+  path: assets/shaders/model3d
+color:
+  - 0.8632076
+  - 0.8632076
+  - 0.8632076
+  - 1
+roughnessValue: 1
+metallicValue: 1
+specularValue: 0.3
+backFaceCulling: true
+albedo:
+  path: assets/Maps/PlazaMap/textures/Tex_SpawnPoint_BaseColor-2cc2fb75.png
+normal:
+  path: assets/Maps/PlazaMap/textures/Tex_SpawnPoint_Normal-83f31751.png
+emission:
+  path: assets/Maps/PlazaMap/textures/Tex_SpawnPoint_Emissive-b7ee561a.png
+roughness:
+  path: assets/Maps/PlazaMap/textures/6b3c7b355e04a2c48a72fc9b130bb5dd-roughness.png
+metallic:
+  path: assets/Maps/PlazaMap/textures/6b3c7b355e04a2c48a72fc9b130bb5dd-metallic.png

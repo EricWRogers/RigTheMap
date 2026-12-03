@@ -1,0 +1,28 @@
+shader:
+  path: assets/Maps/GameScene/materials/source-converted/Mat_Wall_2x4-856c34a8
+color:
+- 1
+- 1
+- 1
+- 1
+roughnessValue: 1
+metallicValue: 1
+specularValue: 0.3
+backFaceCulling: true
+albedo:
+  path: assets/Maps/GameScene/textures/source-converted/Mat_Wall_2x4-856c34a8-albedo.png
+normal:
+  path: assets/Maps/GameScene/textures/source-converted/Mat_Wall_2x4-856c34a8-normal.png
+normalScale: 1
+emissionColor:
+- 1
+- 1
+- 1
+- 1
+emissionIntensity: 1.0
+roughness:
+  path: assets/Maps/GameScene/textures/source-converted/Mat_Wall_2x4-856c34a8-roughness-ao.png
+metallic:
+  path: assets/Maps/GameScene/textures/source-converted/Mat_Wall_2x4-856c34a8-metallic.png
+emission:
+  path: assets/Maps/GameScene/textures/source-converted/Mat_Wall_2x4-856c34a8-emission.png

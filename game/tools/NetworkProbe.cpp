@@ -1,5 +1,5 @@
 #include <Canis/App.hpp>
-#include <RigTheMap/NetworkGame.hpp>
+#include <Multiplayer/NetworkGame.hpp>
 #include <chrono>
 #include <cmath>
 #include <cstdlib>
@@ -15,12 +15,12 @@ int main(int argc, char **argv)
     int port = std::atoi(argv[3]);
     Canis::App app;
     auto &net = app.GetNetwork();
-    RigTheMap::NetworkGame game(net);
+    NetworkGame game(net);
     // Explicit authoritative test arena, independent of changing imported map spawns.
     game.state.spawns = {{{{0, 0, 6}}, {{0, 0, -6}}}};
     game.state.config.lives = 1;
     game.state.config.buildSeconds = 1;
-    constexpr auto scene = "assets/RigTheMap/native_arena.scene";
+    constexpr auto scene = "assets/native_arena.scene";
     bool ok =
         host ? (relay ? net.HostRelay("127.0.0.1", port, "Host", scene, 4) : net.Host(port, "Host", scene))
              : (relay ? net.JoinRelay("127.0.0.1", std::atoi(argv[4]), port, "Guest", scene)
@@ -70,7 +70,7 @@ int main(int argc, char **argv)
         moved |= std::abs(b.position.x) > .05f;
         jumped |= b.position.y > .1f;
         damaged |= b.health > 0 && b.health < 100;
-        if (s.phase == RigTheMap::Phase::Lobby)
+        if (s.phase == Phase::Lobby)
         {
             if (!readySent)
             {
@@ -83,7 +83,7 @@ int main(int argc, char **argv)
                 startSent = true;
             }
         }
-        if (s.phase == RigTheMap::Phase::Build)
+        if (s.phase == Phase::Build)
         {
             if (!placeSent)
             {
@@ -93,7 +93,7 @@ int main(int argc, char **argv)
             if (!host)
                 game.Send("input", phaseAge < .25f ? "0 1 3.14159 0 0 1 0" : "0 0 3.14159 0 0 0 0");
         }
-        if (!host && !malice && s.phase == RigTheMap::Phase::Build)
+        if (!host && !malice && s.phase == Phase::Build)
         {
             game.Send("health", "999"); // client cannot author health
             game.Send("start");         // host-only action
@@ -105,7 +105,7 @@ int main(int argc, char **argv)
             net.SendGameAction("rtm2", "2 R 1 return zz");
             malice = true;
         }
-        if (s.phase == RigTheMap::Phase::Fight && host)
+        if (s.phase == Phase::Fight && host)
         {
             // Fixed secondary is available for all randomized primaries. Aim at the
             // actual moving authoritative target, never edit health or force victory.
@@ -155,7 +155,7 @@ int main(int argc, char **argv)
             reloadStage = 1;
         if (!host && reloadStage == 1 && a.selected == 4 && a.weapon.ammo == 6 && a.weapon.reload == 0)
             reloaded = true;
-        if (s.phase == RigTheMap::Phase::Over)
+        if (s.phase == Phase::Over)
         {
             end += dt;
             // Capture while both players exist, then keep pumping transport
