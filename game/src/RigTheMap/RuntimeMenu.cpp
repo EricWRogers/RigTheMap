@@ -337,7 +337,7 @@ void Runtime::UpdateMenus(std::uint32_t _id)
                 if (action == 28)
                     OpenScreen(m_settingsReturn);
                 if (action == 29)
-                    window.RequestClose();
+                    m_app.scene.QuitGame();
                 if (action >= 30 && action <= 32)
                     SetVolume(action - 30, selection.volume, 1);
             }
