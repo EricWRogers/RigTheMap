@@ -10,6 +10,7 @@ using namespace Canis;
 
 void Runtime::StartPractice(bool _build)
 {
+    SaveConnectionFields();
     if (m_loadedPath != MapPath(m_selectedMap) || m_app.scene.GetPath() != m_loadedPath)
     {
         m_pendingPractice = _build ? 1 : 0;
@@ -24,7 +25,7 @@ void Runtime::StartPractice(bool _build)
     ApplyTuning(candidate);
     // Use exactly the same authoritative name validator as connect(), before
     // touching the live network session or simulation.
-    if (!candidate.Add(1, m_fields[0]))
+    if (!candidate.Add(1, m_connection.playerName))
     {
         fail("Name: 1-24 printable characters, no | , ;");
         return;

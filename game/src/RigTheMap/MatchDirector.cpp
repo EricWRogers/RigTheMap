@@ -1,11 +1,11 @@
 #include <Canis/AssetManager.hpp>
 #include <Canis/ConfigHelper.hpp>
 #include <Canis/Debug.hpp>
-#include <RigTheMap/Construction.hpp>
-#include <RigTheMap/ConstructionDefinition.hpp>
+#include <RigTheMap/Construction/Construction.hpp>
+#include <RigTheMap/Construction/ConstructionDefinition.hpp>
 #include <RigTheMap/Maps.hpp>
 #include <RigTheMap/MatchDirector.hpp>
-#include <RigTheMap/WeaponDefinition.hpp>
+#include <RigTheMap/Weapons/WeaponDefinition.hpp>
 using namespace Canis;
 
 // CANIS EDITOR EXPORTS BEGIN RigTheMap::MatchDirector

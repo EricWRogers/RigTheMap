@@ -5,7 +5,7 @@
 #include <RigTheMap/EffectEmitter.hpp>
 #include <RigTheMap/MatchDirector.hpp>
 #include <RigTheMap/Simulation.hpp>
-#include <RigTheMap/WeaponController.hpp>
+#include <RigTheMap/Weapons/WeaponController.hpp>
 #include <RigTheMap/WorldActors.hpp>
 #include <sstream>
 

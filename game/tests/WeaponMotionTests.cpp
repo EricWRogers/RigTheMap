@@ -1,4 +1,4 @@
-#include <RigTheMap/WeaponMotion.hpp>
+#include <RigTheMap/Weapons/WeaponMotion.hpp>
 #include <cassert>
 #include <cmath>
 #include <iostream>

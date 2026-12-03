@@ -1,10 +1,10 @@
 #pragma once
 #include <RigTheMap/CombatEvent.hpp>
-#include <RigTheMap/Construction.hpp>
+#include <RigTheMap/Construction/Construction.hpp>
 #include <RigTheMap/Maps.hpp>
-#include <RigTheMap/Player.hpp>
+#include <RigTheMap/Player/Player.hpp>
 #include <RigTheMap/Rounds.hpp>
-#include <RigTheMap/Weapons.hpp>
+#include <RigTheMap/Weapons/Weapons.hpp>
 #include <functional>
 #include <map>
 #include <optional>

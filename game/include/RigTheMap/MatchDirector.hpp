@@ -2,10 +2,10 @@
 
 #include <Canis/AssetHandle.hpp>
 #include <Canis/Entity.hpp>
-#include <RigTheMap/Construction.hpp>
+#include <RigTheMap/Construction/Construction.hpp>
 #include <RigTheMap/Gameplay.hpp>
 #include <RigTheMap/Rounds.hpp>
-#include <RigTheMap/Weapons.hpp>
+#include <RigTheMap/Weapons/Weapons.hpp>
 #include <string>
 
 namespace Canis

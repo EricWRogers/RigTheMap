@@ -1,11 +1,12 @@
 #pragma once
 
 #include <Canis/App.hpp>
-#include <RigTheMap/ConstructionTool.hpp>
-#include <RigTheMap/GameHud.hpp>
+#include <RigTheMap/UI/ConnectionFields.hpp>
+#include <RigTheMap/Construction/ConstructionTool.hpp>
+#include <RigTheMap/UI/GameHud.hpp>
 #include <RigTheMap/MatchDirector.hpp>
-#include <RigTheMap/MenuFrame.hpp>
-#include <RigTheMap/PlayerController.hpp>
+#include <RigTheMap/UI/MenuFrame.hpp>
+#include <RigTheMap/Player/PlayerController.hpp>
 #include <optional>
 
 namespace RigTheMap
@@ -26,7 +27,12 @@ class Presentation
     {
         return m_camera && m_hudRoot && m_menuRoot;
     }
-    MenuSelection ConsumeMenuAction();
+    void ActivateMenu(std::string_view _row, std::string_view _direction = {});
+    ConnectionFields *Fields()
+    {
+        return m_menuRoot ? m_menuRoot.GetScript<ConnectionFields>() : nullptr;
+    }
+    const Canis::Entity *FocusedInput() const;
     ConstructionTool *BuildTool()
     {
         return m_rigRoot ? m_rigRoot.GetScript<ConstructionTool>() : nullptr;

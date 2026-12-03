@@ -84,6 +84,23 @@ team to win two rounds wins the match.
 Use Tab to view the scoreboard in a match. In local practice, F2/F3 cycle the
 primary weapon, F7 restarts directly in combat and F9 restarts with the build phase.
 
+### Editing menu controls
+
+Open `project/assets/RigTheMap/Prefabs/MatchMenu.scene` and select a button.
+In its `Canis::UIButton`, choose the target entity, target script, and named
+action. For example, **Play Local** is wired to `MainMenu` → **Play Local**.
+The action registrations are in the page scripts under `game/src/RigTheMap/UI`.
+
+A button's `MenuButton.row` supplies its live label, enabled state, and
+keyboard focus. Its `UIButton` binding chooses the function. On the map
+selection page, each `MapChoice` also has an editable scene reference.
+
+For text fields, select the row's `Canis::UIInputField`. Its `displayEntity`
+points to the text label, and its `targetEntity`, `targetScript`, and
+`targetProperty` bind the value to `ConnectionFields` on the menu root.
+Set the placeholder, allowed characters, and length limit on the input field.
+Press Delete to clear an existing value while the field has focus.
+
 ## Inspector walkthrough
 
 1. Open [MainMenu.scene](project/assets/RigTheMap/MainMenu.scene) and select
@@ -105,7 +122,7 @@ primary weapon, F7 restarts directly in combat and F9 restarts with the build ph
    the placed structure's collision and should match the replacement mesh.
 3. Open [GameHud.scene](project/assets/RigTheMap/Prefabs/GameHud.scene). Select
    **Game HUD** and drag widgets from the Hierarchy into the
-   [GameHud](game/include/RigTheMap/GameHud.hpp) fields. In the same Inspector,
+   [GameHud](game/include/RigTheMap/UI/GameHud.hpp) fields. In the same Inspector,
    expand **Health** and follow its `healthChanged` connection to
    `GameHud.OnHealthChanged`. The match copies the local player's replicated
    health into this component. Its **hurt** and **outOfHealth** signals call
@@ -121,11 +138,11 @@ primary weapon, F7 restarts directly in combat and F9 restarts with the build ph
   [Runtime](game/src/RigTheMap/Runtime.cpp) connects those rules to the
   native Canis scene and input systems. Static world queries use Canis
   raycasts. Placed structures use editable bounds for authoritative collision.
-- [PlayerController](game/src/RigTheMap/PlayerController.cpp) reads input in
+- [PlayerController](game/src/RigTheMap/Player/PlayerController.cpp) reads input in
   `Update` and drives the host and offline simulation in `FixedUpdate`.
-  [WeaponController](game/src/RigTheMap/WeaponController.cpp) handles viewmodel
+  [WeaponController](game/src/RigTheMap/Weapons/WeaponController.cpp) handles viewmodel
   motion and scene-owned feedback using the SuperPupUtilities TimerManager.
-  [ConstructionTool](game/src/RigTheMap/ConstructionTool.cpp) explains placement
+  [ConstructionTool](game/src/RigTheMap/Construction/ConstructionTool.cpp) explains placement
   rejections to the local player.
 - [NetworkGame](game/src/RigTheMap/NetworkGame.cpp) uses Canis NetworkSession for
   direct and relay play. The host validates commands and publishes snapshots.
@@ -134,9 +151,9 @@ primary weapon, F7 restarts directly in combat and F9 restarts with the build ph
   [CombatFeedback](game/src/RigTheMap/CombatFeedback.cpp) plays confirmed combat
   events and signals the hit marker. [CombatEffects](game/src/RigTheMap/CombatEffects.cpp)
   uses SuperPupUtilities Bullet for tracers.
-- [ConstructionView](game/src/RigTheMap/ConstructionView.cpp) owns placement
+- [ConstructionView](game/src/RigTheMap/Construction/ConstructionView.cpp) owns placement
   previews, pieces and pickups. [WorldActors](game/src/RigTheMap/WorldActors.cpp)
-  spawns avatars and sharks. [SharkView](game/src/RigTheMap/SharkView.cpp) owns
+  spawns avatars and sharks. [SharkView](game/src/RigTheMap/Weapons/SharkView.cpp) owns
   each shark's trail. The [Muzzle prefab](project/assets/RigTheMap/Prefabs/Muzzle.scene)
   contains both the flash and smoke. Each [EffectEmitter](game/src/RigTheMap/EffectEmitter.cpp)
   plays its authored particles in `Ready`.

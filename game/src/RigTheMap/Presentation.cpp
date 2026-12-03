@@ -3,14 +3,14 @@
 #include <Canis/Debug.hpp>
 #include <Canis/Window.hpp>
 #include <RigTheMap/CombatFeedback.hpp>
-#include <RigTheMap/ConstructionView.hpp>
-#include <RigTheMap/MatchMenu.hpp>
-#include <RigTheMap/PlayerFeedback.hpp>
-#include <RigTheMap/PlayerMotion.hpp>
-#include <RigTheMap/PlayerRig.hpp>
+#include <RigTheMap/Construction/ConstructionView.hpp>
+#include <RigTheMap/UI/MatchMenu.hpp>
+#include <RigTheMap/UI/PlayerFeedback.hpp>
+#include <RigTheMap/Player/PlayerMotion.hpp>
+#include <RigTheMap/Player/PlayerRig.hpp>
 #include <RigTheMap/Presentation.hpp>
 #include <RigTheMap/Simulation.hpp>
-#include <RigTheMap/WeaponController.hpp>
+#include <RigTheMap/Weapons/WeaponController.hpp>
 #include <RigTheMap/WorldActors.hpp>
 #include <SuperPupUtilities/Helper/Health.hpp>
 #include <SuperPupUtilities/Helper/Timer.hpp>
@@ -42,12 +42,12 @@ bool Presentation::Create()
         Debug::Error("The player prefab needs its camera, gameplay scripts and recoil timer");
         return false;
     }
-    if (!m_menuRoot || !m_menuRoot.GetScript<MatchMenu>() ||
+    if (!Fields() || !m_menuRoot.GetScript<MatchMenu>() ||
         !m_hudRoot || !m_hudRoot.GetScript<GameHud>() || !m_hudRoot.GetScript<PlayerFeedback>() ||
         !m_hudRoot.TryGetComponent<SuperPupUtilities::Helper::Health>() ||
         !m_hudRoot.TryGetComponent<SuperPupUtilities::Helper::Timer>())
     {
-        Debug::Error("The menu and HUD prefabs need their scripts, HUD health and damage timer");
+        Debug::Error("The menu and HUD prefabs need their scripts, connection fields, HUD health and damage timer");
         return false;
     }
 
@@ -63,10 +63,19 @@ bool Presentation::Create()
     return true;
 }
 
-MenuSelection Presentation::ConsumeMenuAction()
+const Entity *Presentation::FocusedInput() const
 {
-    const auto *menu = m_menuRoot ? m_menuRoot.GetScript<MatchMenu>() : nullptr;
-    return menu ? menu->ConsumeAction() : MenuSelection{};
+    auto &registry = m_app.scene.GetRegistry();
+    for (const auto [handle, field] : registry.view<UIInputField>().each())
+        if (field.focused)
+            return field.entity;
+    return nullptr;
+}
+
+void Presentation::ActivateMenu(std::string_view _row, std::string_view _direction)
+{
+    if (auto *menu = m_menuRoot ? m_menuRoot.GetScript<MatchMenu>() : nullptr)
+        menu->Activate(_row, _direction);
 }
 
 void Presentation::Draw(const Simulation &_match, uint32_t _local, const MenuFrame &_menu, bool _showMenu,

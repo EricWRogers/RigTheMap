@@ -32,8 +32,6 @@ Runtime::Runtime(App &_a) : m_app(_a), m_game(_a.GetNetwork()), m_view(_a, m_ass
         for (int i = 0; i < mapCount; ++i)
             if (name == maps[i].name)
                 m_selectedMap = i;
-    if (auto port = std::getenv("RTM_PORT"))
-        m_fields[2] = port;
 }
 
 MatchDirector *Runtime::FindMatchDirector() const
@@ -57,7 +55,7 @@ bool Runtime::Initialize()
     }
     if (!director->ReadAssets(m_assets))
         return false;
-    m_relayAddress = director->relayAddress;
+    m_connection.relayAddress = director->relayAddress;
     ApplyTuning(m_game.state);
     m_game.state.ConfigureMap(maps[m_selectedMap].name);
     if (m_demo || m_validating || std::getenv("RTM_LOCAL"))
@@ -87,7 +85,6 @@ std::string Runtime::MapPath(int _index) const
 
 Runtime::~Runtime()
 {
-    EndMenuEdit();
     if (auto *window = m_app.scene.TryGetWindow())
         window->LockMouse(false);
     const bool wasOffline = m_game.net.IsOffline();
@@ -217,6 +214,7 @@ bool Runtime::PrepareScene()
         m_created = m_view.Create();
         if (!m_created)
             return false;
+        RestoreConnectionFields();
         if (!m_practice)
             ReadTeamSpawns(m_game.state);
         m_view.Controller()->SetFixedStep([this](float _step) {
@@ -266,11 +264,15 @@ void Runtime::Update(float _dt)
     auto &input = m_app.scene.GetInputManager();
     const auto id = m_practice ? 1 : m_game.net.GetLocalClientId();
     auto &state = m_game.state;
-    UpdateMenus(id);
+    // Canis may have already used Escape or Enter to blur the field this frame.
+    const bool inputFieldHandledKey = m_hadInputFocus || m_view.FocusedInput();
+    UpdateMenus(inputFieldHandledKey);
+    m_hadInputFocus = m_view.FocusedInput();
+    const bool editing = inputFieldHandledKey || m_hadInputFocus;
     // Cancel/navigation above must remain live while scenes are pending.
     if (m_app.scene.GetPath() != m_loadedPath || !m_created)
         return;
-    if (m_practice && !m_editing)
+    if (m_practice && !editing)
     {
         if (input.JustPressedKey(Key::F7))
             StartPractice();
@@ -286,7 +288,7 @@ void Runtime::Update(float _dt)
     }
     if (!m_created)
         return;
-    if (!m_editing)
+    if (!editing)
     {
         if (input.JustPressedKey(Key::F5))
             ToggleReady(id);

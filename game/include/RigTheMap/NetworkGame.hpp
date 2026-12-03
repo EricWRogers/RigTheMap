@@ -2,7 +2,7 @@
 #include <Canis/Network.hpp>
 #include <RigTheMap/Simulation.hpp>
 #include <RigTheMap/LocalPrediction.hpp>
-#include <RigTheMap/PlayerMotion.hpp>
+#include <RigTheMap/Player/PlayerMotion.hpp>
 #include <deque>
 namespace RigTheMap
 {

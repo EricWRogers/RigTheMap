@@ -1,12 +1,12 @@
 #include "PresentationSupport.hpp"
 
 #include <Canis/ConfigHelper.hpp>
-#include <RigTheMap/AvatarPose.hpp>
-#include <RigTheMap/AvatarWeapon.hpp>
+#include <RigTheMap/Player/AvatarPose.hpp>
+#include <RigTheMap/Weapons/AvatarWeapon.hpp>
 #include <RigTheMap/EffectEmitter.hpp>
 #include <RigTheMap/MatchDirector.hpp>
-#include <RigTheMap/PlayerMotion.hpp>
-#include <RigTheMap/SharkView.hpp>
+#include <RigTheMap/Player/PlayerMotion.hpp>
+#include <RigTheMap/Weapons/SharkView.hpp>
 #include <RigTheMap/Simulation.hpp>
 #include <RigTheMap/WorldActors.hpp>
 #include <sstream>

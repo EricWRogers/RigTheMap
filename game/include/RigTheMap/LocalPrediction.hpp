@@ -1,6 +1,6 @@
 #pragma once
 
-#include <RigTheMap/Player.hpp>
+#include <RigTheMap/Player/Player.hpp>
 #include <RigTheMap/Rounds.hpp>
 #include <deque>
 #include <optional>

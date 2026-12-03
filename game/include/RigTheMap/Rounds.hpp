@@ -1,5 +1,5 @@
 #pragma once
-#include <RigTheMap/Weapons.hpp>
+#include <RigTheMap/Weapons/Weapons.hpp>
 
 namespace RigTheMap
 {
