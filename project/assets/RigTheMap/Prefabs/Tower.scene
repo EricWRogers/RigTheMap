@@ -1,0 +1,35 @@
+Entities:
+- Entity: 16950133526683997079
+  Name: Tower
+  Active: true
+  Canis::Transform:
+    active: true
+    position:
+    - 0
+    - 0
+    - 0
+    scale:
+    - 1
+    - 1
+    - 1
+    rotation:
+    - 0
+    - 0
+    - 0
+    - 1
+    parent: 0
+    children: []
+  Canis::Model:
+    ModelAsset:
+      uuid: 16606889927765653443
+  Canis::Material:
+    color:
+    - 1
+    - 1
+    - 1
+    - 1
+    MaterialAsset:
+      uuid: 1952852953566890885
+    MaterialSlots:
+    - uuid: 1952852953566890885
+    - uuid: 941769980079124809

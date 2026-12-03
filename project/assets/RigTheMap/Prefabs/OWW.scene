@@ -1,0 +1,35 @@
+Entities:
+- Entity: 417132657892365393
+  Name: OWW
+  Active: true
+  Canis::Transform:
+    active: true
+    position:
+    - 0
+    - 0
+    - 0
+    scale:
+    - 1
+    - 1
+    - 1
+    rotation:
+    - 0
+    - 0
+    - 0
+    - 1
+    parent: 0
+    children: []
+  Canis::Model:
+    ModelAsset:
+      uuid: 9138169168004449890
+  Canis::Material:
+    color:
+    - 1
+    - 1
+    - 1
+    - 1
+    MaterialAsset:
+      uuid: 1052405085496946177
+    MaterialSlots:
+    - uuid: 1052405085496946177
+    - uuid: 941769980079124809

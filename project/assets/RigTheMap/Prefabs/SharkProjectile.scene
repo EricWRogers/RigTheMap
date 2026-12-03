@@ -1,0 +1,40 @@
+Entities:
+- Entity: 4174533406590120083
+  Name: SharkProjectile
+  Active: true
+  Canis::Transform:
+    active: true
+    position:
+    - 0
+    - 0
+    - 0
+    scale:
+    - 0.75
+    - 0.75
+    - 0.75
+    rotation:
+    - 0
+    - 0
+    - 0
+    - 1
+    parent: 0
+    children: []
+  Canis::Model:
+    ModelAsset:
+      uuid: 376907964560361806
+  Canis::Material:
+    color:
+    - 1
+    - 1
+    - 1
+    - 1
+    MaterialAsset:
+      uuid: 10431790470751850998
+    MaterialSlots:
+    - uuid: 10431790470751850998
+  RigTheMap::SharkView:
+    trail:
+      uuid: 10252322822911232050
+    trailInterval: 0.035
+    wiggleSpeed: 18
+    wiggleAngle: 0.12

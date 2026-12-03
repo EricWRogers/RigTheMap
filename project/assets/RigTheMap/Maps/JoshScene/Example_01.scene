@@ -1,0 +1,5448 @@
+Environment:
+  SkyboxAsset:
+    uuid: 8391017755128234805
+  ClearColor:
+    - 0.025
+    - 0.03
+    - 0.04
+    - 1
+  AmbientLight:
+    - 0.16
+    - 0.18
+    - 0.22
+    - 1
+  AmbientLightIntensity: 0.4
+  Baking:
+    Lightmaps: true
+    StaticShadows: true
+    Occlusion: true
+  LightingProbes:
+    - Enabled: true
+      CachePath: assets/RigTheMap/Maps/JoshScene/baked/probe-0.probe
+      Position:
+        - -5.95677
+        - 1.7133446
+        - 24.143974
+      HalfExtents:
+        - 6
+        - 1.9212952
+        - 7.1
+      BlendDistance: 1
+      DiffuseIntensity: 0.2
+      SpecularIntensity: 1
+      NearClip: 0.3
+      FarClip: 1000
+    - Enabled: true
+      CachePath: assets/RigTheMap/Maps/JoshScene/baked/probe-1.probe
+      Position:
+        - 2.833231
+        - 7.892049
+        - 8.343971
+      HalfExtents:
+        - 25.96
+        - 10.525
+        - 26.7
+      BlendDistance: 1
+      DiffuseIntensity: 0.2
+      SpecularIntensity: 1
+      NearClip: 0.3
+      FarClip: 1000
+Entities:
+  - Entity: 905100000000000000
+    Name: LightingProfile
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - 0
+        - 0
+        - -0
+      rotation:
+        - -0
+        - -0
+        - 0
+        - 1
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 0
+      children:
+        []
+  - Entity: 905100000000000001
+    Name: GhostSpawnerManager
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - 6.54828
+        - 0
+        - -2.04597
+      rotation:
+        - -0
+        - -0
+        - 0
+        - 1
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 0
+      children:
+        []
+  - Entity: 905100000000000002
+    Name: ProbeVolumePerSceneData
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - 0
+        - 0
+        - -0
+      rotation:
+        - -0
+        - -0
+        - 0
+        - 1
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 0
+      children:
+        []
+  - Entity: 905100000000000003
+    Name: GameResourcesSubScene
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - 0
+        - 0
+        - -0
+      rotation:
+        - -0
+        - -0
+        - 0
+        - 1
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 0
+      children:
+        []
+  - Entity: 905100000000000004
+    Name: Stairwell
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -20.533201
+        - -0.48461103
+        - -9.791174
+      rotation:
+        - 0
+        - 0
+        - -0
+        - 1
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000044
+      children:
+        - 905100000000000083
+        - 905100000000000084
+        - 905100000000000085
+        - 905100000000000086
+        - 905100000000000087
+        - 905100000000000089
+        - 905100000000000091
+        - 905100000000000092
+        - 905100000000000115
+        - 905100000000000116
+        - 905100000000000117
+        - 905100000000000118
+        - 905100000000000119
+        - 905100000000000120
+        - 905100000000000121
+        - 905100000000000122
+  - Entity: 905100000000000005
+    Name: Battlefield
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - 0
+        - 0
+        - -0
+      rotation:
+        - -0
+        - -0
+        - 0
+        - 1
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 0
+      children:
+        []
+  - Entity: 905100000000000006
+    Name: Spot Light (18)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -43.86
+        - 0.47
+        - 34.59
+      rotation:
+        - -0.5000007
+        - -0.4999993
+        - -0.4999993
+        - 0.5000007
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000066
+      children:
+        []
+    Canis::PointLight:
+      enabled: true
+      color:
+        - 0.8526072
+        - 0.9103774
+        - 0.7815504
+        - 1
+      intensity: 4.54
+      range: 6.4896846
+    Canis::BakeLight:
+      type: 0
+      spotAngle: 61.900986
+      innerAngle: 21.80208
+  - Entity: 905100000000000007
+    Name: Pfb_simpleWall_2x4x0_4 (3)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -33.96
+        - -3.600001
+        - -1.7999716
+      rotation:
+        - 0
+        - -4.6193594e-07
+        - -0
+        - 1
+      scale:
+        - 4
+        - 2
+        - 1
+      parent: 905100000000000012
+      children:
+        []
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 1
+        - 2.0000005
+        - 0.40000105
+      offset:
+        - -0.5
+        - 1.0000002
+        - 0.20000052
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_SideTrimSheet-1f96d137.material
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_Wall_2x4-856c34a8.material
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_SimpleWallsFloors-4300003.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+  - Entity: 905100000000000008
+    Name: Pfb_wall_4x2_StripeBlue (1)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - 0.20035362
+        - -3.600001
+        - 18.600044
+      rotation:
+        - 0
+        - -0.70710695
+        - -0
+        - -0.7071067
+      scale:
+        - 2
+        - 2
+        - 2
+      parent: 905100000000000012
+      children:
+        []
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_WallKit-4300001.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 0.9714651
+        - 1.971465
+        - 0.21413898
+      offset:
+        - -0.48622632
+        - 0.9857325
+        - 0.106808454
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_WallKit_GreenStripeVariant-ff060a5d.material
+  - Entity: 905100000000000009
+    Name: Pfb_wall_4x2_StripeBlue (23)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -45.786026
+        - -3.600001
+        - 28.600029
+      rotation:
+        - 0
+        - 0.70710564
+        - -0
+        - -0.707108
+      scale:
+        - 2
+        - 2
+        - 2
+      parent: 905100000000000012
+      children:
+        []
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_WallKit-4300001.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 0.9714651
+        - 1.971465
+        - 0.21413898
+      offset:
+        - -0.48622632
+        - 0.9857325
+        - 0.106808454
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_WallKit_GreenStripeVariant-ff060a5d.material
+  - Entity: 905100000000000010
+    Name: LeaderboardSpawner
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - 0
+        - 0
+        - -0
+      rotation:
+        - -0
+        - -0
+        - 0
+        - 1
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 0
+      children:
+        []
+  - Entity: 905100000000000011
+    Name: geo_spawnPad_Arrows
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -0
+        - 0
+        - -0
+      rotation:
+        - -0
+        - 0
+        - -0
+        - 1
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000057
+      children:
+        []
+    Canis::Material:
+      MaterialSlots:
+        - ~
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_SpawnPad-4300003.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::MeshCollider:
+      active: true
+      useAttachedModel: true
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+  - Entity: 905100000000000012
+    Name: EnvironmentLevelBaseWallsFloors
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -1.7729053
+        - -2.4371204
+        - -3.6808677
+      rotation:
+        - 0
+        - 0
+        - -0
+        - 1
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000044
+      children:
+        - 905100000000000007
+        - 905100000000000008
+        - 905100000000000009
+        - 905100000000000016
+        - 905100000000000017
+        - 905100000000000018
+        - 905100000000000019
+        - 905100000000000020
+        - 905100000000000021
+        - 905100000000000022
+        - 905100000000000023
+        - 905100000000000025
+        - 905100000000000026
+        - 905100000000000027
+        - 905100000000000031
+        - 905100000000000036
+        - 905100000000000039
+        - 905100000000000042
+        - 905100000000000043
+        - 905100000000000045
+        - 905100000000000046
+        - 905100000000000047
+        - 905100000000000050
+        - 905100000000000051
+        - 905100000000000054
+        - 905100000000000056
+        - 905100000000000058
+        - 905100000000000059
+        - 905100000000000062
+        - 905100000000000063
+        - 905100000000000065
+        - 905100000000000072
+        - 905100000000000073
+        - 905100000000000079
+        - 905100000000000080
+        - 905100000000000088
+        - 905100000000000090
+        - 905100000000000093
+        - 905100000000000095
+        - 905100000000000097
+        - 905100000000000098
+        - 905100000000000099
+        - 905100000000000100
+        - 905100000000000101
+        - 905100000000000102
+        - 905100000000000103
+        - 905100000000000104
+        - 905100000000000105
+        - 905100000000000106
+        - 905100000000000107
+        - 905100000000000108
+        - 905100000000000114
+        - 905100000000000125
+        - 905100000000000127
+        - 905100000000000129
+        - 905100000000000131
+        - 905100000000000132
+        - 905100000000000133
+        - 905100000000000136
+  - Entity: 905100000000000013
+    Name: geo_interiorParticleSprite
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -0
+        - 0
+        - -0
+      rotation:
+        - -0
+        - 0
+        - -0
+        - 1
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000057
+      children:
+        []
+    Canis::Material:
+      MaterialSlots:
+        - ~
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_SpawnPad-4300001.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::MeshCollider:
+      active: true
+      useAttachedModel: true
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+  - Entity: 905100000000000014
+    Name: Point Light (7)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -23.58287
+        - -4.6615877
+        - -0.13730627
+      rotation:
+        - 0
+        - 0
+        - -0
+        - 1
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000066
+      children:
+        []
+    Canis::PointLight:
+      enabled: true
+      color:
+        - 0.6487184
+        - 0.8208345
+        - 0.9292453
+        - 1
+      intensity: 3.69
+      range: 10
+    Canis::BakeLight:
+      type: 2
+      spotAngle: 30
+      innerAngle: 21.80208
+  - Entity: 905100000000000015
+    Name: Spot Light (6)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -36.57255
+        - 0.7708292
+        - 18.11916
+      rotation:
+        - -0.5000007
+        - 0.4999993
+        - 0.4999993
+        - 0.5000007
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000066
+      children:
+        []
+    Canis::PointLight:
+      enabled: true
+      color:
+        - 0.8526072
+        - 0.9103774
+        - 0.7815504
+        - 1
+      intensity: 4.54
+      range: 3.17
+    Canis::BakeLight:
+      type: 0
+      spotAngle: 61.900986
+      innerAngle: 21.80208
+  - Entity: 905100000000000016
+    Name: Pfb_wall_4x2_StripeBlue (30)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -41.858
+        - -3.6000013
+        - 43.05
+      rotation:
+        - 0
+        - 1
+        - -0
+        - -2.2798774e-06
+      scale:
+        - 2
+        - 2
+        - 2
+      parent: 905100000000000012
+      children:
+        []
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 0.9714651
+        - 1.971465
+        - 0.21413898
+      offset:
+        - -0.48622632
+        - 0.9857325
+        - 0.106808454
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_WallKit-4300001.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_WallKit_GreenStripeVariant-ff060a5d.material
+  - Entity: 905100000000000017
+    Name: Pfb_wall_4x2_StripeBlue (33)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -45.799644
+        - -3.6000013
+        - 2.6000335
+      rotation:
+        - 0
+        - -0.7071073
+        - -0
+        - 0.7071063
+      scale:
+        - 2
+        - 2
+        - 2
+      parent: 905100000000000012
+      children:
+        []
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 0.9714651
+        - 1.971465
+        - 0.21413898
+      offset:
+        - -0.48622632
+        - 0.9857325
+        - 0.106808454
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_WallKit-4300001.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_WallKit_GreenStripeVariant-ff060a5d.material
+  - Entity: 905100000000000018
+    Name: Pfb_wall_4x2_StripeBlue (28)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -17.785702
+        - -3.6000013
+        - 35.01367
+      rotation:
+        - 0
+        - 1
+        - -0
+        - -2.2798774e-06
+      scale:
+        - 2
+        - 2
+        - 2
+      parent: 905100000000000012
+      children:
+        []
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 0.9714651
+        - 1.971465
+        - 0.21413898
+      offset:
+        - -0.48622632
+        - 0.9857325
+        - 0.106808454
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_WallKit-4300001.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_WallKit_GreenStripeVariant-ff060a5d.material
+  - Entity: 905100000000000019
+    Name: Pfb_wall_4x2_StripeBlue (26)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -13.785703
+        - -3.6000013
+        - 35.013657
+      rotation:
+        - 0
+        - 1
+        - -0
+        - -2.2798774e-06
+      scale:
+        - 2
+        - 2
+        - 2
+      parent: 905100000000000012
+      children:
+        []
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 0.9714651
+        - 1.971465
+        - 0.21413898
+      offset:
+        - -0.48622632
+        - 0.9857325
+        - 0.106808454
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_WallKit-4300001.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_WallKit_GreenStripeVariant-ff060a5d.material
+  - Entity: 905100000000000020
+    Name: Pfb_wall_4x2_StripeBlue (27)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -15.785703
+        - -3.6000013
+        - 35.013664
+      rotation:
+        - 0
+        - 1
+        - -0
+        - -2.2798774e-06
+      scale:
+        - 2
+        - 2
+        - 2
+      parent: 905100000000000012
+      children:
+        []
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 0.9714651
+        - 1.971465
+        - 0.21413898
+      offset:
+        - -0.48622632
+        - 0.9857325
+        - 0.106808454
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_WallKit-4300001.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_WallKit_GreenStripeVariant-ff060a5d.material
+  - Entity: 905100000000000021
+    Name: Pfb_wall_4x2_StripeBlue (31)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -41.883
+        - -3.6000013
+        - 42.622
+      rotation:
+        - -0
+        - -0
+        - 0
+        - 1
+      scale:
+        - 2
+        - 2
+        - 2
+      parent: 905100000000000012
+      children:
+        []
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 0.9714651
+        - 1.971465
+        - 0.21413898
+      offset:
+        - -0.48622632
+        - 0.9857325
+        - 0.106808454
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_WallKit-4300001.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_WallKit_GreenStripeVariant-ff060a5d.material
+  - Entity: 905100000000000022
+    Name: Pfb_wall_4x2_StripeBlue (19)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -45.79965
+        - -3.6000013
+        - 6.6000338
+      rotation:
+        - 0
+        - -0.7071073
+        - -0
+        - 0.7071063
+      scale:
+        - 2
+        - 2
+        - 2
+      parent: 905100000000000012
+      children:
+        []
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 0.9714651
+        - 1.971465
+        - 0.21413898
+      offset:
+        - -0.48622632
+        - 0.9857325
+        - 0.106808454
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_WallKit-4300001.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_WallKit_GreenStripeVariant-ff060a5d.material
+  - Entity: 905100000000000023
+    Name: Pfb_wall_4x2_StripeBlue (32)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -45.799644
+        - -3.6000013
+        - 4.6000338
+      rotation:
+        - 0
+        - -0.7071073
+        - -0
+        - 0.7071063
+      scale:
+        - 2
+        - 2
+        - 2
+      parent: 905100000000000012
+      children:
+        []
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 0.9714651
+        - 1.971465
+        - 0.21413898
+      offset:
+        - -0.48622632
+        - 0.9857325
+        - 0.106808454
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_WallKit-4300001.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_WallKit_GreenStripeVariant-ff060a5d.material
+  - Entity: 905100000000000024
+    Name: Spot Light (3)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -13.772552
+        - 5.16288
+        - 4.419158
+      rotation:
+        - -0.7071068
+        - 0
+        - -0
+        - 0.7071068
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000066
+      children:
+        []
+    Canis::PointLight:
+      enabled: true
+      color:
+        - 0.8526072
+        - 0.9103774
+        - 0.7815504
+        - 1
+      intensity: 4.54
+      range: 3.06
+    Canis::BakeLight:
+      type: 0
+      spotAngle: 61.900986
+      innerAngle: 21.80208
+  - Entity: 905100000000000025
+    Name: Pfb_FloorPlane_1x1 (1)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - 0.1385
+        - -3.5999167
+        - 34.599503
+      rotation:
+        - 0.4999993
+        - -0.49999928
+        - 0.5000007
+        - 0.5000008
+      scale:
+        - 10.00032
+        - 46.00021
+        - 1
+      parent: 905100000000000012
+      children:
+        []
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_Floor_1x1-4d3d05ff.material
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_FloorPlane_1x1-4300000.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::MeshCollider:
+      active: true
+      useAttachedModel: true
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+  - Entity: 905100000000000026
+    Name: Pfb_wall_4x2_StripeBlue (15)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -29.75
+        - -3.600001
+        - -1.374
+      rotation:
+        - 0
+        - -1
+        - -0
+        - -2.5331968e-07
+      scale:
+        - 2
+        - 2
+        - 2
+      parent: 905100000000000012
+      children:
+        []
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_WallKit-4300001.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 0.9714651
+        - 1.971465
+        - 0.21413898
+      offset:
+        - -0.48622632
+        - 0.9857325
+        - 0.106808454
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_WallKit_GreenStripeVariant-ff060a5d.material
+  - Entity: 905100000000000027
+    Name: Pfb_wall_4x2_StripeBlue (8)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -19.783
+        - -3.600001
+        - -1.39995
+      rotation:
+        - 0
+        - -1
+        - -0
+        - -2.5331968e-07
+      scale:
+        - 2
+        - 2
+        - 2
+      parent: 905100000000000012
+      children:
+        []
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_WallKit-4300001.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 0.9714651
+        - 1.971465
+        - 0.21413898
+      offset:
+        - -0.48622632
+        - 0.9857325
+        - 0.106808454
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_WallKit_GreenStripeVariant-ff060a5d.material
+  - Entity: 905100000000000028
+    Name: Spot Light (15)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -27.172552
+        - -3.2371309
+        - 4.5191584
+      rotation:
+        - -0.5000008
+        - -0.49999928
+        - -0.49999928
+        - 0.5000008
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000066
+      children:
+        []
+    Canis::PointLight:
+      enabled: true
+      color:
+        - 0.8526072
+        - 0.9103774
+        - 0.7815504
+        - 1
+      intensity: 4.54
+      range: 3
+    Canis::BakeLight:
+      type: 0
+      spotAngle: 61.900986
+      innerAngle: 21.80208
+  - Entity: 905100000000000029
+    Name: Spot Light (12)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -36.572548
+        - -3.2371123
+        - -4.88085
+      rotation:
+        - -0.5000008
+        - -0.49999928
+        - -0.49999928
+        - 0.5000008
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000066
+      children:
+        []
+    Canis::PointLight:
+      enabled: true
+      color:
+        - 0.8526072
+        - 0.9103774
+        - 0.7815504
+        - 1
+      intensity: 4.54
+      range: 3
+    Canis::BakeLight:
+      type: 0
+      spotAngle: 61.900986
+      innerAngle: 21.80208
+  - Entity: 905100000000000030
+    Name: Reflection Probe (1)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -32.57255
+        - -6.4371214
+        - 23.51916
+      rotation:
+        - 0
+        - 0
+        - -0
+        - 1
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000066
+      children:
+        []
+  - Entity: 905100000000000031
+    Name: Pfb_simpleWall_2x4x0_4 (26)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -7.762
+        - -3.600001
+        - -1.799962
+      rotation:
+        - 0
+        - -4.6193594e-07
+        - -0
+        - 1
+      scale:
+        - 4
+        - 2
+        - 1
+      parent: 905100000000000012
+      children:
+        []
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 1
+        - 2.0000005
+        - 0.40000105
+      offset:
+        - -0.5
+        - 1.0000002
+        - 0.20000052
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_SideTrimSheet-1f96d137.material
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_Wall_2x4-856c34a8.material
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_SimpleWallsFloors-4300003.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+  - Entity: 905100000000000032
+    Name: Adaptive Probe Volume
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -24.073212
+        - 1.5622663
+        - 13.931841
+      rotation:
+        - 0
+        - 0
+        - -0
+        - 1
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000066
+      children:
+        []
+  - Entity: 905100000000000033
+    Name: Point Light (1)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -13.372551
+        - 0.26287794
+        - 8.819157
+      rotation:
+        - 0
+        - 0
+        - -0
+        - 1
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000066
+      children:
+        []
+    Canis::PointLight:
+      enabled: true
+      color:
+        - 0.9843137
+        - 0.7829612
+        - 0
+        - 1
+      intensity: 0.79
+      range: 10
+    Canis::BakeLight:
+      type: 2
+      spotAngle: 30
+      innerAngle: 21.80208
+  - Entity: 905100000000000034
+    Name: geo_spawnPad
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -0
+        - 0
+        - -0
+      rotation:
+        - -0
+        - 0
+        - -0
+        - 1
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000057
+      children:
+        []
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_SpawnPad-4300002.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::Material:
+      MaterialSlots:
+        - ~
+    Canis::MeshCollider:
+      active: true
+      useAttachedModel: true
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+  - Entity: 905100000000000035
+    Name: geo_exteriorParticlesGlow
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -0
+        - 0
+        - -0
+      rotation:
+        - -0
+        - 0
+        - -0
+        - 1
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000057
+      children:
+        []
+    Canis::Material:
+      MaterialSlots:
+        - ~
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_SpawnPad-4300000.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::MeshCollider:
+      active: true
+      useAttachedModel: true
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+  - Entity: 905100000000000036
+    Name: Pfb_simpleWall_2x4x0_4
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -9.799646
+        - -3.600001
+        - 34.60003
+      rotation:
+        - 0
+        - -4.6193594e-07
+        - -0
+        - 1
+      scale:
+        - 2
+        - 2
+        - 1
+      parent: 905100000000000012
+      children:
+        []
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_SideTrimSheet-1f96d137.material
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_Wall_2x4-856c34a8.material
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 1
+        - 2.0000005
+        - 0.40000105
+      offset:
+        - -0.5
+        - 1.0000002
+        - 0.20000052
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_SimpleWallsFloors-4300003.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+  - Entity: 905100000000000037
+    Name: Point Light (8)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -28.782871
+        - -4.6615877
+        - -0.13730627
+      rotation:
+        - 0
+        - 0
+        - -0
+        - 1
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000066
+      children:
+        []
+    Canis::PointLight:
+      enabled: true
+      color:
+        - 0.6487184
+        - 0.8208345
+        - 0.9292453
+        - 1
+      intensity: 3.69
+      range: 10
+    Canis::BakeLight:
+      type: 2
+      spotAngle: 30
+      innerAngle: 21.80208
+  - Entity: 905100000000000038
+    Name: Spot Light (4)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -16.572552
+        - 5.16288
+        - 4.419158
+      rotation:
+        - -0.7071068
+        - 0
+        - -0
+        - 0.7071068
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000066
+      children:
+        []
+    Canis::PointLight:
+      enabled: true
+      color:
+        - 0.8526072
+        - 0.9103774
+        - 0.7815504
+        - 1
+      intensity: 4.54
+      range: 3.06
+    Canis::BakeLight:
+      type: 0
+      spotAngle: 61.900986
+      innerAngle: 21.80208
+  - Entity: 905100000000000039
+    Name: Pfb_wall_4x2_StripeBlue (24)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -45.786026
+        - -3.600001
+        - 30.57248
+      rotation:
+        - 0
+        - 0.70710564
+        - -0
+        - -0.707108
+      scale:
+        - 2
+        - 2
+        - 2
+      parent: 905100000000000012
+      children:
+        []
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_WallKit-4300001.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 0.9714651
+        - 1.971465
+        - 0.21413898
+      offset:
+        - -0.48622632
+        - 0.9857325
+        - 0.106808454
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_WallKit_GreenStripeVariant-ff060a5d.material
+  - Entity: 905100000000000040
+    Name: Point Light (5)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -16.972551
+        - 0.26287794
+        - 6.419157
+      rotation:
+        - 0
+        - 0
+        - -0
+        - 1
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000066
+      children:
+        []
+    Canis::PointLight:
+      enabled: true
+      color:
+        - 0.9843137
+        - 0.78431374
+        - 0
+        - 1
+      intensity: 0.79
+      range: 10
+    Canis::BakeLight:
+      type: 2
+      spotAngle: 30
+      innerAngle: 21.80208
+  - Entity: 905100000000000041
+    Name: Environment
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - 0.3192
+        - -1.30872
+        - 12.25006
+      rotation:
+        - 0
+        - 0
+        - -0
+        - 1
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 0
+      children:
+        - 905100000000000044
+        - 905100000000000052
+  - Entity: 905100000000000042
+    Name: Pfb_simpleWall_2x4x0_4 (4)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - 0.2003536
+        - -3.600001
+        - 30.39
+      rotation:
+        - -0
+        - 0.7071068
+        - 0
+        - 0.7071068
+      scale:
+        - 12
+        - 2
+        - 1
+      parent: 905100000000000012
+      children:
+        []
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_SimpleWallsFloors-4300003.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 1
+        - 2.0000005
+        - 0.40000105
+      offset:
+        - -0.5
+        - 1.0000002
+        - 0.20000052
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_SideTrimSheet-1f96d137.material
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_Wall_2x4-856c34a8.material
+  - Entity: 905100000000000043
+    Name: Pfb_simpleWall_2x4x0_4 (20)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -45.799644
+        - -3.600001
+        - 0.60002446
+      rotation:
+        - 0
+        - -0.70710677
+        - -0
+        - 0.7071068
+      scale:
+        - 2.0003822
+        - 2
+        - 1
+      parent: 905100000000000012
+      children:
+        []
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_SimpleWallsFloors-4300003.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 1
+        - 2.0000005
+        - 0.40000105
+      offset:
+        - -0.5
+        - 1.0000002
+        - 0.20000052
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_SideTrimSheet-1f96d137.material
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_Wall_2x4-856c34a8.material
+  - Entity: 905100000000000044
+    Name: MasterEnvironment_FPS
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - 26.296581
+        - 7.537891
+        - -11.625246
+      rotation:
+        - 0
+        - 0
+        - -0
+        - 1
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000041
+      children:
+        - 905100000000000004
+        - 905100000000000012
+        - 905100000000000049
+        - 905100000000000066
+  - Entity: 905100000000000045
+    Name: Pfb_wall_4x2_StripeBlue (18)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -41.881
+        - -3.600001
+        - -1.3999643
+      rotation:
+        - 0
+        - -1
+        - -0
+        - -2.5331968e-07
+      scale:
+        - 2
+        - 2
+        - 2
+      parent: 905100000000000012
+      children:
+        []
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_WallKit-4300001.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 0.9714651
+        - 1.971465
+        - 0.21413898
+      offset:
+        - -0.48622632
+        - 0.9857325
+        - 0.106808454
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_WallKit_GreenStripeVariant-ff060a5d.material
+  - Entity: 905100000000000046
+    Name: Pfb_wall_4x2_StripeBlue (3)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - 0.20035362
+        - -3.600001
+        - 22.600044
+      rotation:
+        - 0
+        - -0.70710695
+        - -0
+        - -0.7071067
+      scale:
+        - 2
+        - 2
+        - 2
+      parent: 905100000000000012
+      children:
+        []
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_WallKit-4300001.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 0.9714651
+        - 1.971465
+        - 0.21413898
+      offset:
+        - -0.48622632
+        - 0.9857325
+        - 0.106808454
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_WallKit_GreenStripeVariant-ff060a5d.material
+  - Entity: 905100000000000047
+    Name: Pfb_simpleWall_2x4x0_4 (1)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - 0.6003494
+        - -3.600001
+        - 18.600044
+      rotation:
+        - 0
+        - -0.70710677
+        - -0
+        - 0.7071068
+      scale:
+        - 20.0004
+        - 2
+        - 1
+      parent: 905100000000000012
+      children:
+        []
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_SimpleWallsFloors-4300003.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_SideTrimSheet-1f96d137.material
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_Wall_2x4-856c34a8.material
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 1
+        - 2.0000005
+        - 0.40000105
+      offset:
+        - -0.5
+        - 1.0000002
+        - 0.20000052
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+  - Entity: 905100000000000048
+    Name: Spot Light Glow
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - 0
+        - 0.041
+        - -0
+      rotation:
+        - 0.5
+        - -0.5
+        - 0.5
+        - 0.5
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000068
+      children:
+        []
+    Canis::PointLight:
+      enabled: true
+      color:
+        - 0.29125133
+        - 0.59643114
+        - 0.7264151
+        - 1
+      intensity: 2.22
+      range: 2
+    Canis::BakeLight:
+      type: 0
+      spotAngle: 65.8285
+      innerAngle: 46.275097
+  - Entity: 905100000000000049
+    Name: Pfb_Blocker
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -24.615782
+        - -4.029171
+        - 12.975186
+      rotation:
+        - 0
+        - 0
+        - -0
+        - 1
+      scale:
+        - 1.7640083
+        - 0.47465
+        - 3.5477507
+      parent: 905100000000000044
+      children:
+        []
+    Canis::MeshCollider:
+      active: true
+      useAttachedModel: false
+      modelUUID: 3581465096311726569
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+  - Entity: 905100000000000050
+    Name: Pfb_wall_4x2_StripeBlue (12)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -1.7996464
+        - -3.600001
+        - -1.3999443
+      rotation:
+        - 0
+        - -1
+        - -0
+        - -2.5331968e-07
+      scale:
+        - 2
+        - 2
+        - 2
+      parent: 905100000000000012
+      children:
+        []
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 0.9714651
+        - 1.971465
+        - 0.21413898
+      offset:
+        - -0.48622632
+        - 0.9857325
+        - 0.106808454
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_WallKit-4300001.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_WallKit_GreenStripeVariant-ff060a5d.material
+  - Entity: 905100000000000051
+    Name: Pfb_wall_4x2_StripeBlue (21)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -3.84
+        - -3.600001
+        - 42.58
+      rotation:
+        - -0
+        - -0
+        - 0
+        - 1
+      scale:
+        - 2
+        - 2
+        - 2
+      parent: 905100000000000012
+      children:
+        []
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 0.9714651
+        - 1.971465
+        - 0.21413898
+      offset:
+        - -0.48622632
+        - 0.9857325
+        - 0.106808454
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_WallKit-4300001.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_WallKit_GreenStripeVariant-ff060a5d.material
+  - Entity: 905100000000000052
+    Name: BaseSpawner
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -0.3192
+        - 2.30872
+        - -12.25006
+      rotation:
+        - 0
+        - 0
+        - -0
+        - 1
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000041
+      children:
+        - 905100000000000057
+        - 905100000000000068
+        - 905100000000000071
+        - 905100000000000081
+  - Entity: 905100000000000053
+    Name: Spot Light Glow
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - 0
+        - 0.041
+        - -0
+      rotation:
+        - 0.5
+        - -0.5
+        - 0.5
+        - 0.5
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000071
+      children:
+        []
+    Canis::PointLight:
+      enabled: true
+      color:
+        - 0.29125133
+        - 0.59643114
+        - 0.7264151
+        - 1
+      intensity: 2.22
+      range: 2
+    Canis::BakeLight:
+      type: 0
+      spotAngle: 65.8285
+      innerAngle: 46.275097
+  - Entity: 905100000000000054
+    Name: Pfb_wall_4x2_StripeBlue (2)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - 0.20035362
+        - -3.600001
+        - 20.600044
+      rotation:
+        - 0
+        - -0.70710695
+        - -0
+        - -0.7071067
+      scale:
+        - 2
+        - 2
+        - 2
+      parent: 905100000000000012
+      children:
+        []
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 0.9714651
+        - 1.971465
+        - 0.21413898
+      offset:
+        - -0.48622632
+        - 0.9857325
+        - 0.106808454
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_WallKit-4300001.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_WallKit_GreenStripeVariant-ff060a5d.material
+  - Entity: 905100000000000055
+    Name: Point Light (15)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -44.772552
+        - -4.037122
+        - -0.13730627
+      rotation:
+        - 0
+        - 0
+        - -0
+        - 1
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000066
+      children:
+        []
+    Canis::PointLight:
+      enabled: true
+      color:
+        - 0.6487184
+        - 0.8208345
+        - 0.9292453
+        - 1
+      intensity: 2.3
+      range: 10
+    Canis::BakeLight:
+      type: 2
+      spotAngle: 30
+      innerAngle: 21.80208
+  - Entity: 905100000000000056
+    Name: Pfb_WallPlane_2x4 (3)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - 0.40023804
+        - -3.6000009
+        - 24.599773
+      rotation:
+        - 0
+        - -0.7071075
+        - -0
+        - 0.7071061
+      scale:
+        - 3.00005
+        - 2
+        - 1
+      parent: 905100000000000012
+      children:
+        []
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_WallPlane_1x2-4300000.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_Wall_2x4-856c34a8.material
+    Canis::MeshCollider:
+      active: true
+      useAttachedModel: true
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+  - Entity: 905100000000000057
+    Name: Pfb_SpawnPad (1)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -14.66
+        - -0.80050004
+        - 37.38
+      rotation:
+        - 0
+        - 0
+        - -0
+        - 1
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000052
+      children:
+        - 905100000000000011
+        - 905100000000000013
+        - 905100000000000034
+        - 905100000000000035
+        - 905100000000000077
+  - Entity: 905100000000000058
+    Name: Pfb_wall_4x2_StripeBlue (11)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -3.7996464
+        - -3.600001
+        - -1.3999453
+      rotation:
+        - 0
+        - -1
+        - -0
+        - -2.5331968e-07
+      scale:
+        - 2
+        - 2
+        - 2
+      parent: 905100000000000012
+      children:
+        []
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 0.9714651
+        - 1.971465
+        - 0.21413898
+      offset:
+        - -0.48622632
+        - 0.9857325
+        - 0.106808454
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_WallKit-4300001.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_WallKit_GreenStripeVariant-ff060a5d.material
+  - Entity: 905100000000000059
+    Name: Pfb_wall_4x2_StripeBlue (10)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -5.7996464
+        - -3.600001
+        - -1.3999453
+      rotation:
+        - 0
+        - -1
+        - -0
+        - -2.5331968e-07
+      scale:
+        - 2
+        - 2
+        - 2
+      parent: 905100000000000012
+      children:
+        []
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_WallKit-4300001.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 0.9714651
+        - 1.971465
+        - 0.21413898
+      offset:
+        - -0.48622632
+        - 0.9857325
+        - 0.106808454
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_WallKit_GreenStripeVariant-ff060a5d.material
+  - Entity: 905100000000000060
+    Name: Point Light (3)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -16.972551
+        - 0.26287794
+        - 8.819157
+      rotation:
+        - 0
+        - 0
+        - -0
+        - 1
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000066
+      children:
+        []
+    Canis::PointLight:
+      enabled: true
+      color:
+        - 0.9843137
+        - 0.78431374
+        - 0
+        - 1
+      intensity: 0.79
+      range: 10
+    Canis::BakeLight:
+      type: 2
+      spotAngle: 30
+      innerAngle: 21.80208
+  - Entity: 905100000000000061
+    Name: Spot Light (5)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -9.272551
+        - -3.0371215
+        - 4.8191586
+      rotation:
+        - -0.7071068
+        - 0
+        - -0
+        - 0.7071068
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000066
+      children:
+        []
+    Canis::PointLight:
+      enabled: true
+      color:
+        - 0.8526072
+        - 0.9103774
+        - 0.7815504
+        - 1
+      intensity: 4.54
+      range: 3
+    Canis::BakeLight:
+      type: 0
+      spotAngle: 61.900986
+      innerAngle: 21.80208
+  - Entity: 905100000000000062
+    Name: Pfb_wall_4x2_StripeBlue (6)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - 0.2003536
+        - -3.600001
+        - 28.51
+      rotation:
+        - -0
+        - 0.7071068
+        - 0
+        - 0.7071068
+      scale:
+        - 2
+        - 2
+        - 2
+      parent: 905100000000000012
+      children:
+        []
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 0.9714651
+        - 1.971465
+        - 0.21413898
+      offset:
+        - -0.48622632
+        - 0.9857325
+        - 0.106808454
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_WallKit-4300001.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_WallKit_GreenStripeVariant-ff060a5d.material
+  - Entity: 905100000000000063
+    Name: Pfb_wall_4x2_StripeBlue (20)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -1.88
+        - -3.600001
+        - 42.58
+      rotation:
+        - -0
+        - -0
+        - 0
+        - 1
+      scale:
+        - 2
+        - 2
+        - 2
+      parent: 905100000000000012
+      children:
+        []
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 0.9714651
+        - 1.971465
+        - 0.21413898
+      offset:
+        - -0.48622632
+        - 0.9857325
+        - 0.106808454
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_WallKit-4300001.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_WallKit_GreenStripeVariant-ff060a5d.material
+  - Entity: 905100000000000064
+    Name: Spot Light Glow
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - 0
+        - 0.041
+        - -0
+      rotation:
+        - 0.5
+        - -0.5
+        - 0.5
+        - 0.5
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000081
+      children:
+        []
+    Canis::PointLight:
+      enabled: true
+      color:
+        - 0.29125133
+        - 0.59643114
+        - 0.7264151
+        - 1
+      intensity: 2.22
+      range: 2
+    Canis::BakeLight:
+      type: 0
+      spotAngle: 65.8285
+      innerAngle: 46.275097
+  - Entity: 905100000000000065
+    Name: Pfb_wall_4x2_StripeBlue (4)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - 0.20035362
+        - -3.600001
+        - 24.61
+      rotation:
+        - -0
+        - 0.7071068
+        - 0
+        - 0.7071068
+      scale:
+        - 2
+        - 2
+        - 2
+      parent: 905100000000000012
+      children:
+        []
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_WallKit_GreenStripeVariant-ff060a5d.material
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_WallKit-4300001.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 0.9714651
+        - 1.971465
+        - 0.21413898
+      offset:
+        - -0.48622632
+        - 0.9857325
+        - 0.106808454
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+  - Entity: 905100000000000066
+    Name: Lighting
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - 0
+        - 0
+        - -0
+      rotation:
+        - 0
+        - 0
+        - -0
+        - 1
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000044
+      children:
+        - 905100000000000006
+        - 905100000000000014
+        - 905100000000000015
+        - 905100000000000024
+        - 905100000000000028
+        - 905100000000000029
+        - 905100000000000030
+        - 905100000000000032
+        - 905100000000000033
+        - 905100000000000037
+        - 905100000000000038
+        - 905100000000000040
+        - 905100000000000055
+        - 905100000000000060
+        - 905100000000000061
+        - 905100000000000067
+        - 905100000000000069
+        - 905100000000000070
+        - 905100000000000074
+        - 905100000000000075
+        - 905100000000000076
+        - 905100000000000078
+        - 905100000000000096
+        - 905100000000000109
+        - 905100000000000126
+        - 905100000000000128
+        - 905100000000000135
+  - Entity: 905100000000000067
+    Name: Spot Light (2)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -1.8150616
+        - -2.7291706
+        - 13.940815
+      rotation:
+        - -0.7071068
+        - 0
+        - -0
+        - 0.7071068
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000066
+      children:
+        []
+    Canis::PointLight:
+      enabled: true
+      color:
+        - 0.8526072
+        - 0.9103774
+        - 0.7815504
+        - 1
+      intensity: 4.54
+      range: 3.17
+    Canis::BakeLight:
+      type: 0
+      spotAngle: 61.900986
+      innerAngle: 21.80208
+  - Entity: 905100000000000068
+    Name: Pfb_SpawnPad (2)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - 18.67
+        - -0.8005
+        - 37.7
+      rotation:
+        - 0
+        - 0
+        - -0
+        - 1
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000052
+      children:
+        - 905100000000000048
+        - 905100000000000110
+        - 905100000000000111
+        - 905100000000000134
+        - 905100000000000138
+  - Entity: 905100000000000069
+    Name: Spot Light (16)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -30.772552
+        - -3.2371309
+        - 4.5191584
+      rotation:
+        - -0.5000008
+        - -0.49999928
+        - -0.49999928
+        - 0.5000008
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000066
+      children:
+        []
+    Canis::PointLight:
+      enabled: true
+      color:
+        - 0.8526072
+        - 0.9103774
+        - 0.7815504
+        - 1
+      intensity: 4.54
+      range: 3
+    Canis::BakeLight:
+      type: 0
+      spotAngle: 61.900986
+      innerAngle: 21.80208
+  - Entity: 905100000000000070
+    Name: Point Light (13)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -35.972553
+        - -4.037122
+        - -0.13730627
+      rotation:
+        - 0
+        - 0
+        - -0
+        - 1
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000066
+      children:
+        []
+    Canis::PointLight:
+      enabled: true
+      color:
+        - 0.6487184
+        - 0.8208345
+        - 0.9292453
+        - 1
+      intensity: 1.23
+      range: 10
+    Canis::BakeLight:
+      type: 2
+      spotAngle: 30
+      innerAngle: 21.80208
+  - Entity: 905100000000000071
+    Name: Pfb_SpawnPad
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - 23.4
+        - -0.8005
+        - 37.66
+      rotation:
+        - 0
+        - 0
+        - -0
+        - 1
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000052
+      children:
+        - 905100000000000053
+        - 905100000000000082
+        - 905100000000000094
+        - 905100000000000130
+        - 905100000000000137
+  - Entity: 905100000000000072
+    Name: Pfb_wall_4x2_StripeBlue (13)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -39.918
+        - -3.600001
+        - -1.3999615
+      rotation:
+        - 0
+        - -1
+        - -0
+        - -2.5331968e-07
+      scale:
+        - 2
+        - 2
+        - 2
+      parent: 905100000000000012
+      children:
+        []
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_WallKit_GreenStripeVariant-ff060a5d.material
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_WallKit-4300001.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 0.9714651
+        - 1.971465
+        - 0.21413898
+      offset:
+        - -0.48622632
+        - 0.9857325
+        - 0.106808454
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+  - Entity: 905100000000000073
+    Name: Pfb_FloorPlane_1x1
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - 0.20067406
+        - -3.5999506
+        - 24.602524
+      rotation:
+        - 0.4999993
+        - -0.49999928
+        - 0.5000007
+        - 0.5000008
+      scale:
+        - 26.0001
+        - 46.00021
+        - 1
+      parent: 905100000000000012
+      children:
+        []
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_FloorPlane_1x1-4300000.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_Floor_1x1-4d3d05ff.material
+    Canis::MeshCollider:
+      active: true
+      useAttachedModel: true
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+  - Entity: 905100000000000074
+    Name: Spot Light (1)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -1.8150616
+        - -2.7291703
+        - 11.840815
+      rotation:
+        - -0.7071068
+        - 0
+        - -0
+        - 0.7071068
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000066
+      children:
+        []
+    Canis::PointLight:
+      enabled: true
+      color:
+        - 0.8526072
+        - 0.9103774
+        - 0.7815504
+        - 1
+      intensity: 4.54
+      range: 3.17
+    Canis::BakeLight:
+      type: 0
+      spotAngle: 61.900986
+      innerAngle: 21.80208
+  - Entity: 905100000000000075
+    Name: Spot Light (14)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -23.572552
+        - -3.2371309
+        - 4.5191584
+      rotation:
+        - -0.5000008
+        - -0.49999928
+        - -0.49999928
+        - 0.5000008
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000066
+      children:
+        []
+    Canis::PointLight:
+      enabled: true
+      color:
+        - 0.8526072
+        - 0.9103774
+        - 0.7815504
+        - 1
+      intensity: 4.54
+      range: 3
+    Canis::BakeLight:
+      type: 0
+      spotAngle: 61.900986
+      innerAngle: 21.80208
+  - Entity: 905100000000000076
+    Name: Reflection Probe
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -8.872551
+        - -3.337122
+        - 7.7191577
+      rotation:
+        - 0
+        - 0
+        - -0
+        - 1
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000066
+      children:
+        []
+  - Entity: 905100000000000077
+    Name: Spot Light Glow
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - 0
+        - 0.041
+        - -0
+      rotation:
+        - 0.5
+        - -0.5
+        - 0.5
+        - 0.5
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000057
+      children:
+        []
+    Canis::PointLight:
+      enabled: true
+      color:
+        - 0.29125133
+        - 0.59643114
+        - 0.7264151
+        - 1
+      intensity: 2.22
+      range: 2
+    Canis::BakeLight:
+      type: 0
+      spotAngle: 65.8285
+      innerAngle: 46.275097
+  - Entity: 905100000000000078
+    Name: Point Light (9)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -30.372551
+        - -0.33712196
+        - 10.719156
+      rotation:
+        - 0
+        - 0
+        - -0
+        - 1
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000066
+      children:
+        []
+    Canis::PointLight:
+      enabled: true
+      color:
+        - 0.9843137
+        - 0.78431374
+        - 0
+        - 1
+      intensity: 0.79
+      range: 10
+    Canis::BakeLight:
+      type: 2
+      spotAngle: 30
+      innerAngle: 21.80208
+  - Entity: 905100000000000079
+    Name: Pfb_wall_4x2_StripeBlue (7)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -7.74
+        - -3.600001
+        - -1.399951
+      rotation:
+        - 0
+        - -1
+        - -0
+        - -2.5331968e-07
+      scale:
+        - 2
+        - 2
+        - 2
+      parent: 905100000000000012
+      children:
+        []
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_WallKit_GreenStripeVariant-ff060a5d.material
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_WallKit-4300001.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 0.9714651
+        - 1.971465
+        - 0.21413898
+      offset:
+        - -0.48622632
+        - 0.9857325
+        - 0.106808454
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+  - Entity: 905100000000000080
+    Name: Pfb_wall_4x2_StripeBlue (17)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -43.85
+        - -3.600001
+        - -1.3999653
+      rotation:
+        - 0
+        - -1
+        - -0
+        - -2.5331968e-07
+      scale:
+        - 2
+        - 2
+        - 2
+      parent: 905100000000000012
+      children:
+        []
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_WallKit_GreenStripeVariant-ff060a5d.material
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_WallKit-4300001.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 0.9714651
+        - 1.971465
+        - 0.21413898
+      offset:
+        - -0.48622632
+        - 0.9857325
+        - 0.106808454
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+  - Entity: 905100000000000081
+    Name: Pfb_SpawnPad (8)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -19.89
+        - -0.8
+        - 37.91
+      rotation:
+        - 0
+        - 0
+        - -0
+        - 1
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000052
+      children:
+        - 905100000000000064
+        - 905100000000000112
+        - 905100000000000113
+        - 905100000000000123
+        - 905100000000000124
+  - Entity: 905100000000000082
+    Name: geo_exteriorParticlesGlow
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -0
+        - 0
+        - -0
+      rotation:
+        - -0
+        - 0
+        - -0
+        - 1
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000071
+      children:
+        []
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_SpawnPad-4300000.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::Material:
+      MaterialSlots:
+        - ~
+    Canis::MeshCollider:
+      active: true
+      useAttachedModel: true
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+  - Entity: 905100000000000083
+    Name: Pfb_FloorPlane_1x1 (2)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - 6.90142
+        - -1.5395598
+        - -8.83364
+      rotation:
+        - 0.70710576
+        - 0
+        - -0
+        - 0.70710784
+      scale:
+        - 4
+        - 3
+        - 1
+      parent: 905100000000000004
+      children:
+        []
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_FloorPlane_1x1-4300000.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_Floor_1x1-4d3d05ff.material
+    Canis::MeshCollider:
+      active: true
+      useAttachedModel: true
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+  - Entity: 905100000000000084
+    Name: Pfb_FloorPlane_1x1
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -11.17058
+        - -1.5395598
+        - -5.8536406
+      rotation:
+        - 0.70710576
+        - 0
+        - -0
+        - 0.70710784
+      scale:
+        - 4
+        - 3
+        - 1
+      parent: 905100000000000004
+      children:
+        []
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_FloorPlane_1x1-4300000.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_Floor_1x1-4d3d05ff.material
+    Canis::MeshCollider:
+      active: true
+      useAttachedModel: true
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+  - Entity: 905100000000000085
+    Name: Pfb_FloorPlane_1x1 (3)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - 2.91742
+        - -1.5395598
+        - -8.83364
+      rotation:
+        - 0.70710576
+        - 0
+        - -0
+        - 0.70710784
+      scale:
+        - 4
+        - 3
+        - 1
+      parent: 905100000000000004
+      children:
+        []
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_FloorPlane_1x1-4300000.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_Floor_1x1-4d3d05ff.material
+    Canis::MeshCollider:
+      active: true
+      useAttachedModel: true
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+  - Entity: 905100000000000086
+    Name: Pfb_FloorPlane_1x1 (1)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - 6.90142
+        - -1.5395598
+        - -5.8536406
+      rotation:
+        - 0.70710576
+        - 0
+        - -0
+        - 0.70710784
+      scale:
+        - 4
+        - 3
+        - 1
+      parent: 905100000000000004
+      children:
+        []
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_FloorPlane_1x1-4300000.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_Floor_1x1-4d3d05ff.material
+    Canis::MeshCollider:
+      active: true
+      useAttachedModel: true
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+  - Entity: 905100000000000087
+    Name: Pfb_FloorPlane_1x1 (6)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -7.17058
+        - -1.5395598
+        - -8.83364
+      rotation:
+        - 0.70710576
+        - 0
+        - -0
+        - 0.70710784
+      scale:
+        - 4
+        - 3
+        - 1
+      parent: 905100000000000004
+      children:
+        []
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_FloorPlane_1x1-4300000.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_Floor_1x1-4d3d05ff.material
+    Canis::MeshCollider:
+      active: true
+      useAttachedModel: true
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+  - Entity: 905100000000000088
+    Name: Pfb_FloorPlane_1x1 (3)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - 0.1385
+        - -3.5999167
+        - 42.6
+      rotation:
+        - 0.4999993
+        - -0.49999928
+        - 0.5000007
+        - 0.5000008
+      scale:
+        - 8
+        - 8
+        - 1
+      parent: 905100000000000012
+      children:
+        []
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_FloorPlane_1x1-4300000.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_Floor_1x1-4d3d05ff.material
+    Canis::MeshCollider:
+      active: true
+      useAttachedModel: true
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+  - Entity: 905100000000000089
+    Name: Pfb_FloorPlane_1x1 (4)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - 2.91742
+        - -1.5395598
+        - -5.83364
+      rotation:
+        - 0.70710576
+        - 0
+        - -0
+        - 0.70710784
+      scale:
+        - 4
+        - 3
+        - 1
+      parent: 905100000000000004
+      children:
+        []
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_FloorPlane_1x1-4300000.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_Floor_1x1-4d3d05ff.material
+    Canis::MeshCollider:
+      active: true
+      useAttachedModel: true
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+  - Entity: 905100000000000090
+    Name: Pfb_FloorPlane_1x1 (2)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -37.86
+        - -3.5999167
+        - 42.6
+      rotation:
+        - 0.4999993
+        - -0.49999928
+        - 0.5000007
+        - 0.5000008
+      scale:
+        - 8
+        - 8
+        - 1
+      parent: 905100000000000012
+      children:
+        []
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_FloorPlane_1x1-4300000.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_Floor_1x1-4d3d05ff.material
+    Canis::MeshCollider:
+      active: true
+      useAttachedModel: true
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+  - Entity: 905100000000000091
+    Name: Pfb_FloorPlane_1x1 (7)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -7.17058
+        - -1.5395598
+        - -5.83364
+      rotation:
+        - 0.70710576
+        - 0
+        - -0
+        - 0.70710784
+      scale:
+        - 4
+        - 3
+        - 1
+      parent: 905100000000000004
+      children:
+        []
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_FloorPlane_1x1-4300000.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_Floor_1x1-4d3d05ff.material
+    Canis::MeshCollider:
+      active: true
+      useAttachedModel: true
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+  - Entity: 905100000000000092
+    Name: Pfb_FloorPlane_1x1 (5)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -11.17058
+        - -1.5395598
+        - -8.83364
+      rotation:
+        - 0.70710576
+        - 0
+        - -0
+        - 0.70710784
+      scale:
+        - 4
+        - 3
+        - 1
+      parent: 905100000000000004
+      children:
+        []
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_FloorPlane_1x1-4300000.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_Floor_1x1-4d3d05ff.material
+    Canis::MeshCollider:
+      active: true
+      useAttachedModel: true
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+  - Entity: 905100000000000093
+    Name: Pfb_wall_4x2_StripeBlue (9)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -17.831
+        - -3.600001
+        - -1.39995
+      rotation:
+        - 0
+        - -1
+        - -0
+        - -2.5331968e-07
+      scale:
+        - 2
+        - 2
+        - 2
+      parent: 905100000000000012
+      children:
+        []
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_WallKit_GreenStripeVariant-ff060a5d.material
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_WallKit-4300001.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 0.9714651
+        - 1.971465
+        - 0.21413898
+      offset:
+        - -0.48622632
+        - 0.9857325
+        - 0.106808454
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+  - Entity: 905100000000000094
+    Name: geo_spawnPad
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -0
+        - 0
+        - -0
+      rotation:
+        - -0
+        - 0
+        - -0
+        - 1
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000071
+      children:
+        []
+    Canis::Material:
+      MaterialSlots:
+        - ~
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_SpawnPad-4300002.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::MeshCollider:
+      active: true
+      useAttachedModel: true
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+  - Entity: 905100000000000095
+    Name: Pfb_wall_4x2_StripeBlue (14)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -27.8
+        - -3.600001
+        - -1.3999605
+      rotation:
+        - 0
+        - -1
+        - -0
+        - -2.5331968e-07
+      scale:
+        - 2
+        - 2
+        - 2
+      parent: 905100000000000012
+      children:
+        []
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_WallKit_GreenStripeVariant-ff060a5d.material
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_WallKit-4300001.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 0.9714651
+        - 1.971465
+        - 0.21413898
+      offset:
+        - -0.48622632
+        - 0.9857325
+        - 0.106808454
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+  - Entity: 905100000000000096
+    Name: Global Volume
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -26.572552
+        - -6.2371216
+        - -0.6808419
+      rotation:
+        - 0
+        - 0
+        - -0
+        - 1
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000066
+      children:
+        []
+  - Entity: 905100000000000097
+    Name: Pfb_simpleWall_2x4x0_4 (10)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -43.85
+        - -3.600001
+        - 42.622
+      rotation:
+        - 0
+        - -4.6193594e-07
+        - -0
+        - 1
+      scale:
+        - 2.0021718
+        - 2
+        - 1
+      parent: 905100000000000012
+      children:
+        []
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_SimpleWallsFloors-4300003.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 1
+        - 2.0000005
+        - 0.40000105
+      offset:
+        - -0.5
+        - 1.0000002
+        - 0.20000052
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_SideTrimSheet-1f96d137.material
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_Wall_2x4-856c34a8.material
+  - Entity: 905100000000000098
+    Name: Pfb_simpleWall_2x4x0_4 (6)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -19.75
+        - -3.600001
+        - -1.81
+      rotation:
+        - 0
+        - -4.6193594e-07
+        - -0
+        - 1
+      scale:
+        - 6
+        - 2
+        - 1
+      parent: 905100000000000012
+      children:
+        []
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_SimpleWallsFloors-4300003.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 1
+        - 2.0000005
+        - 0.40000105
+      offset:
+        - -0.5
+        - 1.0000002
+        - 0.20000052
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_SideTrimSheet-1f96d137.material
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_Wall_2x4-856c34a8.material
+  - Entity: 905100000000000099
+    Name: Pfb_simpleWall_2x4x0_4 (8)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -29.41
+        - -3.69
+        - -1.858
+      rotation:
+        - -0
+        - -0.7071068
+        - 0
+        - 0.7071068
+      scale:
+        - 8
+        - 2
+        - 1
+      parent: 905100000000000012
+      children:
+        []
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_SimpleWallsFloors-4300003.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 1
+        - 2.0000005
+        - 0.40000105
+      offset:
+        - -0.5
+        - 1.0000002
+        - 0.20000052
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_SideTrimSheet-1f96d137.material
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_Wall_2x4-856c34a8.material
+  - Entity: 905100000000000100
+    Name: Pfb_simpleWall_2x4x0_4 (30)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -45.799644
+        - -3.600001
+        - 26.600025
+      rotation:
+        - 0
+        - -0.70710677
+        - -0
+        - 0.7071068
+      scale:
+        - 20.00042
+        - 2
+        - 1
+      parent: 905100000000000012
+      children:
+        []
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_SimpleWallsFloors-4300003.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 1
+        - 2.0000005
+        - 0.40000105
+      offset:
+        - -0.5
+        - 1.0000002
+        - 0.20000052
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_SideTrimSheet-1f96d137.material
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_Wall_2x4-856c34a8.material
+  - Entity: 905100000000000101
+    Name: Pfb_simpleWall_2x4x0_4
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -45.79964
+        - -3.600001
+        - 42.6
+      rotation:
+        - 0
+        - -0.7071068
+        - -0
+        - 0.7071068
+      scale:
+        - 8.001676
+        - 2
+        - 1
+      parent: 905100000000000012
+      children:
+        []
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_SimpleWallsFloors-4300003.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 1
+        - 2.0000005
+        - 0.40000105
+      offset:
+        - -0.5
+        - 1.0000002
+        - 0.20000052
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_SideTrimSheet-1f96d137.material
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_Wall_2x4-856c34a8.material
+  - Entity: 905100000000000102
+    Name: Pfb_simpleWall_2x4x0_4 (12)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -17.79965
+        - -3.6000009
+        - 34.60002
+      rotation:
+        - 0
+        - -4.6193594e-07
+        - -0
+        - 1
+      scale:
+        - 20.202118
+        - 2
+        - 1
+      parent: 905100000000000012
+      children:
+        []
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_SimpleWallsFloors-4300003.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 1
+        - 2.0000005
+        - 0.40000105
+      offset:
+        - -0.5
+        - 1.0000002
+        - 0.20000052
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_SideTrimSheet-1f96d137.material
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_Wall_2x4-856c34a8.material
+  - Entity: 905100000000000103
+    Name: Pfb_simpleWall_2x4x0_4 (7)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -15.923
+        - -3.69
+        - -1.858
+      rotation:
+        - -0
+        - -0.7071068
+        - 0
+        - 0.7071068
+      scale:
+        - 8
+        - 2
+        - 1
+      parent: 905100000000000012
+      children:
+        []
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_SimpleWallsFloors-4300003.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 1
+        - 2.0000005
+        - 0.40000105
+      offset:
+        - -0.5
+        - 1.0000002
+        - 0.20000052
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_SideTrimSheet-1f96d137.material
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_Wall_2x4-856c34a8.material
+  - Entity: 905100000000000104
+    Name: Pfb_simpleWall_2x4x0_4 (5)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -8.285
+        - -3.600001
+        - 35.015
+      rotation:
+        - -0
+        - 0.7071068
+        - 0
+        - 0.7071068
+      scale:
+        - 7.5
+        - 2
+        - 1
+      parent: 905100000000000012
+      children:
+        []
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_SimpleWallsFloors-4300003.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 1
+        - 2.0000005
+        - 0.40000105
+      offset:
+        - -0.5
+        - 1.0000002
+        - 0.20000052
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_SideTrimSheet-1f96d137.material
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_Wall_2x4-856c34a8.material
+  - Entity: 905100000000000105
+    Name: Pfb_simpleWall_2x4x0_4 (15)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -37.88
+        - -3.600001
+        - 42.622
+      rotation:
+        - 0
+        - -4.6193594e-07
+        - -0
+        - 1
+      scale:
+        - 2.0021718
+        - 2
+        - 1
+      parent: 905100000000000012
+      children:
+        []
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_SimpleWallsFloors-4300003.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 1
+        - 2.0000005
+        - 0.40000105
+      offset:
+        - -0.5
+        - 1.0000002
+        - 0.20000052
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_SideTrimSheet-1f96d137.material
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_Wall_2x4-856c34a8.material
+  - Entity: 905100000000000106
+    Name: Pfb_simpleWall_2x4x0_4 (14)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - 0.14
+        - -3.6000013
+        - 42.612
+      rotation:
+        - -0
+        - -0
+        - 0
+        - 1
+      scale:
+        - 2
+        - 2
+        - 1
+      parent: 905100000000000012
+      children:
+        []
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_SimpleWallsFloors-4300003.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 1
+        - 2.0000005
+        - 0.40000105
+      offset:
+        - -0.5
+        - 1.0000002
+        - 0.20000052
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_SideTrimSheet-1f96d137.material
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_Wall_2x4-856c34a8.material
+  - Entity: 905100000000000107
+    Name: Pfb_simpleWall_2x4x0_4 (2)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -37.4
+        - -3.600001
+        - 42.98
+      rotation:
+        - 0
+        - -0.7071068
+        - -0
+        - 0.7071068
+      scale:
+        - 8.001676
+        - 2
+        - 1
+      parent: 905100000000000012
+      children:
+        []
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_SimpleWallsFloors-4300003.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 1
+        - 2.0000005
+        - 0.40000105
+      offset:
+        - -0.5
+        - 1.0000002
+        - 0.20000052
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_SideTrimSheet-1f96d137.material
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_Wall_2x4-856c34a8.material
+  - Entity: 905100000000000108
+    Name: Pfb_simpleWall_2x4x0_4 (13)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -7.736
+        - -3.600001
+        - 34.605
+      rotation:
+        - -0
+        - -0
+        - 0
+        - 1
+      scale:
+        - 2
+        - 2
+        - 1
+      parent: 905100000000000012
+      children:
+        []
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_SimpleWallsFloors-4300003.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 1
+        - 2.0000005
+        - 0.40000105
+      offset:
+        - -0.5
+        - 1.0000002
+        - 0.20000052
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_SideTrimSheet-1f96d137.material
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_Wall_2x4-856c34a8.material
+  - Entity: 905100000000000109
+    Name: Directional Light
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - 10.06
+        - 5.9425273
+        - 4.38
+      rotation:
+        - -0.61677176
+        - 0.5013753
+        - -0.06640401
+        - 0.6031633
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000066
+      children:
+        []
+    Canis::PointLight:
+      enabled: true
+      color:
+        - 1
+        - 1
+        - 1
+        - 1
+      intensity: 1
+      range: 10
+    Canis::BakeLight:
+      type: 1
+      spotAngle: 30
+      innerAngle: 21.80208
+  - Entity: 905100000000000110
+    Name: geo_exteriorParticlesGlow
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - 0
+        - 0
+        - -0
+      rotation:
+        - -0
+        - 0
+        - -0
+        - 1
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000068
+      children:
+        []
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_SpawnPad-4300000.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::Material:
+      MaterialSlots:
+        - ~
+    Canis::MeshCollider:
+      active: true
+      useAttachedModel: true
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+  - Entity: 905100000000000111
+    Name: geo_spawnPad
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -0
+        - 0
+        - -0
+      rotation:
+        - -0
+        - 0
+        - -0
+        - 1
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000068
+      children:
+        []
+    Canis::Material:
+      MaterialSlots:
+        - ~
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_SpawnPad-4300002.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::MeshCollider:
+      active: true
+      useAttachedModel: true
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+  - Entity: 905100000000000112
+    Name: geo_spawnPad_Arrows
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -0
+        - 0
+        - -0
+      rotation:
+        - -0
+        - 0
+        - -0
+        - 1
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000081
+      children:
+        []
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_SpawnPad-4300003.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::Material:
+      MaterialSlots:
+        - ~
+    Canis::MeshCollider:
+      active: true
+      useAttachedModel: true
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+  - Entity: 905100000000000113
+    Name: geo_interiorParticleSprite
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -0
+        - 0
+        - -0
+      rotation:
+        - -0
+        - 0
+        - -0
+        - 1
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000081
+      children:
+        []
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_SpawnPad-4300001.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::Material:
+      MaterialSlots:
+        - ~
+    Canis::MeshCollider:
+      active: true
+      useAttachedModel: true
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+  - Entity: 905100000000000114
+    Name: Pfb_simpleWall_2x4x0_4 (11)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -45.799644
+        - -3.600001
+        - 34.600044
+      rotation:
+        - 0
+        - -0.70710677
+        - -0
+        - 0.7071068
+      scale:
+        - 2.0016763
+        - 2
+        - 1
+      parent: 905100000000000012
+      children:
+        []
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_SimpleWallsFloors-4300003.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_SideTrimSheet-1f96d137.material
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_Wall_2x4-856c34a8.material
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 1
+        - 2.0000005
+        - 0.40000105
+      offset:
+        - -0.5
+        - 1.0000002
+        - 0.20000052
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+  - Entity: 905100000000000115
+    Name: Pfb_stairSolid_7_6x4_2 (7)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -1.116705
+        - -1.6785097
+        - -2.8226929
+      rotation:
+        - 0
+        - 0.7071068
+        - -0
+        - 0.7071068
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000004
+      children:
+        []
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_Stair_Kit-e68e4146.material
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_StairKit-4300002.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::MeshCollider:
+      active: true
+      useAttachedModel: true
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+  - Entity: 905100000000000116
+    Name: Pfb_stairSolid_7_6x4_2 (3)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - 6.911296
+        - -5.6335597
+        - 4.7293606
+      rotation:
+        - 0
+        - -0.7071068
+        - -0
+        - 0.7071068
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000004
+      children:
+        []
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_Stair_Kit-e68e4146.material
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_StairKit-4300002.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::MeshCollider:
+      active: true
+      useAttachedModel: true
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+  - Entity: 905100000000000117
+    Name: Pfb_stairSolid_7_6x4_2 (4)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -11.138704
+        - -1.6785097
+        - -2.8226929
+      rotation:
+        - 0
+        - 0.7071068
+        - -0
+        - 0.7071068
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000004
+      children:
+        []
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_Stair_Kit-e68e4146.material
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_StairKit-4300002.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::MeshCollider:
+      active: true
+      useAttachedModel: true
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+  - Entity: 905100000000000118
+    Name: Pfb_stairSolid_7_6x4_2 (5)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -9.130705
+        - -1.6785097
+        - -2.8226929
+      rotation:
+        - 0
+        - 0.7071068
+        - -0
+        - 0.7071068
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000004
+      children:
+        []
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_Stair_Kit-e68e4146.material
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_StairKit-4300002.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::MeshCollider:
+      active: true
+      useAttachedModel: true
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+  - Entity: 905100000000000119
+    Name: Pfb_stairSolid_7_6x4_2 (6)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - 0.88129616
+        - -1.6785097
+        - -2.8226929
+      rotation:
+        - 0
+        - 0.7071068
+        - -0
+        - 0.7071068
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000004
+      children:
+        []
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_Stair_Kit-e68e4146.material
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_StairKit-4300002.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::MeshCollider:
+      active: true
+      useAttachedModel: true
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+  - Entity: 905100000000000120
+    Name: Pfb_stairSolid_7_6x4_2 (1)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -11.138704
+        - -5.6335597
+        - 4.7293606
+      rotation:
+        - 0
+        - -0.7071068
+        - -0
+        - 0.7071068
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000004
+      children:
+        []
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_Stair_Kit-e68e4146.material
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_StairKit-4300002.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::MeshCollider:
+      active: true
+      useAttachedModel: true
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+  - Entity: 905100000000000121
+    Name: Pfb_stairSolid_7_6x4_2
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -13.152582
+        - -5.6335597
+        - 4.7293606
+      rotation:
+        - 0
+        - -0.7071068
+        - -0
+        - 0.7071068
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000004
+      children:
+        []
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_Stair_Kit-e68e4146.material
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_StairKit-4300002.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::MeshCollider:
+      active: true
+      useAttachedModel: true
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+  - Entity: 905100000000000122
+    Name: Pfb_stairSolid_7_6x4_2 (2)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - 4.8872957
+        - -5.6335597
+        - 4.7293606
+      rotation:
+        - 0
+        - -0.7071068
+        - -0
+        - 0.7071068
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000004
+      children:
+        []
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_Stair_Kit-e68e4146.material
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_StairKit-4300002.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::MeshCollider:
+      active: true
+      useAttachedModel: true
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+  - Entity: 905100000000000123
+    Name: geo_exteriorParticlesGlow
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -0
+        - 0
+        - -0
+      rotation:
+        - -0
+        - 0
+        - -0
+        - 1
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000081
+      children:
+        []
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_SpawnPad-4300000.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::Material:
+      MaterialSlots:
+        - ~
+    Canis::MeshCollider:
+      active: true
+      useAttachedModel: true
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+  - Entity: 905100000000000124
+    Name: geo_spawnPad
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -0
+        - 0
+        - -0
+      rotation:
+        - -0
+        - 0
+        - -0
+        - 1
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000081
+      children:
+        []
+    Canis::Material:
+      MaterialSlots:
+        - ~
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_SpawnPad-4300002.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::MeshCollider:
+      active: true
+      useAttachedModel: true
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+  - Entity: 905100000000000125
+    Name: Pfb_wall_4x2_StripeBlue (5)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - 0.2003536
+        - -3.600001
+        - 26.56
+      rotation:
+        - -0
+        - 0.7071068
+        - 0
+        - 0.7071068
+      scale:
+        - 2
+        - 2
+        - 2
+      parent: 905100000000000012
+      children:
+        []
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_WallKit_GreenStripeVariant-ff060a5d.material
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_WallKit-4300001.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 0.9714651
+        - 1.971465
+        - 0.21413898
+      offset:
+        - -0.48622632
+        - 0.9857325
+        - 0.106808454
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+  - Entity: 905100000000000126
+    Name: Spot Light (13)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -28.572552
+        - 0.7708292
+        - 18.119162
+      rotation:
+        - -0.5000007
+        - 0.4999993
+        - 0.4999993
+        - 0.5000007
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000066
+      children:
+        []
+    Canis::PointLight:
+      enabled: true
+      color:
+        - 0.8526072
+        - 0.9103774
+        - 0.7815504
+        - 1
+      intensity: 4.54
+      range: 3.17
+    Canis::BakeLight:
+      type: 0
+      spotAngle: 61.900986
+      innerAngle: 21.80208
+  - Entity: 905100000000000127
+    Name: Pfb_wall_4x2_StripeBlue (16)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -45.799644
+        - -3.600001
+        - -1.3999662
+      rotation:
+        - 0
+        - -1
+        - -0
+        - -2.5331968e-07
+      scale:
+        - 2
+        - 2
+        - 2
+      parent: 905100000000000012
+      children:
+        []
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_WallKit_GreenStripeVariant-ff060a5d.material
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 0.9714651
+        - 1.971465
+        - 0.21413898
+      offset:
+        - -0.48622632
+        - 0.9857325
+        - 0.106808454
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_WallKit-4300001.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+  - Entity: 905100000000000128
+    Name: Point Light (14)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -40.57255
+        - -4.037122
+        - -0.13730627
+      rotation:
+        - 0
+        - 0
+        - -0
+        - 1
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000066
+      children:
+        []
+    Canis::PointLight:
+      enabled: true
+      color:
+        - 0.6487184
+        - 0.8208345
+        - 0.9292453
+        - 1
+      intensity: 2.69
+      range: 10
+    Canis::BakeLight:
+      type: 2
+      spotAngle: 30
+      innerAngle: 21.80208
+  - Entity: 905100000000000129
+    Name: Pfb_wall_4x2_StripeBlue (22)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -5.81
+        - -3.600001
+        - 42.58
+      rotation:
+        - -0
+        - -0
+        - 0
+        - 1
+      scale:
+        - 2
+        - 2
+        - 2
+      parent: 905100000000000012
+      children:
+        []
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_WallKit_GreenStripeVariant-ff060a5d.material
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 0.9714651
+        - 1.971465
+        - 0.21413898
+      offset:
+        - -0.48622632
+        - 0.9857325
+        - 0.106808454
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_WallKit-4300001.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+  - Entity: 905100000000000130
+    Name: geo_spawnPad_Arrows
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -0
+        - 0
+        - -0
+      rotation:
+        - -0
+        - 0
+        - -0
+        - 1
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000071
+      children:
+        []
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_SpawnPad-4300003.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::Material:
+      MaterialSlots:
+        - ~
+    Canis::MeshCollider:
+      active: true
+      useAttachedModel: true
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+  - Entity: 905100000000000131
+    Name: Pfb_standardConnector_0_2x2 (2)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -7.78
+        - -3.7920504
+        - 42.54
+      rotation:
+        - 0.5
+        - -0.5
+        - -0.5
+        - 0.5
+      scale:
+        - 2
+        - 2.5
+        - 2.5
+      parent: 905100000000000012
+      children:
+        []
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_LightConnectorRailing-1a78f62f.material
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 1.9985567
+        - 0.1985264
+        - 0.19852173
+      offset:
+        - -0.99940664
+        - 0.10444548
+        - 0.09930666
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_RailingLightConnector_Kit-4300005.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+  - Entity: 905100000000000132
+    Name: Pfb_standardConnector_0_2x2
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - 0.19
+        - -3.7920504
+        - -1.85
+      rotation:
+        - -0
+        - -0
+        - -0.7071068
+        - 0.7071068
+      scale:
+        - 2
+        - 2
+        - 2
+      parent: 905100000000000012
+      children:
+        []
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_LightConnectorRailing-1a78f62f.material
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 1.9985567
+        - 0.1985264
+        - 0.19852173
+      offset:
+        - -0.99940664
+        - 0.10444548
+        - 0.09930666
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_RailingLightConnector_Kit-4300005.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+  - Entity: 905100000000000133
+    Name: Pfb_standardConnector_0_2x2 (1)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - 0.556
+        - -3.7920504
+        - 42.42
+      rotation:
+        - 0.5
+        - -0.5
+        - -0.5
+        - 0.5
+      scale:
+        - 2
+        - 3
+        - 2
+      parent: 905100000000000012
+      children:
+        []
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_LightConnectorRailing-1a78f62f.material
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 1.9985567
+        - 0.1985264
+        - 0.19852173
+      offset:
+        - -0.99940664
+        - 0.10444548
+        - 0.09930666
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_RailingLightConnector_Kit-4300005.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+  - Entity: 905100000000000134
+    Name: geo_interiorParticleSprite
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -0
+        - 0
+        - -0
+      rotation:
+        - -0
+        - 0
+        - -0
+        - 1
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000068
+      children:
+        []
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_SpawnPad-4300001.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::Material:
+      MaterialSlots:
+        - ~
+    Canis::MeshCollider:
+      active: true
+      useAttachedModel: true
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+  - Entity: 905100000000000135
+    Name: Spot Light
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -1.8150616
+        - -2.7291706
+        - 9.840815
+      rotation:
+        - -0.7071068
+        - 0
+        - -0
+        - 0.7071068
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000066
+      children:
+        []
+    Canis::PointLight:
+      enabled: true
+      color:
+        - 0.8526072
+        - 0.9103774
+        - 0.7815504
+        - 1
+      intensity: 4.54
+      range: 3.17
+    Canis::BakeLight:
+      type: 0
+      spotAngle: 61.900986
+      innerAngle: 21.80208
+  - Entity: 905100000000000136
+    Name: Pfb_wall_4x2_StripeBlue (25)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -45.786026
+        - -3.600001
+        - 32.57248
+      rotation:
+        - 0
+        - 0.70710564
+        - -0
+        - -0.707108
+      scale:
+        - 2
+        - 2
+        - 2
+      parent: 905100000000000012
+      children:
+        []
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/JoshScene/materials/Mat_WallKit_GreenStripeVariant-ff060a5d.material
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 0.9714651
+        - 1.971465
+        - 0.21413898
+      offset:
+        - -0.48622632
+        - 0.9857325
+        - 0.106808454
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_WallKit-4300001.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+  - Entity: 905100000000000137
+    Name: geo_interiorParticleSprite
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -0
+        - 0
+        - -0
+      rotation:
+        - -0
+        - 0
+        - -0
+        - 1
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000071
+      children:
+        []
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_SpawnPad-4300001.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::Material:
+      MaterialSlots:
+        - ~
+    Canis::MeshCollider:
+      active: true
+      useAttachedModel: true
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+  - Entity: 905100000000000138
+    Name: geo_spawnPad_Arrows
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -0
+        - 0
+        - -0
+      rotation:
+        - -0
+        - 0
+        - -0
+        - 1
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000068
+      children:
+        []
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/JoshScene/models/Geo_SpawnPad-4300003.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::Material:
+      MaterialSlots:
+        - ~
+    Canis::MeshCollider:
+      active: true
+      useAttachedModel: true
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+  - Entity: 16550655047483973475
+    Name: Blue spawn 1
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+      - 18
+      - 0.192
+      - 36
+      scale:
+      - 1
+      - 1
+      - 1
+      rotation:
+      - 0
+      - 0
+      - 0
+      - 1
+      parent: 0
+      children: []
+    RigTheMap::TeamSpawn:
+      team: 0
+      lane: 0
+  - Entity: 17276033088848345058
+    Name: Blue spawn 2
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+      - 16
+      - 0.192
+      - 36
+      scale:
+      - 1
+      - 1
+      - 1
+      rotation:
+      - 0
+      - 0
+      - 0
+      - 1
+      parent: 0
+      children: []
+    RigTheMap::TeamSpawn:
+      team: 0
+      lane: 1
+  - Entity: 11427697279731219358
+    Name: Green spawn 1
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+      - 18
+      - 0.192
+      - 20
+      scale:
+      - 1
+      - 1
+      - 1
+      rotation:
+      - 0
+      - 0
+      - 0
+      - 1
+      parent: 0
+      children: []
+    RigTheMap::TeamSpawn:
+      team: 1
+      lane: 0
+  - Entity: 2984865705484701016
+    Name: Green spawn 2
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+      - 16
+      - 0.192
+      - 20
+      scale:
+      - 1
+      - 1
+      - 1
+      rotation:
+      - 0
+      - 0
+      - 0
+      - 1
+      parent: 0
+      children: []
+    RigTheMap::TeamSpawn:
+      team: 1
+      lane: 1

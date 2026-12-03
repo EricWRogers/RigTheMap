@@ -1,0 +1,34 @@
+Entities:
+- Entity: 2791238344774414903
+  Name: HealthPackSpawner
+  Active: true
+  Canis::Transform:
+    active: true
+    position:
+    - 0
+    - 0
+    - 0
+    scale:
+    - 1
+    - 1
+    - 1
+    rotation:
+    - 0
+    - 0
+    - 0
+    - 1
+    parent: 0
+    children: []
+  Canis::Model:
+    ModelAsset:
+      uuid: 6494406838442377222
+  Canis::Material:
+    color:
+    - 1
+    - 1
+    - 1
+    - 1
+    MaterialAsset:
+      uuid: 659554500304506523
+    MaterialSlots:
+    - uuid: 659554500304506523

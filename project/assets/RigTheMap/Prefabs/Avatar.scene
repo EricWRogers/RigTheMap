@@ -1,0 +1,98 @@
+Entities:
+- Entity: 12717327414339519747
+  Name: Avatar
+  Active: true
+  Canis::Transform:
+    active: true
+    position:
+    - 0
+    - 0
+    - 0
+    scale:
+    - 2.1
+    - 2.1
+    - 2.1
+    rotation:
+    - 0
+    - 0
+    - 0
+    - 1
+    parent: 0
+    children:
+    - 9849185380649298064
+    - 9806293148839180061
+  Canis::Model:
+    ModelAsset:
+      uuid: 2878836364666211605
+  Canis::Material:
+    color:
+    - 1
+    - 1
+    - 1
+    - 1
+    MaterialAsset:
+      uuid: 14960424914709932277
+    MaterialSlots:
+    - uuid: 14960424914709932277
+    - uuid: 14411890413942934945
+    - uuid: 18226538164056247589
+  RigTheMap::AvatarWeapon:
+    weaponMount: 9849185380649298064
+  Canis::ModelAnimation:
+    playAnimation: false
+  RigTheMap::AvatarPose:
+    attachedShark: 9806293148839180061
+- Entity: 9849185380649298064
+  Name: Weapon Mount
+  Active: true
+  Canis::Transform:
+    active: true
+    position:
+    - 0
+    - 0
+    - 0
+    rotation:
+    - 0
+    - 0
+    - 0
+    - 1
+    scale:
+    - 0.47619048
+    - 0.47619048
+    - 0.47619048
+    parent: 12717327414339519747
+    children: []
+- Entity: 9806293148839180061
+  Name: Attached shark
+  Active: false
+  Canis::Transform:
+    active: true
+    position:
+    - 0.0418633
+    - 0.1021095
+    - -0.1953103
+    rotation:
+    - -0.2203974
+    - -0.9640806
+    - -0.1175925
+    - 0.0902501
+    scale:
+    - 0.52
+    - 0.52
+    - 0.52
+    parent: 12717327414339519747
+    children: []
+  Canis::BoneAttachment:
+    target: 12717327414339519747
+    boneName: CC_Base_Head
+  Canis::Model:
+    ModelAsset:
+      uuid: 376907964560361806
+  Canis::Material:
+    color:
+    - 1
+    - 1
+    - 1
+    - 1
+    MaterialAsset:
+      uuid: 10431790470751850998

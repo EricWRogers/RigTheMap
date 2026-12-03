@@ -1,0 +1,212 @@
+version: 1
+reservedIds: []
+maps:
+- id: 100
+  name: Gameplay
+  actions:
+  - id: 1001
+    name: Jump
+    type: Button
+    bindings:
+    - id: 2001
+      scheme: KeyboardMouse
+      path: Keyboard/Space
+    - id: 2002
+      scheme: Gamepad
+      path: Gamepad/South
+  - id: 1002
+    name: Move
+    type: Axis2D
+    bindings:
+    - id: 2003
+      scheme: KeyboardMouse
+      path: Composite/Axis2D
+      parts:
+        up: Keyboard/W
+        down: Keyboard/S
+        left: Keyboard/A
+        right: Keyboard/D
+    - id: 2004
+      scheme: Gamepad
+      path: Gamepad/LeftStick
+      deadZone: 0.2
+  - id: 1008
+    name: LookDelta
+    type: Axis2D
+    bindings:
+    - id: 2017
+      scheme: KeyboardMouse
+      path: Mouse/Delta
+  - id: 1010
+    name: AimStick
+    type: Axis2D
+    bindings:
+    - id: 2050
+      scheme: Gamepad
+      path: Gamepad/RightStick
+      deadZone: 0.2
+  - id: 1011
+    name: Sprint
+    type: Button
+    bindings:
+    - id: 2051
+      scheme: KeyboardMouse
+      path: Keyboard/LeftShift
+    - id: 2052
+      scheme: Gamepad
+      path: Gamepad/LeftStickPress
+  - id: 1012
+    name: Fire
+    type: Button
+    bindings:
+    - id: 2053
+      scheme: KeyboardMouse
+      path: Mouse/Left
+  - id: 1019
+    name: FireTrigger
+    type: Axis1D
+    bindings:
+    - id: 2054
+      scheme: Gamepad
+      path: Gamepad/RightTrigger
+  - id: 1013
+    name: Reload
+    type: Button
+    bindings:
+    - id: 2055
+      scheme: KeyboardMouse
+      path: Keyboard/R
+    - id: 2056
+      scheme: Gamepad
+      path: Gamepad/West
+  - id: 1014
+    name: EquipPrimary
+    type: Button
+    bindings:
+    - id: 2057
+      scheme: KeyboardMouse
+      path: Keyboard/1
+    - id: 2058
+      scheme: Gamepad
+      path: Gamepad/North
+  - id: 1015
+    name: EquipSecondary
+    type: Button
+    bindings:
+    - id: 2059
+      scheme: KeyboardMouse
+      path: Keyboard/2
+    - id: 2060
+      scheme: Gamepad
+      path: Gamepad/DpadDown
+  - id: 1016
+    name: RotatePiece
+    type: Axis1D
+    bindings:
+    - id: 2061
+      scheme: KeyboardMouse
+      path: Composite/Axis1D
+      parts:
+        positive: Keyboard/E
+        negative: Keyboard/Q
+    - id: 2062
+      scheme: Gamepad
+      path: Composite/Axis1D
+      parts:
+        positive: Gamepad/RightShoulder
+        negative: Gamepad/LeftShoulder
+  - id: 1017
+    name: NextPiece
+    type: Button
+    bindings:
+    - id: 2063
+      scheme: Gamepad
+      path: Gamepad/DpadRight
+  - id: 1018
+    name: PreviousPiece
+    type: Button
+    bindings:
+    - id: 2064
+      scheme: Gamepad
+      path: Gamepad/DpadLeft
+  - id: 9500
+    name: Orbit
+    type: Axis2D
+    bindings:
+    - id: 9600
+      scheme: KeyboardMouse
+      path: Composite/Axis2D
+      parts:
+        up: Keyboard/Up
+        down: Keyboard/Down
+        left: Keyboard/Left
+        right: Keyboard/Right
+    - id: 9601
+      scheme: Gamepad
+      path: Gamepad/RightStick
+      deadZone: 0.2
+  - id: 9501
+    name: Zoom
+    type: Axis1D
+    bindings:
+    - id: 9602
+      scheme: KeyboardMouse
+      path: Composite/Axis1D
+      parts:
+        positive: Keyboard/E
+        negative: Keyboard/Q
+    - id: 9603
+      scheme: Gamepad
+      path: Composite/Axis1D
+      parts:
+        positive: Gamepad/RightShoulder
+        negative: Gamepad/LeftShoulder
+  - id: 9502
+    name: Restart
+    type: Button
+    bindings:
+    - id: 9604
+      scheme: KeyboardMouse
+      path: Keyboard/R
+    - id: 9605
+      scheme: Gamepad
+      path: Gamepad/Start
+- id: 101
+  name: UI
+  actions:
+  - id: 1102
+    name: UICancel
+    type: Button
+    bindings:
+    - id: 2038
+      scheme: KeyboardMouse
+      path: Keyboard/Escape
+    - id: 2039
+      scheme: Gamepad
+      path: Gamepad/East
+  - id: 1103
+    name: UINavigate
+    type: Axis2D
+    bindings:
+    - id: 2040
+      scheme: KeyboardMouse
+      path: Composite/Axis2D
+      parts:
+        up: Keyboard/Up
+        down: Keyboard/Down
+        left: Keyboard/Left
+        right: Keyboard/Right
+    - id: 2041
+      scheme: Gamepad
+      path: Gamepad/LeftStick
+      deadZone: 0.3
+  - id: 1104
+    name: UIAccept
+    type: Button
+    bindings:
+    - id: 2065
+      scheme: KeyboardMouse
+      path: Keyboard/Enter
+    - id: 2066
+      scheme: Gamepad
+      path: Gamepad/South

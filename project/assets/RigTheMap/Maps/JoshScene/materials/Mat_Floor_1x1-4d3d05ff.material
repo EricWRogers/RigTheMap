@@ -1,0 +1,28 @@
+shader:
+  path: assets/RigTheMap/Maps/JoshScene/materials/source-converted/Mat_Floor_1x1-4d3d05ff
+color:
+- 1
+- 1
+- 1
+- 1
+roughnessValue: 1
+metallicValue: 1
+specularValue: 0.3
+backFaceCulling: true
+albedo:
+  path: assets/RigTheMap/Maps/JoshScene/textures/source-converted/Mat_Floor_1x1-4d3d05ff-albedo.png
+normal:
+  path: assets/RigTheMap/Maps/JoshScene/textures/source-converted/Mat_Floor_1x1-4d3d05ff-normal.png
+normalScale: 1
+emissionColor:
+- 1
+- 1
+- 1
+- 1
+emissionIntensity: 1.0
+roughness:
+  path: assets/RigTheMap/Maps/JoshScene/textures/source-converted/Mat_Floor_1x1-4d3d05ff-roughness-ao.png
+metallic:
+  path: assets/RigTheMap/Maps/JoshScene/textures/source-converted/Mat_Floor_1x1-4d3d05ff-metallic.png
+emission:
+  path: assets/RigTheMap/Maps/JoshScene/textures/source-converted/Mat_Floor_1x1-4d3d05ff-emission.png

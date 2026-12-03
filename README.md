@@ -1,12 +1,12 @@
-# CanisTemplate
+# DListers
 
-Starter repository for a new Canis game.
+DListers is the native Canis port of **Rig the Map**. Build cover and change routes before the Blue and Green teams fight for two round wins.
 
 Template release: **super-alpha-0013**, using Canis
 `4b158782f4faa0a3954faeb503010f2c00e84608` from `develop`.
 See the [release notes](docs/releases/super-alpha-0013.md).
 
-This template includes the full build shape expected by Canis:
+The project uses the standard Canis layout.
 
 - `canis/` as the engine submodule
 - `external/` as dependency submodules
@@ -24,13 +24,18 @@ cmake --preset debug
 cmake --build --preset debug -j24
 ```
 
+Input generation needs PyYAML 6.0.3 or a later 6.x version. If the editor or
+VS Code starts CMake with a virtualenv that lacks PyYAML, the generator checks
+the other Python interpreters on PATH. CMake reports the interpreter it uses
+for input generation.
+
 Project identity lives in `project_settings/project.canis`:
 
 ```yaml
-gameName: Canis Game
+gameName: DListers
 gameVersion: 0.0.0
 assetVersion: 0.0.0
-executableName: c-engine
+executableName: DListers
 ```
 
 `gameName` is the human-facing window title. `executableName` must not contain
@@ -41,12 +46,107 @@ Reconfigure CMake after changing `executableName`. The release manifest records
 ## Run
 
 ```bash
-./project/c-engine
+./project/DListers --game-only
 ```
 
 The editor's **Launch** button starts a separate game-only process. An empty
 `launchExecutablePath` is recommended because Canis then launches the currently
 running product executable from the correct runtime directory.
+
+## Play Rig the Map
+
+Choose **Play Local** for a complete match against a practice opponent. You start
+on the Blue side and the practice opponent starts on the Green side. Choose a
+level from **Map Name**. **Create** and **Join** support LAN and CanisRelay.
+**Settings** controls audio and the host's lives and placement budget. Under
+**Primary Weapons**, choose which weapons can be assigned in hosted and local
+matches. Turn all four off for pistol-only combat. In the
+lobby, choose a team and ready up before the host starts. Direct sessions use
+the host address and UDP port. Relay sessions use the relay address, UDP port
+and join code.
+
+The rotation includes GameScene, JoshScene, Farm, IndieFest and Plaza. Each round
+starts with 40 seconds to place structures. The default is three placements and
+three lives per player. Structures stay on the map between rounds. The first
+team to win two rounds wins the match.
+
+| Action | Keyboard and mouse | Gamepad |
+| --- | --- | --- |
+| Move / aim | WASD / mouse | Left / right stick |
+| Sprint / jump | Left Shift / Space | Left stick press / South |
+| Fire or place | Left click | Right trigger |
+| Reload | R | West |
+| Primary / secondary | 1 / 2 | North / D-pad down |
+| Choose structure | Mouse wheel | D-pad left / right |
+| Rotate structure | Q / E | Left / right bumper |
+| Pause or back | Escape | East |
+
+Use Tab to view the scoreboard in a match. In local practice, F2/F3 cycle the
+primary weapon, F7 restarts directly in combat and F9 restarts with the build phase.
+
+## Inspector walkthrough
+
+1. Open [MainMenu.scene](project/assets/RigTheMap/MainMenu.scene) and select
+   **Match director**. Its Inspector contains the menu, lobby, five maps, shared
+   prefabs, movement values and round defaults. The map scenes contain
+   [TeamSpawn](game/include/RigTheMap/TeamSpawn.hpp) scripts that mark each team's
+   starting positions. Open the **Player** prefab for construction and combat
+   effects, and the **SharkProjectile** prefab for trail settings. Keep the order
+   of the map, weapon and construction slots
+   when swapping assignments because the host and clients use the slot IDs.
+2. Expand **Match director** and select **Rifle definition**. Drag an audio asset
+   onto `reloadSound`, or a scene prefab onto `viewmodel`. Open the assigned
+   [Rifle prefab](project/assets/RigTheMap/Prefabs/Rifle.scene) to edit its model
+   and material. The weapon root is the grip, and the **Muzzle** child places
+   its flash and tracer. The [Avatar prefab](project/assets/RigTheMap/Prefabs/Avatar.scene)
+   holds the same weapon prefab at its hand mount. To try the same workflow
+   for construction, open **Trench
+   Barricade definition** and drag a prefab onto `prefab`. Its bounds control
+   the placed structure's collision and should match the replacement mesh.
+3. Open [GameHud.scene](project/assets/RigTheMap/Prefabs/GameHud.scene). Select
+   **Game HUD** and drag widgets from the Hierarchy into the
+   [GameHud](game/include/RigTheMap/GameHud.hpp) fields. In the same Inspector,
+   expand **Health** and follow its `healthChanged` connection to
+   `GameHud.OnHealthChanged`. The match copies the local player's replicated
+   health into this component. Its **hurt** and **outOfHealth** signals call
+   **PlayerFeedback**, which owns the damage overlay, timer, and audio.
+4. Save, reopen the scene, and play. Try **Play Local**, then use F7 to enter
+   combat or F9 to start with construction. Asset handles follow the UUID when
+   an asset and its meta file move together.
+
+## Port structure
+
+- [Simulation](game/src/RigTheMap/Simulation.cpp) owns health, movement,
+  construction, combat, round deadlines and respawns.
+  [Runtime](game/src/RigTheMap/Runtime.cpp) connects those rules to the
+  native Canis scene and input systems. Static world queries use Canis
+  raycasts. Placed structures use editable bounds for authoritative collision.
+- [PlayerController](game/src/RigTheMap/PlayerController.cpp) reads input in
+  `Update` and drives the host and offline simulation in `FixedUpdate`.
+  [WeaponController](game/src/RigTheMap/WeaponController.cpp) handles viewmodel
+  motion and scene-owned feedback using the SuperPupUtilities TimerManager.
+  [ConstructionTool](game/src/RigTheMap/ConstructionTool.cpp) explains placement
+  rejections to the local player.
+- [NetworkGame](game/src/RigTheMap/NetworkGame.cpp) uses Canis NetworkSession for
+  direct and relay play. The host validates commands and publishes snapshots.
+- [Presentation](game/src/RigTheMap/Presentation.cpp) spawns the player, HUD,
+  and menu, then connects their live instances.
+  [CombatFeedback](game/src/RigTheMap/CombatFeedback.cpp) plays confirmed combat
+  events and signals the hit marker. [CombatEffects](game/src/RigTheMap/CombatEffects.cpp)
+  uses SuperPupUtilities Bullet for tracers.
+- [ConstructionView](game/src/RigTheMap/ConstructionView.cpp) owns placement
+  previews, pieces and pickups. [WorldActors](game/src/RigTheMap/WorldActors.cpp)
+  spawns avatars and sharks. [SharkView](game/src/RigTheMap/SharkView.cpp) owns
+  each shark's trail. The [Muzzle prefab](project/assets/RigTheMap/Prefabs/Muzzle.scene)
+  contains both the flash and smoke. Each [EffectEmitter](game/src/RigTheMap/EffectEmitter.cpp)
+  plays its authored particles in `Ready`.
+
+The HUD uses the layout from Unity's `PlayerHUD.uxml` and `PlayerHUD.uss` with
+the original reticle art. See the [effect reference](docs/rig-the-map-port-plan.md#effect-reference)
+for source assets and Canis prefab settings. The port adapts the earlier
+RigTheMapCanis foundation and uses the original Unity project for maps, meshes,
+audio and tuning. Plaza and the seven construction meshes were exported from
+the Unity 7 branch. Character locomotion uses a procedural gait.
 
 ## Runtime validation
 
@@ -54,8 +154,13 @@ Canis supports deterministic, offscreen scene capture. After building:
 
 ```bash
 ./scripts/capture-runtime-scene.sh \
-  assets/scenes/default.scene validation/default.png 1280 720 1
+  assets/RigTheMap/MainMenu.scene validation/rig-the-map.png 1280 720 1
 ```
+
+The port was exercised through a full local match, all five map loads, Editor
+Play and Stop, and a standalone Linux build. Two players completed direct UDP
+and CanisRelay matches with and without packet loss. See the
+[verification notes](docs/rig-the-map-port-plan.md#implementation-verification).
 
 ## Native package
 

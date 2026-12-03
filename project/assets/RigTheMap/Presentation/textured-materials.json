@@ -1,0 +1,1606 @@
+{
+  "materials": [
+    {
+      "id": "03fab91d1ded5d043be869233a1e2255_2100000",
+      "name": "ACMEBattery_MAT",
+      "source": "Assets/ACMEBattery_MAT.mat",
+      "textures": {
+        "_BaseMap": {
+          "source": "Assets/Battery_openPBR_shader1_BaseColor.png",
+          "file": "83c5a015c02ec344ba41d66069078d34.png",
+          "scale": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sRGBTexture": true,
+          "textureImporterMetaSha256": "adcad8e6faac6c7dc95719cac60ed7b80c56ded7abd493baf0037084926a0ff5"
+        },
+        "_MainTex": {
+          "source": "Assets/Battery_openPBR_shader1_BaseColor.png",
+          "file": "83c5a015c02ec344ba41d66069078d34.png",
+          "scale": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sRGBTexture": true,
+          "textureImporterMetaSha256": "adcad8e6faac6c7dc95719cac60ed7b80c56ded7abd493baf0037084926a0ff5"
+        }
+      },
+      "colors": {
+        "_BaseColor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "_Color": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "_EmissionColor": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "_SpecColor": [
+          0.199999958,
+          0.199999958,
+          0.199999958,
+          1
+        ]
+      },
+      "floats": {
+        "_AddPrecomputedVelocity": 0,
+        "_AlphaClip": 0,
+        "_AlphaToMask": 0,
+        "_Blend": 0,
+        "_BlendModePreserveSpecular": 1,
+        "_BumpScale": 1,
+        "_ClearCoatMask": 0,
+        "_ClearCoatSmoothness": 0,
+        "_Cull": 2,
+        "_Cutoff": 0.5,
+        "_DetailAlbedoMapScale": 1,
+        "_DetailNormalMapScale": 1,
+        "_DstBlend": 0,
+        "_DstBlendAlpha": 0,
+        "_EnvironmentReflections": 1,
+        "_GlossMapScale": 0,
+        "_Glossiness": 0,
+        "_GlossyReflections": 0,
+        "_Metallic": 0,
+        "_OcclusionStrength": 1,
+        "_Parallax": 0.005,
+        "_QueueOffset": 0,
+        "_ReceiveShadows": 1,
+        "_Smoothness": 0.5,
+        "_SmoothnessTextureChannel": 0,
+        "_SpecularHighlights": 1,
+        "_SrcBlend": 1,
+        "_SrcBlendAlpha": 1,
+        "_Surface": 0,
+        "_WorkflowMode": 1,
+        "_XRMotionVectorsPass": 1,
+        "_ZWrite": 1
+      },
+      "native": "assets/RigTheMap/Presentation/materials/03fab91d1ded5d043be869233a1e2255_2100000.material",
+      "albedo": "assets/RigTheMap/Presentation/textures/83c5a015c02ec344ba41d66069078d34.png"
+    },
+    {
+      "id": "14b2cdf0e085bd944bb7e53ffdca21bb_2100000",
+      "name": "Accesories_MAT",
+      "source": "Assets/Art/Characters/CharactersTexture/Accesories_MAT.mat",
+      "textures": {
+        "_BaseMap": {
+          "source": "Assets/Art/Characters/CharactersTexture/Cat_CatAccessorieMAT_BaseColor.png",
+          "file": "9289c7ec54453ac46aedc4625ce320e3.png",
+          "scale": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sRGBTexture": true,
+          "textureImporterMetaSha256": "b1a7fd4ac876243cdb6b378fd0d69dc7792d1d7c3705890baf5404ce1e8069ed"
+        },
+        "_MainTex": {
+          "source": "Assets/Art/Characters/CharactersTexture/Cat_CatAccessorieMAT_BaseColor.png",
+          "file": "9289c7ec54453ac46aedc4625ce320e3.png",
+          "scale": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sRGBTexture": true,
+          "textureImporterMetaSha256": "b1a7fd4ac876243cdb6b378fd0d69dc7792d1d7c3705890baf5404ce1e8069ed"
+        }
+      },
+      "colors": {
+        "_BaseColor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "_Color": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "_EmissionColor": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "_SpecColor": [
+          0.199999958,
+          0.199999958,
+          0.199999958,
+          1
+        ]
+      },
+      "floats": {
+        "_AddPrecomputedVelocity": 0,
+        "_AlphaClip": 0,
+        "_AlphaToMask": 0,
+        "_Blend": 0,
+        "_BlendModePreserveSpecular": 1,
+        "_BumpScale": 1,
+        "_ClearCoatMask": 0,
+        "_ClearCoatSmoothness": 0,
+        "_Cull": 2,
+        "_Cutoff": 0.5,
+        "_DetailAlbedoMapScale": 1,
+        "_DetailNormalMapScale": 1,
+        "_DstBlend": 0,
+        "_DstBlendAlpha": 0,
+        "_EnvironmentReflections": 1,
+        "_GlossMapScale": 0,
+        "_Glossiness": 0,
+        "_GlossyReflections": 0,
+        "_Metallic": 0,
+        "_OcclusionStrength": 1,
+        "_Parallax": 0.005,
+        "_QueueOffset": 0,
+        "_ReceiveShadows": 1,
+        "_Smoothness": 0,
+        "_SmoothnessTextureChannel": 0,
+        "_SpecularHighlights": 1,
+        "_SrcBlend": 1,
+        "_SrcBlendAlpha": 1,
+        "_Surface": 0,
+        "_WorkflowMode": 1,
+        "_XRMotionVectorsPass": 1,
+        "_ZWrite": 1
+      },
+      "native": "assets/RigTheMap/Presentation/materials/14b2cdf0e085bd944bb7e53ffdca21bb_2100000.material",
+      "albedo": "assets/RigTheMap/Presentation/textures/9289c7ec54453ac46aedc4625ce320e3.png"
+    },
+    {
+      "id": "1dd21249e2584b14483488bee1fb1179_2100000",
+      "name": "SharkBaby_MAT",
+      "source": "Assets/SharkBaby_MAT.mat",
+      "textures": {
+        "_BaseMap": {
+          "source": "Assets/sharkAmmoColor.png",
+          "file": "6585375d6037d3a45999a7e3bf4959e4.png",
+          "scale": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sRGBTexture": true,
+          "textureImporterMetaSha256": "a50e742a403d46935e4d38c6524d7171a7a3de9ec634ace927e8ff423fdc1c91"
+        },
+        "_MainTex": {
+          "source": "Assets/sharkAmmoColor.png",
+          "file": "6585375d6037d3a45999a7e3bf4959e4.png",
+          "scale": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sRGBTexture": true,
+          "textureImporterMetaSha256": "a50e742a403d46935e4d38c6524d7171a7a3de9ec634ace927e8ff423fdc1c91"
+        }
+      },
+      "colors": {
+        "_BaseColor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "_Color": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "_EmissionColor": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "_SpecColor": [
+          0.199999958,
+          0.199999958,
+          0.199999958,
+          1
+        ]
+      },
+      "floats": {
+        "_AddPrecomputedVelocity": 0,
+        "_AlphaClip": 0,
+        "_AlphaToMask": 0,
+        "_Blend": 0,
+        "_BlendModePreserveSpecular": 1,
+        "_BumpScale": 1,
+        "_ClearCoatMask": 0,
+        "_ClearCoatSmoothness": 0,
+        "_Cull": 2,
+        "_Cutoff": 0.5,
+        "_DetailAlbedoMapScale": 1,
+        "_DetailNormalMapScale": 1,
+        "_DstBlend": 0,
+        "_DstBlendAlpha": 0,
+        "_EnvironmentReflections": 1,
+        "_GlossMapScale": 0,
+        "_Glossiness": 0,
+        "_GlossyReflections": 0,
+        "_Metallic": 0,
+        "_OcclusionStrength": 1,
+        "_Parallax": 0.005,
+        "_QueueOffset": 0,
+        "_ReceiveShadows": 1,
+        "_Smoothness": 0,
+        "_SmoothnessTextureChannel": 0,
+        "_SpecularHighlights": 1,
+        "_SrcBlend": 1,
+        "_SrcBlendAlpha": 1,
+        "_Surface": 0,
+        "_WorkflowMode": 1,
+        "_XRMotionVectorsPass": 1,
+        "_ZWrite": 1
+      },
+      "native": "assets/RigTheMap/Presentation/materials/1dd21249e2584b14483488bee1fb1179_2100000.material",
+      "albedo": "assets/RigTheMap/Presentation/textures/6585375d6037d3a45999a7e3bf4959e4.png"
+    },
+    {
+      "id": "29ec938bb925af840a9ce014b4b4d4d4_2100000",
+      "name": "Mat_AssaultRifle",
+      "source": "Assets/Art/Guns/AssaultRifle/Mat_AssaultRifle.mat",
+      "textures": {
+        "_BaseMap": {
+          "source": "Assets/Art/Guns/AssaultRifle/Tex_AssaultRifle_BaseColor.png",
+          "file": "043adb6bdd70a0a4da6fb5cc906ac9e8.png",
+          "scale": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sRGBTexture": true,
+          "textureImporterMetaSha256": "c769c92a1c790b7ce450247e59604a8f91c3553e77ca3839c5b26a27f59b800e"
+        },
+        "_EmissionMap": {
+          "source": "Assets/Art/Guns/AssaultRifle/Tex_AssaultRifle_Emissive.png",
+          "file": "ae72c919d9fe30447b707872678269b6.png",
+          "scale": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sRGBTexture": true,
+          "textureImporterMetaSha256": "404c5c55fb45a0b176e7dbdb2e9bb923b19b9512f81134a36354e168c591fd36"
+        },
+        "_MainTex": {
+          "source": "Assets/Art/Guns/AssaultRifle/Tex_AssaultRifle_BaseColor.png",
+          "file": "043adb6bdd70a0a4da6fb5cc906ac9e8.png",
+          "scale": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sRGBTexture": true,
+          "textureImporterMetaSha256": "c769c92a1c790b7ce450247e59604a8f91c3553e77ca3839c5b26a27f59b800e"
+        },
+        "_MetallicGlossMap": {
+          "source": "Assets/Art/Guns/AssaultRifle/Tex_AssaultRifle_MetallicSmoothness.png",
+          "file": "60580ab86e8cbcf44abd6ecf846ab510.png",
+          "scale": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sRGBTexture": false,
+          "textureImporterMetaSha256": "5f491a790bc3f93fd242a341cb16798cdc385c1345c8eb3283f40c9a17ee468e"
+        }
+      },
+      "colors": {
+        "_BaseColor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "_Color": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "_EmissionColor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "_SpecColor": [
+          0.199999958,
+          0.199999958,
+          0.199999958,
+          1
+        ]
+      },
+      "floats": {
+        "_AddPrecomputedVelocity": 0,
+        "_AlphaClip": 0,
+        "_AlphaToMask": 0,
+        "_Blend": 0,
+        "_BlendModePreserveSpecular": 1,
+        "_BumpScale": 1,
+        "_ClearCoatMask": 0,
+        "_ClearCoatSmoothness": 0,
+        "_Cull": 2,
+        "_Cutoff": 0.5,
+        "_DetailAlbedoMapScale": 1,
+        "_DetailNormalMapScale": 1,
+        "_DstBlend": 0,
+        "_DstBlendAlpha": 0,
+        "_EnvironmentReflections": 1,
+        "_GlossMapScale": 0,
+        "_Glossiness": 0,
+        "_GlossyReflections": 0,
+        "_Metallic": 0,
+        "_OcclusionStrength": 1,
+        "_Parallax": 0.005,
+        "_QueueOffset": 0,
+        "_ReceiveShadows": 1,
+        "_Smoothness": 0.7,
+        "_SmoothnessTextureChannel": 0,
+        "_SpecularHighlights": 1,
+        "_SrcBlend": 1,
+        "_SrcBlendAlpha": 1,
+        "_Surface": 0,
+        "_WorkflowMode": 1,
+        "_XRMotionVectorsPass": 1,
+        "_ZWrite": 1
+      },
+      "native": "assets/RigTheMap/Presentation/materials/29ec938bb925af840a9ce014b4b4d4d4_2100000.material",
+      "albedo": "assets/RigTheMap/Presentation/textures/043adb6bdd70a0a4da6fb5cc906ac9e8.png",
+      "emission": "assets/RigTheMap/Presentation/textures/ae72c919d9fe30447b707872678269b6.png",
+      "metallic": "assets/RigTheMap/Presentation/textures/29ec938bb925af840a9ce014b4b4d4d4_2100000_metallic.png",
+      "roughness": "assets/RigTheMap/Presentation/textures/29ec938bb925af840a9ce014b4b4d4d4_2100000_roughness.png"
+    },
+    {
+      "id": "2e6efa576aff45442947cd0f980ccad0_2100000",
+      "name": "Hand_MAT",
+      "source": "Assets/Art/Characters/CharactersTexture/Hand_MAT.mat",
+      "textures": {
+        "_BaseMap": {
+          "source": "Assets/Art/Characters/CharactersTexture/MP_Hand_standardSurface1_BaseColor.png",
+          "file": "fcb976160679a8b408002764d0fd789e.png",
+          "scale": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sRGBTexture": true,
+          "textureImporterMetaSha256": "f6019bb4da91b1a1fb3310f9d0a80bcf1e124414e2a6a8f4ef511e755db1cb66"
+        },
+        "_BumpMap": {
+          "source": "Assets/Art/Characters/CharactersTexture/MP_Hand_standardSurface1_Normal.png",
+          "file": "08822e65f01120f49a2b5f7a3d24e10d.png",
+          "scale": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sRGBTexture": true,
+          "textureImporterMetaSha256": "c8305130a9add57c2392ac7a3d44a04140e1625aeaa5fa32d2ed6e89b15fe8e8"
+        },
+        "_MainTex": {
+          "source": "Assets/Art/Characters/CharactersTexture/MP_Hand_standardSurface1_BaseColor.png",
+          "file": "fcb976160679a8b408002764d0fd789e.png",
+          "scale": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sRGBTexture": true,
+          "textureImporterMetaSha256": "f6019bb4da91b1a1fb3310f9d0a80bcf1e124414e2a6a8f4ef511e755db1cb66"
+        }
+      },
+      "colors": {
+        "_BaseColor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "_Color": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "_EmissionColor": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "_SpecColor": [
+          0.199999958,
+          0.199999958,
+          0.199999958,
+          1
+        ]
+      },
+      "floats": {
+        "_AddPrecomputedVelocity": 0,
+        "_AlphaClip": 0,
+        "_AlphaToMask": 0,
+        "_Blend": 0,
+        "_BlendModePreserveSpecular": 1,
+        "_BumpScale": 1,
+        "_ClearCoatMask": 0,
+        "_ClearCoatSmoothness": 0,
+        "_Cull": 2,
+        "_Cutoff": 0.5,
+        "_DetailAlbedoMapScale": 1,
+        "_DetailNormalMapScale": 1,
+        "_DstBlend": 0,
+        "_DstBlendAlpha": 0,
+        "_EnvironmentReflections": 1,
+        "_GlossMapScale": 0,
+        "_Glossiness": 0,
+        "_GlossyReflections": 0,
+        "_Metallic": 0,
+        "_OcclusionStrength": 1,
+        "_Parallax": 0.005,
+        "_QueueOffset": 0,
+        "_ReceiveShadows": 1,
+        "_Smoothness": 0,
+        "_SmoothnessTextureChannel": 0,
+        "_SpecularHighlights": 1,
+        "_SrcBlend": 1,
+        "_SrcBlendAlpha": 1,
+        "_Surface": 0,
+        "_WorkflowMode": 1,
+        "_XRMotionVectorsPass": 1,
+        "_ZWrite": 1
+      },
+      "native": "assets/RigTheMap/Presentation/materials/2e6efa576aff45442947cd0f980ccad0_2100000.material",
+      "albedo": "assets/RigTheMap/Presentation/textures/fcb976160679a8b408002764d0fd789e.png",
+      "normal": "assets/RigTheMap/Presentation/textures/08822e65f01120f49a2b5f7a3d24e10d.png"
+    },
+    {
+      "id": "33e99b826cb31ff4fa6c700555b9fedf_2100000",
+      "name": "ACMEPhone_MAT",
+      "source": "Assets/ACMEPhone_MAT.mat",
+      "textures": {
+        "_BaseMap": {
+          "source": "Assets/Phone_openPBR_shader1_BaseColor.png",
+          "file": "9336fd58b121c3d498608010ca1720c9.png",
+          "scale": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sRGBTexture": true,
+          "textureImporterMetaSha256": "6d4e9da2eba06d1d350c8fa32ab39687f6d1d9ef0f2b819355c43e3e9f22850c"
+        },
+        "_MainTex": {
+          "source": "Assets/Phone_openPBR_shader1_BaseColor.png",
+          "file": "9336fd58b121c3d498608010ca1720c9.png",
+          "scale": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sRGBTexture": true,
+          "textureImporterMetaSha256": "6d4e9da2eba06d1d350c8fa32ab39687f6d1d9ef0f2b819355c43e3e9f22850c"
+        }
+      },
+      "colors": {
+        "_BaseColor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "_Color": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "_EmissionColor": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "_SpecColor": [
+          0.199999958,
+          0.199999958,
+          0.199999958,
+          1
+        ]
+      },
+      "floats": {
+        "_AddPrecomputedVelocity": 0,
+        "_AlphaClip": 0,
+        "_AlphaToMask": 0,
+        "_Blend": 0,
+        "_BlendModePreserveSpecular": 1,
+        "_BumpScale": 1,
+        "_ClearCoatMask": 0,
+        "_ClearCoatSmoothness": 0,
+        "_Cull": 2,
+        "_Cutoff": 0.5,
+        "_DetailAlbedoMapScale": 1,
+        "_DetailNormalMapScale": 1,
+        "_DstBlend": 0,
+        "_DstBlendAlpha": 0,
+        "_EnvironmentReflections": 1,
+        "_GlossMapScale": 0,
+        "_Glossiness": 0,
+        "_GlossyReflections": 0,
+        "_Metallic": 0,
+        "_OcclusionStrength": 1,
+        "_Parallax": 0.005,
+        "_QueueOffset": 0,
+        "_ReceiveShadows": 1,
+        "_Smoothness": 0.5,
+        "_SmoothnessTextureChannel": 0,
+        "_SpecularHighlights": 1,
+        "_SrcBlend": 1,
+        "_SrcBlendAlpha": 1,
+        "_Surface": 0,
+        "_WorkflowMode": 1,
+        "_XRMotionVectorsPass": 1,
+        "_ZWrite": 1
+      },
+      "native": "assets/RigTheMap/Presentation/materials/33e99b826cb31ff4fa6c700555b9fedf_2100000.material",
+      "albedo": "assets/RigTheMap/Presentation/textures/9336fd58b121c3d498608010ca1720c9.png"
+    },
+    {
+      "id": "70a86a4a9a2e4014ba3dc3daa3b56cef_2100000",
+      "name": "Hammer_MAT",
+      "source": "Assets/Hammer_MAT.mat",
+      "textures": {
+        "_BaseMap": {
+          "source": "Assets/standardSurface1-color.png",
+          "file": "71c7433b3fc270540b752330673b5d6b.png",
+          "scale": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sRGBTexture": true,
+          "textureImporterMetaSha256": "ca2e481b411da18d37dac2e58fee0316b943ae2978c5c56fd8b5c1b0226ed9a3"
+        },
+        "_MainTex": {
+          "source": "Assets/standardSurface1-color.png",
+          "file": "71c7433b3fc270540b752330673b5d6b.png",
+          "scale": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sRGBTexture": true,
+          "textureImporterMetaSha256": "ca2e481b411da18d37dac2e58fee0316b943ae2978c5c56fd8b5c1b0226ed9a3"
+        }
+      },
+      "colors": {
+        "_BaseColor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "_Color": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "_EmissionColor": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "_SpecColor": [
+          0.199999958,
+          0.199999958,
+          0.199999958,
+          1
+        ]
+      },
+      "floats": {
+        "_AddPrecomputedVelocity": 0,
+        "_AlphaClip": 0,
+        "_AlphaToMask": 0,
+        "_Blend": 0,
+        "_BlendModePreserveSpecular": 1,
+        "_BumpScale": 1,
+        "_ClearCoatMask": 0,
+        "_ClearCoatSmoothness": 0,
+        "_Cull": 2,
+        "_Cutoff": 0.5,
+        "_DetailAlbedoMapScale": 1,
+        "_DetailNormalMapScale": 1,
+        "_DstBlend": 0,
+        "_DstBlendAlpha": 0,
+        "_EnvironmentReflections": 1,
+        "_GlossMapScale": 0,
+        "_Glossiness": 0,
+        "_GlossyReflections": 0,
+        "_Metallic": 0,
+        "_OcclusionStrength": 1,
+        "_Parallax": 0.005,
+        "_QueueOffset": 0,
+        "_ReceiveShadows": 1,
+        "_Smoothness": 0,
+        "_SmoothnessTextureChannel": 0,
+        "_SpecularHighlights": 1,
+        "_SrcBlend": 1,
+        "_SrcBlendAlpha": 1,
+        "_Surface": 0,
+        "_WorkflowMode": 1,
+        "_XRMotionVectorsPass": 1,
+        "_ZWrite": 1
+      },
+      "native": "assets/RigTheMap/Presentation/materials/70a86a4a9a2e4014ba3dc3daa3b56cef_2100000.material",
+      "albedo": "assets/RigTheMap/Presentation/textures/71c7433b3fc270540b752330673b5d6b.png"
+    },
+    {
+      "id": "75c645137e4038d4f8857e19a0d9d71c_2100000",
+      "name": "CCC_MAT",
+      "source": "Assets/Art/Characters/CharactersTexture/CCC_MAT.mat",
+      "textures": {
+        "_BaseMap": {
+          "source": "Assets/Art/Characters/CharactersTexture/Cat_ClaudetteMAT_BaseColor.png",
+          "file": "ac789bf3d7d3c2d429b626ea71b5cf18.png",
+          "scale": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sRGBTexture": true,
+          "textureImporterMetaSha256": "41c0ea688e86b432011e24646f84a7955f666afa5b48fa22e5e38590feaffcf1"
+        },
+        "_MainTex": {
+          "source": "Assets/Art/Characters/CharactersTexture/Cat_ClaudetteMAT_BaseColor.png",
+          "file": "ac789bf3d7d3c2d429b626ea71b5cf18.png",
+          "scale": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sRGBTexture": true,
+          "textureImporterMetaSha256": "41c0ea688e86b432011e24646f84a7955f666afa5b48fa22e5e38590feaffcf1"
+        }
+      },
+      "colors": {
+        "_BaseColor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "_Color": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "_EmissionColor": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "_SpecColor": [
+          0.199999958,
+          0.199999958,
+          0.199999958,
+          1
+        ]
+      },
+      "floats": {
+        "_AddPrecomputedVelocity": 0,
+        "_AlphaClip": 0,
+        "_AlphaToMask": 0,
+        "_Blend": 0,
+        "_BlendModePreserveSpecular": 1,
+        "_BumpScale": 1,
+        "_ClearCoatMask": 0,
+        "_ClearCoatSmoothness": 0,
+        "_Cull": 2,
+        "_Cutoff": 0.5,
+        "_DetailAlbedoMapScale": 1,
+        "_DetailNormalMapScale": 1,
+        "_DstBlend": 0,
+        "_DstBlendAlpha": 0,
+        "_EnvironmentReflections": 1,
+        "_GlossMapScale": 0,
+        "_Glossiness": 0,
+        "_GlossyReflections": 0,
+        "_Metallic": 0,
+        "_OcclusionStrength": 1,
+        "_Parallax": 0.005,
+        "_QueueOffset": 0,
+        "_ReceiveShadows": 1,
+        "_Smoothness": 0,
+        "_SmoothnessTextureChannel": 0,
+        "_SpecularHighlights": 1,
+        "_SrcBlend": 1,
+        "_SrcBlendAlpha": 1,
+        "_Surface": 0,
+        "_WorkflowMode": 1,
+        "_XRMotionVectorsPass": 1,
+        "_ZWrite": 1
+      },
+      "native": "assets/RigTheMap/Presentation/materials/75c645137e4038d4f8857e19a0d9d71c_2100000.material",
+      "albedo": "assets/RigTheMap/Presentation/textures/ac789bf3d7d3c2d429b626ea71b5cf18.png"
+    },
+    {
+      "id": "bbfc08df89fc9eb40b139ed08bd83d4f_2100000",
+      "name": "SharkGun_MAT",
+      "source": "Assets/SharkGun_MAT.mat",
+      "textures": {
+        "_BaseMap": {
+          "source": "Assets/SharkGunBaseColor.png",
+          "file": "8826941e41e259448b504c28eab5ce15.png",
+          "scale": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sRGBTexture": true,
+          "textureImporterMetaSha256": "ace65dae3c22b1ce90499b342ab4ffb4766aed47a29e2621913adb8af9da3598"
+        },
+        "_MainTex": {
+          "source": "Assets/SharkGunBaseColor.png",
+          "file": "8826941e41e259448b504c28eab5ce15.png",
+          "scale": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sRGBTexture": true,
+          "textureImporterMetaSha256": "ace65dae3c22b1ce90499b342ab4ffb4766aed47a29e2621913adb8af9da3598"
+        }
+      },
+      "colors": {
+        "_BaseColor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "_Color": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "_EmissionColor": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "_SpecColor": [
+          0.199999958,
+          0.199999958,
+          0.199999958,
+          1
+        ]
+      },
+      "floats": {
+        "_AddPrecomputedVelocity": 0,
+        "_AlphaClip": 0,
+        "_AlphaToMask": 0,
+        "_Blend": 0,
+        "_BlendModePreserveSpecular": 1,
+        "_BumpScale": 1,
+        "_ClearCoatMask": 0,
+        "_ClearCoatSmoothness": 0,
+        "_Cull": 2,
+        "_Cutoff": 0.5,
+        "_DetailAlbedoMapScale": 1,
+        "_DetailNormalMapScale": 1,
+        "_DstBlend": 0,
+        "_DstBlendAlpha": 0,
+        "_EnvironmentReflections": 1,
+        "_GlossMapScale": 0,
+        "_Glossiness": 0,
+        "_GlossyReflections": 0,
+        "_Metallic": 0,
+        "_OcclusionStrength": 1,
+        "_Parallax": 0.005,
+        "_QueueOffset": 0,
+        "_ReceiveShadows": 1,
+        "_Smoothness": 0,
+        "_SmoothnessTextureChannel": 0,
+        "_SpecularHighlights": 1,
+        "_SrcBlend": 1,
+        "_SrcBlendAlpha": 1,
+        "_Surface": 0,
+        "_WorkflowMode": 1,
+        "_XRMotionVectorsPass": 1,
+        "_ZWrite": 1
+      },
+      "native": "assets/RigTheMap/Presentation/materials/bbfc08df89fc9eb40b139ed08bd83d4f_2100000.material",
+      "albedo": "assets/RigTheMap/Presentation/textures/8826941e41e259448b504c28eab5ce15.png"
+    },
+    {
+      "id": "c39f092458c93744fb5c970578608f63_2100000",
+      "name": "Mat_AssaultRifle_Glass",
+      "source": "Assets/Art/Guns/AssaultRifle/Mat_AssaultRifle_Glass.mat",
+      "textures": {
+        "_BaseMap": {
+          "source": "Assets/Art/Guns/AssaultRifle/Tex_AssaultRifle_BaseColor.png",
+          "file": "043adb6bdd70a0a4da6fb5cc906ac9e8.png",
+          "scale": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sRGBTexture": true,
+          "textureImporterMetaSha256": "c769c92a1c790b7ce450247e59604a8f91c3553e77ca3839c5b26a27f59b800e"
+        },
+        "_EmissionMap": {
+          "source": "Assets/Art/Guns/AssaultRifle/Tex_AssaultRifle_Emissive.png",
+          "file": "ae72c919d9fe30447b707872678269b6.png",
+          "scale": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sRGBTexture": true,
+          "textureImporterMetaSha256": "404c5c55fb45a0b176e7dbdb2e9bb923b19b9512f81134a36354e168c591fd36"
+        },
+        "_MainTex": {
+          "source": "Assets/Art/Guns/AssaultRifle/Tex_AssaultRifle_BaseColor.png",
+          "file": "043adb6bdd70a0a4da6fb5cc906ac9e8.png",
+          "scale": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sRGBTexture": true,
+          "textureImporterMetaSha256": "c769c92a1c790b7ce450247e59604a8f91c3553e77ca3839c5b26a27f59b800e"
+        },
+        "_MetallicGlossMap": {
+          "source": "Assets/Art/Guns/AssaultRifle/Tex_AssaultRifle_MetallicSmoothness.png",
+          "file": "60580ab86e8cbcf44abd6ecf846ab510.png",
+          "scale": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sRGBTexture": false,
+          "textureImporterMetaSha256": "5f491a790bc3f93fd242a341cb16798cdc385c1345c8eb3283f40c9a17ee468e"
+        }
+      },
+      "colors": {
+        "_BaseColor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "_Color": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "_EmissionColor": [
+          1,
+          0.9056604,
+          0.9056604,
+          1
+        ],
+        "_SpecColor": [
+          0.199999958,
+          0.199999958,
+          0.199999958,
+          1
+        ]
+      },
+      "floats": {
+        "_AddPrecomputedVelocity": 0,
+        "_AlphaClip": 0,
+        "_AlphaToMask": 0,
+        "_Blend": 0,
+        "_BlendModePreserveSpecular": 1,
+        "_BumpScale": 1,
+        "_ClearCoatMask": 0,
+        "_ClearCoatSmoothness": 0,
+        "_Cull": 2,
+        "_Cutoff": 0.5,
+        "_DetailAlbedoMapScale": 1,
+        "_DetailNormalMapScale": 1,
+        "_DstBlend": 10,
+        "_DstBlendAlpha": 10,
+        "_EnvironmentReflections": 1,
+        "_GlossMapScale": 0,
+        "_Glossiness": 0,
+        "_GlossyReflections": 0,
+        "_Metallic": 0,
+        "_OcclusionStrength": 1,
+        "_Parallax": 0.005,
+        "_QueueOffset": 0,
+        "_ReceiveShadows": 1,
+        "_Smoothness": 0.7,
+        "_SmoothnessTextureChannel": 0,
+        "_SpecularHighlights": 1,
+        "_SrcBlend": 1,
+        "_SrcBlendAlpha": 1,
+        "_Surface": 1,
+        "_WorkflowMode": 1,
+        "_XRMotionVectorsPass": 1,
+        "_ZWrite": 0
+      },
+      "native": "assets/RigTheMap/Presentation/materials/c39f092458c93744fb5c970578608f63_2100000.material",
+      "albedo": "assets/RigTheMap/Presentation/textures/043adb6bdd70a0a4da6fb5cc906ac9e8.png",
+      "emission": "assets/RigTheMap/Presentation/textures/ae72c919d9fe30447b707872678269b6.png",
+      "metallic": "assets/RigTheMap/Presentation/textures/c39f092458c93744fb5c970578608f63_2100000_metallic.png",
+      "roughness": "assets/RigTheMap/Presentation/textures/c39f092458c93744fb5c970578608f63_2100000_roughness.png"
+    },
+    {
+      "id": "db27380d7adb86d4ba004b41192ee88f_2100000",
+      "name": "Shotgun_MAT",
+      "source": "Assets/Shotgun_MAT.mat",
+      "textures": {
+        "_BaseMap": {
+          "source": "Assets/ShotgunBaseColor.png",
+          "file": "2a4dd63ca7239194e9feba8c4a5aa17b.png",
+          "scale": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sRGBTexture": true,
+          "textureImporterMetaSha256": "79644630b7782acaade6c6ca62c89a5923b4ebd98b250e2ef89ec55b376d5072"
+        },
+        "_MainTex": {
+          "source": "Assets/ShotgunBaseColor.png",
+          "file": "2a4dd63ca7239194e9feba8c4a5aa17b.png",
+          "scale": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sRGBTexture": true,
+          "textureImporterMetaSha256": "79644630b7782acaade6c6ca62c89a5923b4ebd98b250e2ef89ec55b376d5072"
+        },
+        "_MetallicGlossMap": {
+          "source": "Assets/ShotgunRoughness.png",
+          "file": "0c245d220b6bf844d846971fd50c7961.png",
+          "scale": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sRGBTexture": true,
+          "textureImporterMetaSha256": "ae944a12f8930798ba5cb4076be36db9c0e93c0bb20b3866ef0aaa984872a80c"
+        }
+      },
+      "colors": {
+        "_BaseColor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "_Color": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "_EmissionColor": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "_SpecColor": [
+          0.199999958,
+          0.199999958,
+          0.199999958,
+          1
+        ]
+      },
+      "floats": {
+        "_AddPrecomputedVelocity": 0,
+        "_AlphaClip": 0,
+        "_AlphaToMask": 0,
+        "_Blend": 0,
+        "_BlendModePreserveSpecular": 1,
+        "_BumpScale": 1,
+        "_ClearCoatMask": 0,
+        "_ClearCoatSmoothness": 0,
+        "_Cull": 2,
+        "_Cutoff": 0.5,
+        "_DetailAlbedoMapScale": 1,
+        "_DetailNormalMapScale": 1,
+        "_DstBlend": 0,
+        "_DstBlendAlpha": 0,
+        "_EnvironmentReflections": 1,
+        "_GlossMapScale": 0,
+        "_Glossiness": 0,
+        "_GlossyReflections": 0,
+        "_Metallic": 0,
+        "_OcclusionStrength": 1,
+        "_Parallax": 0.005,
+        "_QueueOffset": 0,
+        "_ReceiveShadows": 1,
+        "_Smoothness": 0,
+        "_SmoothnessTextureChannel": 0,
+        "_SpecularHighlights": 1,
+        "_SrcBlend": 1,
+        "_SrcBlendAlpha": 1,
+        "_Surface": 0,
+        "_WorkflowMode": 1,
+        "_XRMotionVectorsPass": 1,
+        "_ZWrite": 1
+      },
+      "native": "assets/RigTheMap/Presentation/materials/db27380d7adb86d4ba004b41192ee88f_2100000.material",
+      "albedo": "assets/RigTheMap/Presentation/textures/2a4dd63ca7239194e9feba8c4a5aa17b.png",
+      "metallic": "assets/RigTheMap/Presentation/textures/db27380d7adb86d4ba004b41192ee88f_2100000_metallic.png",
+      "roughness": "assets/RigTheMap/Presentation/textures/db27380d7adb86d4ba004b41192ee88f_2100000_roughness.png"
+    },
+    {
+      "id": "e202ba4353ac37041966d64b8c3bd708_2100000",
+      "name": "SixShooter_MAT 1",
+      "source": "Assets/SixShooter_MAT 1.mat",
+      "textures": {
+        "_BaseMap": {
+          "source": "Assets/SixShooter_openPBR_shader1_BaseColor.png",
+          "file": "c6e8f5e777a059849b7cc97ee0863ac9.png",
+          "scale": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sRGBTexture": true,
+          "textureImporterMetaSha256": "5a62aeb8ddb8b556640acac500eacbcf11dbbbf75cbf62627e814974284c3f5f"
+        },
+        "_MainTex": {
+          "source": "Assets/SixShooter_openPBR_shader1_BaseColor.png",
+          "file": "c6e8f5e777a059849b7cc97ee0863ac9.png",
+          "scale": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sRGBTexture": true,
+          "textureImporterMetaSha256": "5a62aeb8ddb8b556640acac500eacbcf11dbbbf75cbf62627e814974284c3f5f"
+        }
+      },
+      "colors": {
+        "_BaseColor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "_Color": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "_EmissionColor": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "_SpecColor": [
+          0.199999958,
+          0.199999958,
+          0.199999958,
+          1
+        ]
+      },
+      "floats": {
+        "_AddPrecomputedVelocity": 0,
+        "_AlphaClip": 0,
+        "_AlphaToMask": 0,
+        "_Blend": 0,
+        "_BlendModePreserveSpecular": 1,
+        "_BumpScale": 1,
+        "_ClearCoatMask": 0,
+        "_ClearCoatSmoothness": 0,
+        "_Cull": 2,
+        "_Cutoff": 0.5,
+        "_DetailAlbedoMapScale": 1,
+        "_DetailNormalMapScale": 1,
+        "_DstBlend": 0,
+        "_DstBlendAlpha": 0,
+        "_EnvironmentReflections": 1,
+        "_GlossMapScale": 0,
+        "_Glossiness": 0,
+        "_GlossyReflections": 0,
+        "_Metallic": 0,
+        "_OcclusionStrength": 1,
+        "_Parallax": 0.005,
+        "_QueueOffset": 0,
+        "_ReceiveShadows": 1,
+        "_Smoothness": 0,
+        "_SmoothnessTextureChannel": 0,
+        "_SpecularHighlights": 1,
+        "_SrcBlend": 1,
+        "_SrcBlendAlpha": 1,
+        "_Surface": 0,
+        "_WorkflowMode": 1,
+        "_XRMotionVectorsPass": 1,
+        "_ZWrite": 1
+      },
+      "native": "assets/RigTheMap/Presentation/materials/e202ba4353ac37041966d64b8c3bd708_2100000.material",
+      "albedo": "assets/RigTheMap/Presentation/textures/c6e8f5e777a059849b7cc97ee0863ac9.png"
+    }
+  ],
+  "models": {
+    "ACME_Phone": {
+      "slots": [
+        "assets/RigTheMap/Presentation/materials/03fab91d1ded5d043be869233a1e2255_2100000.material",
+        "assets/RigTheMap/Presentation/materials/33e99b826cb31ff4fa6c700555b9fedf_2100000.material"
+      ],
+      "primitiveSlots": [
+        0,
+        1,
+        1
+      ]
+    },
+    "CatPose00": {
+      "slots": [
+        "assets/RigTheMap/Presentation/materials/14b2cdf0e085bd944bb7e53ffdca21bb_2100000.material",
+        "assets/RigTheMap/Presentation/materials/75c645137e4038d4f8857e19a0d9d71c_2100000.material",
+        "assets/RigTheMap/Presentation/materials/2e6efa576aff45442947cd0f980ccad0_2100000.material"
+      ],
+      "primitiveSlots": [
+        0,
+        0,
+        1,
+        2,
+        2,
+        0,
+        0
+      ]
+    },
+    "CatPose01": {
+      "slots": [
+        "assets/RigTheMap/Presentation/materials/14b2cdf0e085bd944bb7e53ffdca21bb_2100000.material",
+        "assets/RigTheMap/Presentation/materials/75c645137e4038d4f8857e19a0d9d71c_2100000.material",
+        "assets/RigTheMap/Presentation/materials/2e6efa576aff45442947cd0f980ccad0_2100000.material"
+      ],
+      "primitiveSlots": [
+        0,
+        0,
+        1,
+        2,
+        2,
+        0,
+        0
+      ]
+    },
+    "CatPose02": {
+      "slots": [
+        "assets/RigTheMap/Presentation/materials/14b2cdf0e085bd944bb7e53ffdca21bb_2100000.material",
+        "assets/RigTheMap/Presentation/materials/75c645137e4038d4f8857e19a0d9d71c_2100000.material",
+        "assets/RigTheMap/Presentation/materials/2e6efa576aff45442947cd0f980ccad0_2100000.material"
+      ],
+      "primitiveSlots": [
+        0,
+        0,
+        1,
+        2,
+        2,
+        0,
+        0
+      ]
+    },
+    "CatPose03": {
+      "slots": [
+        "assets/RigTheMap/Presentation/materials/14b2cdf0e085bd944bb7e53ffdca21bb_2100000.material",
+        "assets/RigTheMap/Presentation/materials/75c645137e4038d4f8857e19a0d9d71c_2100000.material",
+        "assets/RigTheMap/Presentation/materials/2e6efa576aff45442947cd0f980ccad0_2100000.material"
+      ],
+      "primitiveSlots": [
+        0,
+        0,
+        1,
+        2,
+        2,
+        0,
+        0
+      ]
+    },
+    "CatPose04": {
+      "slots": [
+        "assets/RigTheMap/Presentation/materials/14b2cdf0e085bd944bb7e53ffdca21bb_2100000.material",
+        "assets/RigTheMap/Presentation/materials/75c645137e4038d4f8857e19a0d9d71c_2100000.material",
+        "assets/RigTheMap/Presentation/materials/2e6efa576aff45442947cd0f980ccad0_2100000.material"
+      ],
+      "primitiveSlots": [
+        0,
+        0,
+        1,
+        2,
+        2,
+        0,
+        0
+      ]
+    },
+    "CatPose05": {
+      "slots": [
+        "assets/RigTheMap/Presentation/materials/14b2cdf0e085bd944bb7e53ffdca21bb_2100000.material",
+        "assets/RigTheMap/Presentation/materials/75c645137e4038d4f8857e19a0d9d71c_2100000.material",
+        "assets/RigTheMap/Presentation/materials/2e6efa576aff45442947cd0f980ccad0_2100000.material"
+      ],
+      "primitiveSlots": [
+        0,
+        0,
+        1,
+        2,
+        2,
+        0,
+        0
+      ]
+    },
+    "CatPose06": {
+      "slots": [
+        "assets/RigTheMap/Presentation/materials/14b2cdf0e085bd944bb7e53ffdca21bb_2100000.material",
+        "assets/RigTheMap/Presentation/materials/75c645137e4038d4f8857e19a0d9d71c_2100000.material",
+        "assets/RigTheMap/Presentation/materials/2e6efa576aff45442947cd0f980ccad0_2100000.material"
+      ],
+      "primitiveSlots": [
+        0,
+        0,
+        1,
+        2,
+        2,
+        0,
+        0
+      ]
+    },
+    "CatPose07": {
+      "slots": [
+        "assets/RigTheMap/Presentation/materials/14b2cdf0e085bd944bb7e53ffdca21bb_2100000.material",
+        "assets/RigTheMap/Presentation/materials/75c645137e4038d4f8857e19a0d9d71c_2100000.material",
+        "assets/RigTheMap/Presentation/materials/2e6efa576aff45442947cd0f980ccad0_2100000.material"
+      ],
+      "primitiveSlots": [
+        0,
+        0,
+        1,
+        2,
+        2,
+        0,
+        0
+      ]
+    },
+    "CatPose08": {
+      "slots": [
+        "assets/RigTheMap/Presentation/materials/14b2cdf0e085bd944bb7e53ffdca21bb_2100000.material",
+        "assets/RigTheMap/Presentation/materials/75c645137e4038d4f8857e19a0d9d71c_2100000.material",
+        "assets/RigTheMap/Presentation/materials/2e6efa576aff45442947cd0f980ccad0_2100000.material"
+      ],
+      "primitiveSlots": [
+        0,
+        0,
+        1,
+        2,
+        2,
+        0,
+        0
+      ]
+    },
+    "CatPose09": {
+      "slots": [
+        "assets/RigTheMap/Presentation/materials/14b2cdf0e085bd944bb7e53ffdca21bb_2100000.material",
+        "assets/RigTheMap/Presentation/materials/75c645137e4038d4f8857e19a0d9d71c_2100000.material",
+        "assets/RigTheMap/Presentation/materials/2e6efa576aff45442947cd0f980ccad0_2100000.material"
+      ],
+      "primitiveSlots": [
+        0,
+        0,
+        1,
+        2,
+        2,
+        0,
+        0
+      ]
+    },
+    "CatPose10": {
+      "slots": [
+        "assets/RigTheMap/Presentation/materials/14b2cdf0e085bd944bb7e53ffdca21bb_2100000.material",
+        "assets/RigTheMap/Presentation/materials/75c645137e4038d4f8857e19a0d9d71c_2100000.material",
+        "assets/RigTheMap/Presentation/materials/2e6efa576aff45442947cd0f980ccad0_2100000.material"
+      ],
+      "primitiveSlots": [
+        0,
+        0,
+        1,
+        2,
+        2,
+        0,
+        0
+      ]
+    },
+    "CatPose11": {
+      "slots": [
+        "assets/RigTheMap/Presentation/materials/14b2cdf0e085bd944bb7e53ffdca21bb_2100000.material",
+        "assets/RigTheMap/Presentation/materials/75c645137e4038d4f8857e19a0d9d71c_2100000.material",
+        "assets/RigTheMap/Presentation/materials/2e6efa576aff45442947cd0f980ccad0_2100000.material"
+      ],
+      "primitiveSlots": [
+        0,
+        0,
+        1,
+        2,
+        2,
+        0,
+        0
+      ]
+    },
+    "CatPose12": {
+      "slots": [
+        "assets/RigTheMap/Presentation/materials/14b2cdf0e085bd944bb7e53ffdca21bb_2100000.material",
+        "assets/RigTheMap/Presentation/materials/75c645137e4038d4f8857e19a0d9d71c_2100000.material",
+        "assets/RigTheMap/Presentation/materials/2e6efa576aff45442947cd0f980ccad0_2100000.material"
+      ],
+      "primitiveSlots": [
+        0,
+        0,
+        1,
+        2,
+        2,
+        0,
+        0
+      ]
+    },
+    "CatPose13": {
+      "slots": [
+        "assets/RigTheMap/Presentation/materials/14b2cdf0e085bd944bb7e53ffdca21bb_2100000.material",
+        "assets/RigTheMap/Presentation/materials/75c645137e4038d4f8857e19a0d9d71c_2100000.material",
+        "assets/RigTheMap/Presentation/materials/2e6efa576aff45442947cd0f980ccad0_2100000.material"
+      ],
+      "primitiveSlots": [
+        0,
+        0,
+        1,
+        2,
+        2,
+        0,
+        0
+      ]
+    },
+    "CatPose14": {
+      "slots": [
+        "assets/RigTheMap/Presentation/materials/14b2cdf0e085bd944bb7e53ffdca21bb_2100000.material",
+        "assets/RigTheMap/Presentation/materials/75c645137e4038d4f8857e19a0d9d71c_2100000.material",
+        "assets/RigTheMap/Presentation/materials/2e6efa576aff45442947cd0f980ccad0_2100000.material"
+      ],
+      "primitiveSlots": [
+        0,
+        0,
+        1,
+        2,
+        2,
+        0,
+        0
+      ]
+    },
+    "CatPose15": {
+      "slots": [
+        "assets/RigTheMap/Presentation/materials/14b2cdf0e085bd944bb7e53ffdca21bb_2100000.material",
+        "assets/RigTheMap/Presentation/materials/75c645137e4038d4f8857e19a0d9d71c_2100000.material",
+        "assets/RigTheMap/Presentation/materials/2e6efa576aff45442947cd0f980ccad0_2100000.material"
+      ],
+      "primitiveSlots": [
+        0,
+        0,
+        1,
+        2,
+        2,
+        0,
+        0
+      ]
+    },
+    "Geo_assaultRifle": {
+      "slots": [
+        "assets/RigTheMap/Presentation/materials/29ec938bb925af840a9ce014b4b4d4d4_2100000.material",
+        "assets/RigTheMap/Presentation/materials/c39f092458c93744fb5c970578608f63_2100000.material"
+      ],
+      "primitiveSlots": [
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    "OfficalCatRig": {
+      "slots": [
+        "assets/RigTheMap/Presentation/materials/14b2cdf0e085bd944bb7e53ffdca21bb_2100000.material",
+        "assets/RigTheMap/Presentation/materials/75c645137e4038d4f8857e19a0d9d71c_2100000.material",
+        "assets/RigTheMap/Presentation/materials/2e6efa576aff45442947cd0f980ccad0_2100000.material"
+      ],
+      "primitiveSlots": [
+        0,
+        0,
+        1,
+        2,
+        2,
+        0,
+        0
+      ]
+    },
+    "RubberHammer": {
+      "slots": [
+        "assets/RigTheMap/Presentation/materials/70a86a4a9a2e4014ba3dc3daa3b56cef_2100000.material"
+      ],
+      "primitiveSlots": [
+        0,
+        0
+      ]
+    },
+    "SharkBaby": {
+      "slots": [
+        "assets/RigTheMap/Presentation/materials/1dd21249e2584b14483488bee1fb1179_2100000.material"
+      ],
+      "primitiveSlots": [
+        0
+      ]
+    },
+    "SharkGun": {
+      "slots": [
+        "assets/RigTheMap/Presentation/materials/bbfc08df89fc9eb40b139ed08bd83d4f_2100000.material"
+      ],
+      "primitiveSlots": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Shotgun": {
+      "slots": [
+        "assets/RigTheMap/Presentation/materials/db27380d7adb86d4ba004b41192ee88f_2100000.material"
+      ],
+      "primitiveSlots": [
+        0,
+        0,
+        0
+      ]
+    },
+    "SixShooter": {
+      "slots": [
+        "assets/RigTheMap/Presentation/materials/e202ba4353ac37041966d64b8c3bd708_2100000.material"
+      ],
+      "primitiveSlots": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}

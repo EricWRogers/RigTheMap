@@ -1,52 +1,120 @@
 {
   "version": 6,
-  "cmakeMinimumRequired": {
-    "major": 3,
-    "minor": 20,
-    "patch": 0
-  },
   "configurePresets": [
     {
+      "name": "release",
+      "displayName": "Release",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CANIS_ENABLE_EDITOR": "ON",
+        "CANIS_ENABLE_CSHARP": "ON",
+        "CANIS_ENABLE_OPENXR": "OFF",
+        "BUILD_TESTING": "OFF",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+      }
+    },
+    {
       "name": "debug",
+      "inherits": "release",
       "displayName": "Debug",
-      "binaryDir": "${sourceDir}/build-debug",
+      "binaryDir": "${sourceDir}/build/debug",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Debug"
       }
     },
     {
-      "name": "release",
-      "displayName": "Release",
-      "binaryDir": "${sourceDir}/build-release",
+      "name": "tests",
+      "inherits": "release",
+      "displayName": "Utility tests",
+      "binaryDir": "${sourceDir}/build/tests",
       "cacheVariables": {
-        "CMAKE_BUILD_TYPE": "Release"
+        "BUILD_TESTING": "ON"
       }
     },
     {
-      "name": "web-debug",
-      "displayName": "Web Debug",
-      "binaryDir": "${sourceDir}/build-web-debug",
+      "name": "vr-release",
+      "inherits": "release",
+      "displayName": "Desktop VR Release",
+      "binaryDir": "${sourceDir}/build/vr-release",
       "cacheVariables": {
-        "CMAKE_BUILD_TYPE": "Debug",
-        "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/cmake/toolchains/emscripten.cmake",
-        "CANIS_ENABLE_EDITOR": "OFF"
+        "CANIS_ENABLE_OPENXR": "ON"
       }
     },
     {
       "name": "web-release",
       "displayName": "Web Release",
-      "binaryDir": "${sourceDir}/build-web-release",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/web-release",
+      "toolchainFile": "${sourceDir}/cmake/toolchains/emscripten.cmake",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Release",
-        "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/cmake/toolchains/emscripten.cmake",
-        "CANIS_ENABLE_EDITOR": "OFF"
+        "CANIS_ENABLE_EDITOR": "OFF",
+        "CANIS_ENABLE_CSHARP": "OFF",
+        "CANIS_ENABLE_OPENXR": "OFF",
+        "BUILD_TESTING": "OFF"
+      }
+    },
+    {
+      "name": "web-debug",
+      "displayName": "Web Debug",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/web-debug",
+      "toolchainFile": "${sourceDir}/cmake/toolchains/emscripten.cmake",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CANIS_ENABLE_EDITOR": "OFF",
+        "CANIS_ENABLE_CSHARP": "OFF",
+        "CANIS_ENABLE_OPENXR": "OFF",
+        "BUILD_TESTING": "OFF"
       }
     }
   ],
   "buildPresets": [
-    {"name": "debug", "configurePreset": "debug"},
-    {"name": "release", "configurePreset": "release"},
-    {"name": "web-debug", "configurePreset": "web-debug"},
-    {"name": "web-release", "configurePreset": "web-release"}
+    {
+      "name": "release",
+      "configurePreset": "release",
+      "jobs": 24
+    },
+    {
+      "name": "debug",
+      "configurePreset": "debug",
+      "jobs": 6
+    },
+    {
+      "name": "tests",
+      "configurePreset": "tests",
+      "jobs": 6
+    },
+    {
+      "name": "vr-release",
+      "configurePreset": "vr-release",
+      "jobs": 6
+    },
+    {
+      "name": "web-release",
+      "configurePreset": "web-release",
+      "jobs": 6
+    },
+    {
+      "name": "web-debug",
+      "configurePreset": "web-debug",
+      "jobs": 6
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "utilities",
+      "configurePreset": "tests",
+      "filter": {
+        "include": {
+          "name": "^(HealthTests|SuperPupUtilitiesTests|CanisComponentPickerTests|CanisSignalTests|CanisRectLayoutTests|CanisRectAnchorTests|CanisComponentLifecycleTests)$"
+        }
+      },
+      "output": {
+        "outputOnFailure": true
+      }
+    }
   ]
 }

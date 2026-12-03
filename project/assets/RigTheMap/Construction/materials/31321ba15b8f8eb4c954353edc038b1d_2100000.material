@@ -1,0 +1,7 @@
+shader:
+  uuid: 6400860063539446878
+color: [0.5, 0.5, 0.5, 1]
+backFaceCulling: true
+roughnessValue: 0.5
+metallicValue: 0
+normalScale: 1

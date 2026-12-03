@@ -1,0 +1,5 @@
+Environment:
+  ClearColor: [0.035, 0.06, 0.1, 1]
+  AmbientLight: [0.6, 0.7, 0.85, 1]
+  AmbientLightIntensity: 0.8
+Entities: []

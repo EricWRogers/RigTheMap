@@ -1,0 +1,28 @@
+shader:
+  path: assets/RigTheMap/Maps/GameScene/materials/source-converted/Mat_LightConnectorRailing_Green-44d947ac
+color:
+- 1
+- 1
+- 1
+- 1
+roughnessValue: 1
+metallicValue: 1
+specularValue: 0.3
+backFaceCulling: true
+normalScale: 1
+emissionColor:
+- 1
+- 1
+- 1
+- 1
+emissionIntensity: 1.0907647609710693
+albedo:
+  path: assets/RigTheMap/Maps/GameScene/textures/source-converted/Mat_LightConnectorRailing_Green-44d947ac-albedo.png
+normal:
+  path: assets/RigTheMap/Maps/GameScene/textures/source-converted/Mat_LightConnectorRailing_Green-44d947ac-normal.png
+roughness:
+  path: assets/RigTheMap/Maps/GameScene/textures/source-converted/Mat_LightConnectorRailing_Green-44d947ac-roughness-ao.png
+metallic:
+  path: assets/RigTheMap/Maps/GameScene/textures/source-converted/Mat_LightConnectorRailing_Green-44d947ac-metallic.png
+emission:
+  path: assets/RigTheMap/Maps/GameScene/textures/source-converted/Mat_LightConnectorRailing_Green-44d947ac-emission.png

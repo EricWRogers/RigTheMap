@@ -1,0 +1,195 @@
+{
+  "asset": {
+    "version": "2.0",
+    "generator": "RigTheMap source UV/submesh + skeleton gait export"
+  },
+  "scene": 0,
+  "scenes": [
+    {
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "mesh": 0
+    }
+  ],
+  "meshes": [
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 0,
+            "NORMAL": 1,
+            "TEXCOORD_0": 2
+          },
+          "indices": 3,
+          "material": 0
+        },
+        {
+          "attributes": {
+            "POSITION": 0,
+            "NORMAL": 1,
+            "TEXCOORD_0": 2
+          },
+          "indices": 4,
+          "material": 0
+        },
+        {
+          "attributes": {
+            "POSITION": 0,
+            "NORMAL": 1,
+            "TEXCOORD_0": 2
+          },
+          "indices": 5,
+          "material": 0
+        },
+        {
+          "attributes": {
+            "POSITION": 0,
+            "NORMAL": 1,
+            "TEXCOORD_0": 2
+          },
+          "indices": 6,
+          "material": 0
+        },
+        {
+          "attributes": {
+            "POSITION": 0,
+            "NORMAL": 1,
+            "TEXCOORD_0": 2
+          },
+          "indices": 7,
+          "material": 0
+        }
+      ]
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "SpikeTrap.bin",
+      "byteLength": 351616
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 88116
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 88116,
+      "byteLength": 88116
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 176232,
+      "byteLength": 58744
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 234976,
+      "byteLength": 23328
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 258304,
+      "byteLength": 23328
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 281632,
+      "byteLength": 23328
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 304960,
+      "byteLength": 23328
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 328288,
+      "byteLength": 23328
+    }
+  ],
+  "accessors": [
+    {
+      "bufferView": 0,
+      "componentType": 5126,
+      "count": 7343,
+      "type": "VEC3",
+      "min": [
+        -1.7703853,
+        -0.009731946,
+        -1.1538337
+      ],
+      "max": [
+        1.1584142,
+        0.087161295,
+        0.9837
+      ]
+    },
+    {
+      "bufferView": 1,
+      "componentType": 5126,
+      "count": 7343,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "componentType": 5126,
+      "count": 7343,
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 3,
+      "componentType": 5125,
+      "count": 5832,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 4,
+      "componentType": 5125,
+      "count": 5832,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 5,
+      "componentType": 5125,
+      "count": 5832,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 6,
+      "componentType": 5125,
+      "count": 5832,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 7,
+      "componentType": 5125,
+      "count": 5832,
+      "type": "SCALAR"
+    }
+  ],
+  "materials": [
+    {
+      "name": "Board",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "metallicFactor": 1,
+        "roughnessFactor": 0.384
+      }
+    }
+  ],
+  "images": [],
+  "textures": []
+}

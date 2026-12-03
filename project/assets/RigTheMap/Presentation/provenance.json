@@ -1,0 +1,271 @@
+{
+  "source_repository": "/home/eric/Git/RigTheMap",
+  "license": "Original source assets retain their existing rights; no root or asset-specific redistribution license was supplied for these assets. Do not infer MIT or CC0. Verify release permissions with project owners before distribution.",
+  "assets": [
+    {
+      "kind": "audio",
+      "path": "assets/RigTheMap/Presentation/audio/rifle-fire.wav",
+      "source": "Assets/Audio/Clips/Weapons/Rifle/Shoot/Rifle_Shoot-001.wav",
+      "source_sha256": "57c3012921ab7c3e12ed4d4f1537e37d7af3d687078d5458c04d96f022ff4b1f",
+      "sha256": "57c3012921ab7c3e12ed4d4f1537e37d7af3d687078d5458c04d96f022ff4b1f"
+    },
+    {
+      "kind": "audio",
+      "path": "assets/RigTheMap/Presentation/audio/rifle-reload.wav",
+      "source": "Assets/Audio/Clips/Weapons/Rifle/Reload/rifle_reload.wav",
+      "source_sha256": "62e6f281b93d7a01efb77a7308d49f575c2c5bf9f0e9ec1594f46620e7598f9b",
+      "sha256": "62e6f281b93d7a01efb77a7308d49f575c2c5bf9f0e9ec1594f46620e7598f9b"
+    },
+    {
+      "kind": "audio",
+      "path": "assets/RigTheMap/Presentation/audio/shotgun-fire.wav",
+      "source": "Assets/Audio/Clips/Weapons/Shotgun/Shoot/Shotgun_Shoot-001.wav",
+      "source_sha256": "b565efd81f3d915b11c701c77a6320140086345c7ae615cce6c2ab1389a61e42",
+      "sha256": "b565efd81f3d915b11c701c77a6320140086345c7ae615cce6c2ab1389a61e42"
+    },
+    {
+      "kind": "audio",
+      "path": "assets/RigTheMap/Presentation/audio/shotgun-reload.wav",
+      "source": "Assets/Audio/Clips/Weapons/Shotgun/Reload/Shotgun_reload 1.wav",
+      "source_sha256": "4a54577e2b6e90f0f56eeee9b7cc4db2e130632f0b0b1e7029a8512f3dd97210",
+      "sha256": "4a54577e2b6e90f0f56eeee9b7cc4db2e130632f0b0b1e7029a8512f3dd97210"
+    },
+    {
+      "kind": "audio",
+      "path": "assets/RigTheMap/Presentation/audio/damage.wav",
+      "source": "Assets/Audio/Clips/Player/Hit Dead And Respawn/PlayerHit.wav",
+      "source_sha256": "ab3332a0095606d70e15b6c41d506ae0cc59f16ce111b0d140aa1ad4d0a4ec60",
+      "sha256": "ab3332a0095606d70e15b6c41d506ae0cc59f16ce111b0d140aa1ad4d0a4ec60"
+    },
+    {
+      "kind": "audio",
+      "path": "assets/RigTheMap/Presentation/audio/death.wav",
+      "source": "Assets/Audio/Clips/Player/Hit Dead And Respawn/PlayerDead.wav",
+      "source_sha256": "9989ee82c857fb9194f0e27191d5960afc7da159b48cfb86041752eb16f9aabc",
+      "sha256": "9989ee82c857fb9194f0e27191d5960afc7da159b48cfb86041752eb16f9aabc"
+    },
+    {
+      "kind": "audio",
+      "path": "assets/RigTheMap/Presentation/audio/respawn.wav",
+      "source": "Assets/Audio/Clips/Player/Hit Dead And Respawn/PlayerRespawn.wav",
+      "source_sha256": "d5d1ab4bbaf1fccb460ab9c622e8be5c8d4c08fa32f77211e24b3fa96b71321c",
+      "sha256": "d5d1ab4bbaf1fccb460ab9c622e8be5c8d4c08fa32f77211e24b3fa96b71321c"
+    },
+    {
+      "kind": "audio",
+      "path": "assets/RigTheMap/Presentation/audio/impact.wav",
+      "source": "Assets/Audio/Clips/Target Hit/TargetHit-001.wav",
+      "source_sha256": "b707e95a132954a1627a5419cc7a3fa6aa435452b0303f3f585532cd87a6bcd8",
+      "sha256": "b707e95a132954a1627a5419cc7a3fa6aa435452b0303f3f585532cd87a6bcd8"
+    },
+    {
+      "kind": "geometry",
+      "path": "assets/RigTheMap/Presentation/models/OfficalCatRig.gltf",
+      "source": "Assets/OfficalCatRig.fbx",
+      "source_sha256": "05851519ed1c3904bb6cab8254e4673cdc4ab245d22e7ece450ba258246443e5",
+      "conversion": "Unity 6000.3.22f1 BakeMesh/MeshFilter, merged bind-pose geometry, centered/max-extent normalized; Z mirrored and winding reversed. Materials and animation not exported."
+    },
+    {
+      "kind": "geometry",
+      "path": "assets/RigTheMap/Presentation/models/Shotgun.gltf",
+      "source": "Assets/Shotgun.fbx",
+      "source_sha256": "2ba5ce7f632caba25a7537a4f5b5fbaacdd94d5c3930eac860310d2893928c7d",
+      "conversion": "Unity 6000.3.22f1 BakeMesh/MeshFilter, merged bind-pose geometry, centered/max-extent normalized; Z mirrored and winding reversed. Materials and animation not exported."
+    },
+    {
+      "kind": "geometry",
+      "path": "assets/RigTheMap/Presentation/models/SharkGun.gltf",
+      "source": "Assets/SharkGun.fbx",
+      "source_sha256": "220cfc46b3733a8656a169020932566de7975c4b715894ef3c2b925c2e53eeef",
+      "conversion": "Unity 6000.3.22f1 BakeMesh/MeshFilter, merged bind-pose geometry, centered/max-extent normalized; Z mirrored and winding reversed. Materials and animation not exported."
+    },
+    {
+      "kind": "geometry",
+      "path": "assets/RigTheMap/Presentation/models/SharkBaby.gltf",
+      "source": "Assets/SharkBaby.fbx",
+      "source_sha256": "797f44ec587bc70a2c2a071dc35076ba08a5e821334ab3fae1dc8f8789ec9939",
+      "conversion": "Unity 6000.3.22f1 BakeMesh/MeshFilter, merged bind-pose geometry, centered/max-extent normalized; Z mirrored and winding reversed. Materials and animation not exported."
+    },
+    {
+      "kind": "geometry",
+      "path": "assets/RigTheMap/Presentation/models/RubberHammer.gltf",
+      "source": "Assets/RubberHammer.fbx",
+      "source_sha256": "0ec48139fc48b5466f5facdeedf671d1b89c7da8c35449913b79c544dc4b7718",
+      "conversion": "Unity 6000.3.22f1 BakeMesh/MeshFilter, merged bind-pose geometry, centered/max-extent normalized; Z mirrored and winding reversed. Materials and animation not exported."
+    },
+    {
+      "kind": "geometry",
+      "path": "assets/RigTheMap/Presentation/models/ACME_Phone.gltf",
+      "source": "Assets/ACME_Phone.fbx",
+      "source_sha256": "7bc29d2ba25886b2449611e3718ebe3fda4b4d77969c23b9da7576d66fc4763b",
+      "conversion": "Unity 6000.3.22f1 BakeMesh/MeshFilter, merged bind-pose geometry, centered/max-extent normalized; Z mirrored and winding reversed. Materials and animation not exported."
+    },
+    {
+      "kind": "geometry",
+      "path": "assets/RigTheMap/Presentation/models/Geo_assaultRifle.gltf",
+      "source": "Assets/Art/Guns/AssaultRifle/Geo_assaultRifle.fbx",
+      "source_sha256": "0e10a96d5ef0c82d566c9970e33a464572923e7efe2d0d91f60b53cd40fbf2fd",
+      "conversion": "Unity 6000.3.22f1 BakeMesh/MeshFilter, merged bind-pose geometry, centered/max-extent normalized; Z mirrored and winding reversed. Materials and animation not exported."
+    },
+    {
+      "kind": "geometry",
+      "path": "assets/RigTheMap/Presentation/models/SixShooter.gltf",
+      "source": "Assets/Art/Guns/SixShooter/SixShooter.fbx",
+      "source_sha256": "fcdb3980828ae0c7c4db2d28e50bb39b3e903a37c611763edf71819fc4ece7ae",
+      "conversion": "Unity 6000.3.22f1 BakeMesh/MeshFilter, merged bind-pose geometry, centered/max-extent normalized; Z mirrored and winding reversed. Materials and animation not exported."
+    },
+    {
+      "kind": "procedural-animation-frame",
+      "path": "assets/RigTheMap/Presentation/models/CatPose00.gltf",
+      "source": "Assets/OfficalCatRig.fbx",
+      "source_sha256": "05851519ed1c3904bb6cab8254e4673cdc4ab245d22e7ece450ba258246443e5",
+      "conversion": "Original skeleton/skin deformed by native procedural gait, phase 0/16; baked geometry. NOT converted authored Unity animation. Embedded Take 001 sampling produced identical geometry, so no authored locomotion conversion is claimed."
+    },
+    {
+      "kind": "procedural-animation-frame",
+      "path": "assets/RigTheMap/Presentation/models/CatPose01.gltf",
+      "source": "Assets/OfficalCatRig.fbx",
+      "source_sha256": "05851519ed1c3904bb6cab8254e4673cdc4ab245d22e7ece450ba258246443e5",
+      "conversion": "Original skeleton/skin deformed by native procedural gait, phase 1/16; baked geometry. NOT converted authored Unity animation. Embedded Take 001 sampling produced identical geometry, so no authored locomotion conversion is claimed."
+    },
+    {
+      "kind": "procedural-animation-frame",
+      "path": "assets/RigTheMap/Presentation/models/CatPose02.gltf",
+      "source": "Assets/OfficalCatRig.fbx",
+      "source_sha256": "05851519ed1c3904bb6cab8254e4673cdc4ab245d22e7ece450ba258246443e5",
+      "conversion": "Original skeleton/skin deformed by native procedural gait, phase 2/16; baked geometry. NOT converted authored Unity animation. Embedded Take 001 sampling produced identical geometry, so no authored locomotion conversion is claimed."
+    },
+    {
+      "kind": "procedural-animation-frame",
+      "path": "assets/RigTheMap/Presentation/models/CatPose03.gltf",
+      "source": "Assets/OfficalCatRig.fbx",
+      "source_sha256": "05851519ed1c3904bb6cab8254e4673cdc4ab245d22e7ece450ba258246443e5",
+      "conversion": "Original skeleton/skin deformed by native procedural gait, phase 3/16; baked geometry. NOT converted authored Unity animation. Embedded Take 001 sampling produced identical geometry, so no authored locomotion conversion is claimed."
+    },
+    {
+      "kind": "procedural-animation-frame",
+      "path": "assets/RigTheMap/Presentation/models/CatPose04.gltf",
+      "source": "Assets/OfficalCatRig.fbx",
+      "source_sha256": "05851519ed1c3904bb6cab8254e4673cdc4ab245d22e7ece450ba258246443e5",
+      "conversion": "Original skeleton/skin deformed by native procedural gait, phase 4/16; baked geometry. NOT converted authored Unity animation. Embedded Take 001 sampling produced identical geometry, so no authored locomotion conversion is claimed."
+    },
+    {
+      "kind": "procedural-animation-frame",
+      "path": "assets/RigTheMap/Presentation/models/CatPose05.gltf",
+      "source": "Assets/OfficalCatRig.fbx",
+      "source_sha256": "05851519ed1c3904bb6cab8254e4673cdc4ab245d22e7ece450ba258246443e5",
+      "conversion": "Original skeleton/skin deformed by native procedural gait, phase 5/16; baked geometry. NOT converted authored Unity animation. Embedded Take 001 sampling produced identical geometry, so no authored locomotion conversion is claimed."
+    },
+    {
+      "kind": "procedural-animation-frame",
+      "path": "assets/RigTheMap/Presentation/models/CatPose06.gltf",
+      "source": "Assets/OfficalCatRig.fbx",
+      "source_sha256": "05851519ed1c3904bb6cab8254e4673cdc4ab245d22e7ece450ba258246443e5",
+      "conversion": "Original skeleton/skin deformed by native procedural gait, phase 6/16; baked geometry. NOT converted authored Unity animation. Embedded Take 001 sampling produced identical geometry, so no authored locomotion conversion is claimed."
+    },
+    {
+      "kind": "procedural-animation-frame",
+      "path": "assets/RigTheMap/Presentation/models/CatPose07.gltf",
+      "source": "Assets/OfficalCatRig.fbx",
+      "source_sha256": "05851519ed1c3904bb6cab8254e4673cdc4ab245d22e7ece450ba258246443e5",
+      "conversion": "Original skeleton/skin deformed by native procedural gait, phase 7/16; baked geometry. NOT converted authored Unity animation. Embedded Take 001 sampling produced identical geometry, so no authored locomotion conversion is claimed."
+    },
+    {
+      "kind": "procedural-animation-frame",
+      "path": "assets/RigTheMap/Presentation/models/CatPose08.gltf",
+      "source": "Assets/OfficalCatRig.fbx",
+      "source_sha256": "05851519ed1c3904bb6cab8254e4673cdc4ab245d22e7ece450ba258246443e5",
+      "conversion": "Original skeleton/skin deformed by native procedural gait, phase 8/16; baked geometry. NOT converted authored Unity animation. Embedded Take 001 sampling produced identical geometry, so no authored locomotion conversion is claimed."
+    },
+    {
+      "kind": "procedural-animation-frame",
+      "path": "assets/RigTheMap/Presentation/models/CatPose09.gltf",
+      "source": "Assets/OfficalCatRig.fbx",
+      "source_sha256": "05851519ed1c3904bb6cab8254e4673cdc4ab245d22e7ece450ba258246443e5",
+      "conversion": "Original skeleton/skin deformed by native procedural gait, phase 9/16; baked geometry. NOT converted authored Unity animation. Embedded Take 001 sampling produced identical geometry, so no authored locomotion conversion is claimed."
+    },
+    {
+      "kind": "procedural-animation-frame",
+      "path": "assets/RigTheMap/Presentation/models/CatPose10.gltf",
+      "source": "Assets/OfficalCatRig.fbx",
+      "source_sha256": "05851519ed1c3904bb6cab8254e4673cdc4ab245d22e7ece450ba258246443e5",
+      "conversion": "Original skeleton/skin deformed by native procedural gait, phase 10/16; baked geometry. NOT converted authored Unity animation. Embedded Take 001 sampling produced identical geometry, so no authored locomotion conversion is claimed."
+    },
+    {
+      "kind": "procedural-animation-frame",
+      "path": "assets/RigTheMap/Presentation/models/CatPose11.gltf",
+      "source": "Assets/OfficalCatRig.fbx",
+      "source_sha256": "05851519ed1c3904bb6cab8254e4673cdc4ab245d22e7ece450ba258246443e5",
+      "conversion": "Original skeleton/skin deformed by native procedural gait, phase 11/16; baked geometry. NOT converted authored Unity animation. Embedded Take 001 sampling produced identical geometry, so no authored locomotion conversion is claimed."
+    },
+    {
+      "kind": "procedural-animation-frame",
+      "path": "assets/RigTheMap/Presentation/models/CatPose12.gltf",
+      "source": "Assets/OfficalCatRig.fbx",
+      "source_sha256": "05851519ed1c3904bb6cab8254e4673cdc4ab245d22e7ece450ba258246443e5",
+      "conversion": "Original skeleton/skin deformed by native procedural gait, phase 12/16; baked geometry. NOT converted authored Unity animation. Embedded Take 001 sampling produced identical geometry, so no authored locomotion conversion is claimed."
+    },
+    {
+      "kind": "procedural-animation-frame",
+      "path": "assets/RigTheMap/Presentation/models/CatPose13.gltf",
+      "source": "Assets/OfficalCatRig.fbx",
+      "source_sha256": "05851519ed1c3904bb6cab8254e4673cdc4ab245d22e7ece450ba258246443e5",
+      "conversion": "Original skeleton/skin deformed by native procedural gait, phase 13/16; baked geometry. NOT converted authored Unity animation. Embedded Take 001 sampling produced identical geometry, so no authored locomotion conversion is claimed."
+    },
+    {
+      "kind": "procedural-animation-frame",
+      "path": "assets/RigTheMap/Presentation/models/CatPose14.gltf",
+      "source": "Assets/OfficalCatRig.fbx",
+      "source_sha256": "05851519ed1c3904bb6cab8254e4673cdc4ab245d22e7ece450ba258246443e5",
+      "conversion": "Original skeleton/skin deformed by native procedural gait, phase 14/16; baked geometry. NOT converted authored Unity animation. Embedded Take 001 sampling produced identical geometry, so no authored locomotion conversion is claimed."
+    },
+    {
+      "kind": "procedural-animation-frame",
+      "path": "assets/RigTheMap/Presentation/models/CatPose15.gltf",
+      "source": "Assets/OfficalCatRig.fbx",
+      "source_sha256": "05851519ed1c3904bb6cab8254e4673cdc4ab245d22e7ece450ba258246443e5",
+      "conversion": "Original skeleton/skin deformed by native procedural gait, phase 15/16; baked geometry. NOT converted authored Unity animation. Embedded Take 001 sampling produced identical geometry, so no authored locomotion conversion is claimed."
+    },
+    {
+      "kind": "primitive-reconstruction",
+      "source": "Assets/Prefabs/ActorGhosts/Healthpack.prefab",
+      "source_sha256": "a0bb540ada507558406df5645cf51ca3691e086003e3efdc22f5bb65b1bf042a",
+      "conversion": "Native cube body .5/.25/.5 and two crossed top marks from source plane extents .3163848/.12860734. Native green body color from Assets/Art/Materials/HealthPack.mat. Added native bob/spin; no imported source texture."
+    },
+    {
+      "kind": "audio",
+      "path": "assets/RigTheMap/Presentation/audio/countdown.wav",
+      "source": "Assets/Audio/Clips/UI and HUD/CountdownBeep.wav",
+      "source_sha256": "58cb66d4ba201029be1595af9fc62e78704d02a5ac28734db8a71c82fba61147",
+      "sha256": "58cb66d4ba201029be1595af9fc62e78704d02a5ac28734db8a71c82fba61147"
+    },
+    {
+      "kind": "audio",
+      "path": "assets/RigTheMap/Presentation/audio/sixshooter-fire.wav",
+      "source": "Assets/Audio/Clips/Weapons/Pistol/Shoot/Pistol_Shoot-001.wav",
+      "source_sha256": "7bed70aa8e80ae921cc59a24f723b94a928df750359c83c4158c1308fe9a0c58",
+      "sha256": "7bed70aa8e80ae921cc59a24f723b94a928df750359c83c4158c1308fe9a0c58"
+    },
+    {
+      "kind": "audio",
+      "path": "assets/RigTheMap/Presentation/audio/sixshooter-reload.wav",
+      "source": "Assets/Audio/Clips/Weapons/Pistol/Reload/Pistol_Reload.wav",
+      "source_sha256": "986c572b64ba8335986af4d14d73f23458fca0e80c218216a06ba9b1030f8415",
+      "sha256": "986c572b64ba8335986af4d14d73f23458fca0e80c218216a06ba9b1030f8415"
+    },
+    {
+      "kind": "audio",
+      "path": "assets/RigTheMap/Presentation/audio/build.wav",
+      "source": "Assets/Audio/Clips/Weapons/Strategun/Building.mp3",
+      "source_sha256": "7a7a8a7115381c64510c8db7ccd8c336e91249097fcf789d215dd82e5184eb8b",
+      "sha256": "f167bfb2f39b610ce08225efbe44410ab0562932d907ed47eac8c705342b4db5"
+    },
+    {
+      "kind": "audio",
+      "path": "assets/RigTheMap/Presentation/audio/menu-music.wav",
+      "source": "Assets/Audio/Clips/Original FPSSample Clips/Ambient/UnitySampleGame-TitleScreenMusic.wav",
+      "source_sha256": "acca8adce8cdbd4117e2020acb7b1abb99332b56f20c936acf10835b2313eac7",
+      "sha256": "acca8adce8cdbd4117e2020acb7b1abb99332b56f20c936acf10835b2313eac7"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+Entities:
+- Entity: 2889339478102651204
+  Name: SpikeTrap
+  Active: true
+  Canis::Transform:
+    active: true
+    position:
+    - 0
+    - 0
+    - 0
+    scale:
+    - 1
+    - 1
+    - 1
+    rotation:
+    - 0
+    - 0
+    - 0
+    - 1
+    parent: 0
+    children: []
+  Canis::Model:
+    ModelAsset:
+      uuid: 14665169710891847451
+  Canis::Material:
+    color:
+    - 1
+    - 1
+    - 1
+    - 1
+    MaterialAsset:
+      uuid: 1810672551767590576
+    MaterialSlots:
+    - uuid: 1810672551767590576

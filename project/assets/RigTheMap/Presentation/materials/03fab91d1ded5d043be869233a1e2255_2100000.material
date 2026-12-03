@@ -1,0 +1,9 @@
+shader:
+  uuid: 6400860063539446878
+color: [1, 1, 1, 1]
+backFaceCulling: true
+roughnessValue: 0.5
+metallicValue: 0
+normalScale: 1
+albedo:
+  path: assets/RigTheMap/Presentation/textures/83c5a015c02ec344ba41d66069078d34.png

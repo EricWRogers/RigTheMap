@@ -2,18 +2,42 @@ Environment:
   ClearColor: [0.12, 0.14, 0.17, 1]
   AmbientLight: [0.24, 0.26, 0.32, 1]
   AmbientLightIntensity: 1
+  Reflections: true
   ShowColliders: false
+  Baking:
+    Lightmaps: true
+    StaticShadows: true
+    Occlusion: true
   PostProcessAsset:
     uuid: 15855395051586978147
+  LightingProbes:
+    []
+  CloudVolume:
+    Enabled: false
+    BaseHeight: 80
+    Thickness: 60
+    Center: [0, 0]
+    HalfExtents: [450, 450]
+    NoiseScale: 0.008
+    WindVelocity: [2, 0.7]
+    Steps: 24
+    Extinction: 0.08
+  SurfaceWetness:
+    Enabled: false
+    Amount: 0
+    DryRoughness: 0.85
+    WetRoughness: 0.22
+    Darkening: 0.22
 Entities:
   - Entity: 1000000000000000001
     Name: Camera
     Tag: MainCamera
     Active: true
+    EditorLocked: false
     Canis::Transform:
       active: true
       position: [0, 6, 14]
-      rotation: [-0.37999994, 0, 0]
+      rotation: [-0.37999997, 0, 0]
       scale: [1, 1, 1]
       parent: 0
       children:
@@ -27,7 +51,17 @@ Entities:
     Name: Directional Light
     Tag: ""
     Active: true
+    EditorLocked: false
+    Canis::Transform:
+      active: true
+      position: [0, 0, 0]
+      rotation: [0, -0, 0]
+      scale: [1, 1, 1]
+      parent: 0
+      children:
+        []
     Canis::DirectionalLight:
+      mode: 1
       enabled: true
       color: [1, 1, 1, 1]
       intensity: 1
@@ -36,10 +70,11 @@ Entities:
     Name: Cube
     Tag: ""
     Active: true
+    EditorLocked: false
     Canis::Transform:
       active: true
       position: [0, 0, 0]
-      rotation: [0, 0, 0]
+      rotation: [0, -0, 0]
       scale: [1, 1, 1]
       parent: 0
       children:
@@ -56,6 +91,7 @@ Entities:
     Name: Cube 2
     Tag: ""
     Active: true
+    EditorLocked: false
     Canis::Transform:
       active: true
       position: [1.2619325, 0, 0]

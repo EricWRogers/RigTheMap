@@ -1,0 +1,11 @@
+{
+  "source": "BulletHoleMetalThroughAlbedo.png",
+  "sourceSha256": "7ebb4a75dfcffcadd27aa0f733f6debf98f027e43e5395abdc12787ec343ba9e",
+  "output": "BulletHoleMetalThroughCutout.png",
+  "outputSha256": "87c6103f95c1ca0fce434a8206b610d649d50f45505feb7bde71da4176abb7e8",
+  "algorithm": "RGB unchanged; alpha=clamp(round((128-max(R,G,B))*255/64),0,255); centre 3x3 cell selected by decal.obj UVs",
+  "dimensions": [
+    256,
+    256
+  ]
+}

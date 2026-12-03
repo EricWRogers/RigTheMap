@@ -1,0 +1,34 @@
+Entities:
+- Entity: 15008791875627974593
+  Name: Tracer
+  Active: true
+  Canis::Transform:
+    active: true
+    position:
+    - 0
+    - 0
+    - 0
+    scale:
+    - 1
+    - 1
+    - 1
+    rotation:
+    - 0
+    - 0
+    - 0
+    - 1
+    parent: 0
+    children: []
+  Canis::Model:
+    ModelAsset:
+      uuid: 17154083321347000101
+  Canis::Material:
+    color:
+    - 1
+    - 1
+    - 1
+    - 1
+    MaterialAsset:
+      uuid: 13090134189580345289
+    MaterialSlots:
+    - uuid: 13090134189580345289

@@ -1,0 +1,146 @@
+{
+  "asset": {
+    "version": "2.0",
+    "generator": "RigTheMap source UV/submesh + skeleton gait export"
+  },
+  "scene": 0,
+  "scenes": [
+    {
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "mesh": 0
+    }
+  ],
+  "meshes": [
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 0,
+            "NORMAL": 1,
+            "TEXCOORD_0": 2
+          },
+          "indices": 3,
+          "material": 0
+        },
+        {
+          "attributes": {
+            "POSITION": 0,
+            "NORMAL": 1,
+            "TEXCOORD_0": 2
+          },
+          "indices": 4,
+          "material": 0
+        }
+      ]
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "RubberHammer.bin",
+      "byteLength": 98192
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 26832
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 26832,
+      "byteLength": 26832
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 53664,
+      "byteLength": 17888
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 71552,
+      "byteLength": 20376
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 91928,
+      "byteLength": 6264
+    }
+  ],
+  "accessors": [
+    {
+      "bufferView": 0,
+      "componentType": 5126,
+      "count": 2236,
+      "type": "VEC3",
+      "min": [
+        -0.380074233,
+        -0.49999997,
+        -0.1726058
+      ],
+      "max": [
+        0.380074233,
+        0.49999997,
+        0.1726058
+      ]
+    },
+    {
+      "bufferView": 1,
+      "componentType": 5126,
+      "count": 2236,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "componentType": 5126,
+      "count": 2236,
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 3,
+      "componentType": 5125,
+      "count": 5094,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 4,
+      "componentType": 5125,
+      "count": 1566,
+      "type": "SCALAR"
+    }
+  ],
+  "materials": [
+    {
+      "name": "Hammer_MAT",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 1,
+        "baseColorTexture": {
+          "index": 0
+        }
+      }
+    }
+  ],
+  "images": [
+    {
+      "uri": "../textures/71c7433b3fc270540b752330673b5d6b.png"
+    }
+  ],
+  "textures": [
+    {
+      "source": 0
+    }
+  ]
+}

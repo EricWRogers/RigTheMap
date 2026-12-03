@@ -1,0 +1,175 @@
+"Action Manifest"
+{
+    "configurations"
+    {
+    }
+    "actions"
+    {
+        "map_100"
+        {
+            "title" "#map_100"
+            "Button"
+            {
+                "action_1001" "#action_1001"
+                "action_1011" "#action_1011"
+                "action_1012" "#action_1012"
+                "action_1013" "#action_1013"
+                "action_1014" "#action_1014"
+                "action_1015" "#action_1015"
+                "action_1017" "#action_1017"
+                "action_1018" "#action_1018"
+                "action_9502" "#action_9502"
+            }
+            "AnalogTrigger"
+            {
+                "action_1016" "#action_1016"
+                "action_1019" "#action_1019"
+                "action_9501" "#action_9501"
+            }
+            "StickPadGyro"
+            {
+                "action_1002"
+                {
+                    "title" "#action_1002"
+                    "input_mode" "joystick_move"
+                }
+                "action_1008"
+                {
+                    "title" "#action_1008"
+                    "input_mode" "absolute_mouse"
+                }
+                "action_1010"
+                {
+                    "title" "#action_1010"
+                    "input_mode" "joystick_move"
+                }
+                "action_9500"
+                {
+                    "title" "#action_9500"
+                    "input_mode" "joystick_move"
+                }
+            }
+        }
+        "map_101"
+        {
+            "title" "#map_101"
+            "Button"
+            {
+                "action_1102" "#action_1102"
+                "action_1104" "#action_1104"
+            }
+            "AnalogTrigger"
+            {
+            }
+            "StickPadGyro"
+            {
+                "action_1103"
+                {
+                    "title" "#action_1103"
+                    "input_mode" "joystick_move"
+                }
+            }
+        }
+    }
+    "action_layers"
+    {
+        "layer_101_100"
+        {
+            "title" "#map_100"
+            "legacy_set" "0"
+            "set_layer" "1"
+            "parent_set_name" "map_101"
+            "Button"
+            {
+                "action_1001_on_101" "#action_1001"
+                "action_1011_on_101" "#action_1011"
+                "action_1012_on_101" "#action_1012"
+                "action_1013_on_101" "#action_1013"
+                "action_1014_on_101" "#action_1014"
+                "action_1015_on_101" "#action_1015"
+                "action_1017_on_101" "#action_1017"
+                "action_1018_on_101" "#action_1018"
+                "action_9502_on_101" "#action_9502"
+            }
+            "AnalogTrigger"
+            {
+                "action_1016_on_101" "#action_1016"
+                "action_1019_on_101" "#action_1019"
+                "action_9501_on_101" "#action_9501"
+            }
+            "StickPadGyro"
+            {
+                "action_1002_on_101"
+                {
+                    "title" "#action_1002"
+                    "input_mode" "joystick_move"
+                }
+                "action_1008_on_101"
+                {
+                    "title" "#action_1008"
+                    "input_mode" "absolute_mouse"
+                }
+                "action_1010_on_101"
+                {
+                    "title" "#action_1010"
+                    "input_mode" "joystick_move"
+                }
+                "action_9500_on_101"
+                {
+                    "title" "#action_9500"
+                    "input_mode" "joystick_move"
+                }
+            }
+        }
+        "layer_100_101"
+        {
+            "title" "#map_101"
+            "legacy_set" "0"
+            "set_layer" "1"
+            "parent_set_name" "map_100"
+            "Button"
+            {
+                "action_1102_on_100" "#action_1102"
+                "action_1104_on_100" "#action_1104"
+            }
+            "AnalogTrigger"
+            {
+            }
+            "StickPadGyro"
+            {
+                "action_1103_on_100"
+                {
+                    "title" "#action_1103"
+                    "input_mode" "joystick_move"
+                }
+            }
+        }
+    }
+    "localization"
+    {
+        "english"
+        {
+            "map_100" "Gameplay"
+            "action_1001" "Jump"
+            "action_1002" "Move"
+            "action_1008" "LookDelta"
+            "action_1010" "AimStick"
+            "action_1011" "Sprint"
+            "action_1012" "Fire"
+            "action_1019" "FireTrigger"
+            "action_1013" "Reload"
+            "action_1014" "EquipPrimary"
+            "action_1015" "EquipSecondary"
+            "action_1016" "RotatePiece"
+            "action_1017" "NextPiece"
+            "action_1018" "PreviousPiece"
+            "action_9500" "Orbit"
+            "action_9501" "Zoom"
+            "action_9502" "Restart"
+            "map_101" "UI"
+            "action_1102" "UICancel"
+            "action_1103" "UINavigate"
+            "action_1104" "UIAccept"
+        }
+    }
+}

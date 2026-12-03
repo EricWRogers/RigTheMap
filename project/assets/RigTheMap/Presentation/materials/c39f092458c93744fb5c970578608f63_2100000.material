@@ -1,0 +1,17 @@
+shader:
+  uuid: 6400860063539446878
+color: [1, 1, 1, 1]
+backFaceCulling: true
+normalScale: 1
+albedo:
+  path: assets/RigTheMap/Presentation/textures/043adb6bdd70a0a4da6fb5cc906ac9e8.png
+emission:
+  path: assets/RigTheMap/Presentation/textures/ae72c919d9fe30447b707872678269b6.png
+metallic:
+  path: assets/RigTheMap/Presentation/textures/c39f092458c93744fb5c970578608f63_2100000_metallic.png
+roughness:
+  path: assets/RigTheMap/Presentation/textures/c39f092458c93744fb5c970578608f63_2100000_roughness.png
+metallicValue: 1
+roughnessValue: 1
+emissionColor: [1, 0.9056604, 0.9056604, 1]
+emissionIntensity: 1

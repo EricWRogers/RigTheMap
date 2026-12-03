@@ -1,0 +1,1991 @@
+Environment:
+  SkyboxAsset:
+    uuid: 8391017755128234805
+  ClearColor:
+    - 0.025
+    - 0.03
+    - 0.04
+    - 1
+  AmbientLight:
+    - 0.16
+    - 0.18
+    - 0.22
+    - 1
+  AmbientLightIntensity: 0.4
+  Baking:
+    Lightmaps: true
+    StaticShadows: true
+    Occlusion: true
+  LightingProbes:
+    - Enabled: true
+      Position:
+        - 1.9
+        - 1.89
+        - -5.391
+      HalfExtents:
+        - 12
+        - 12
+        - 12
+      DiffuseIntensity: 0.2
+      SpecularIntensity: 1
+Entities:
+  - Entity: 905100000000000000
+    Name: Cube (2)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - 0.3844053
+        - 0
+        - -3.0472484
+      rotation:
+        - 0
+        - -0.7080866
+        - -0
+        - 0.7061256
+      scale:
+        - 5.3042064
+        - 1
+        - 0.18736887
+      parent: 905100000000000046
+      children:
+        []
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 1
+        - 1
+        - 1
+      offset:
+        - 0
+        - 0
+        - -0
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/Farm/materials/Lit-31321ba1.material
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/Farm/models/unity-builtin-10202.gltf
+      static: true
+      applyNodeTransform: true
+      nodeIndex: -1
+  - Entity: 905100000000000001
+    Name: Cube (2)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -157.1
+        - 163.89998
+        - 23.3
+      rotation:
+        - 0
+        - -0.99994934
+        - -0
+        - 0.010068431
+      scale:
+        - 75.07
+        - 23.872257
+        - 11.690671
+      parent: 905100000000000031
+      children:
+        []
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 1
+        - 1
+        - 1
+      offset:
+        - 0
+        - 0
+        - -0
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/Farm/materials/Lit-31321ba1.material
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/Farm/models/unity-builtin-10202.gltf
+      static: true
+      applyNodeTransform: true
+      nodeIndex: -1
+  - Entity: 905100000000000002
+    Name: Cube (2)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -152.1
+        - 163.1
+        - -24.9
+      rotation:
+        - 0
+        - -0.7168574
+        - -0
+        - 0.69721985
+      scale:
+        - 62.394287
+        - 23.87226
+        - 15.493796
+      parent: 905100000000000042
+      children:
+        - 905100000000000008
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 1
+        - 1
+        - 1
+      offset:
+        - 0
+        - 0
+        - -0
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/Farm/materials/Lit-31321ba1.material
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/Farm/models/unity-builtin-10202.gltf
+      static: true
+      applyNodeTransform: true
+      nodeIndex: -1
+  - Entity: 905100000000000003
+    Name: Cube (2)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - 0.3844053
+        - 0
+        - -3.0472484
+      rotation:
+        - 0
+        - -0.7080866
+        - -0
+        - 0.7061256
+      scale:
+        - 5.3042064
+        - 1
+        - 0.18736887
+      parent: 905100000000000015
+      children:
+        []
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 1
+        - 1
+        - 1
+      offset:
+        - 0
+        - 0
+        - -0
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/Farm/materials/Lit-31321ba1.material
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/Farm/models/unity-builtin-10202.gltf
+      static: true
+      applyNodeTransform: true
+      nodeIndex: -1
+  - Entity: 905100000000000004
+    Name: Cube (2)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -320
+        - 6.9117017
+        - 528
+      rotation:
+        - 0.015338301
+        - -0.7047346
+        - -0.0059873126
+        - 0.70927995
+      scale:
+        - 202.06718
+        - 79.25474
+        - 253.3031
+      parent: 905100000000000007
+      children:
+        []
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 1
+        - 1
+        - 1
+      offset:
+        - 0
+        - 0
+        - -0
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/Farm/materials/Lit-31321ba1.material
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/Farm/models/unity-builtin-10202.gltf
+      static: true
+      applyNodeTransform: true
+      nodeIndex: -1
+  - Entity: 905100000000000005
+    Name: Barn
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - 351
+        - 113.9117
+        - 370
+      rotation:
+        - 0
+        - 0
+        - -0
+        - 1
+      scale:
+        - 1
+        - 0.6819938
+        - 1
+      parent: 905100000000000007
+      children:
+        - 905100000000000024
+        - 905100000000000042
+  - Entity: 905100000000000006
+    Name: GhostSpawnerManager
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - 6.54828
+        - 11.200001
+        - -2.04597
+      rotation:
+        - -0
+        - -0
+        - 0
+        - 1
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 0
+      children:
+        []
+  - Entity: 905100000000000007
+    Name: Structures
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - 0
+        - 0
+        - -0
+      rotation:
+        - -0
+        - -0
+        - 0
+        - 1
+      scale:
+        - 0.75
+        - 0.75
+        - 0.75
+      parent: 905100000000000049
+      children:
+        - 905100000000000004
+        - 905100000000000005
+        - 905100000000000013
+        - 905100000000000014
+        - 905100000000000019
+        - 905100000000000026
+        - 905100000000000031
+        - 905100000000000038
+        - 905100000000000041
+        - 905100000000000043
+  - Entity: 905100000000000008
+    Name: Cube (2)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - 0.3844053
+        - 0
+        - -3.0472484
+      rotation:
+        - 0
+        - -0.7080866
+        - -0
+        - 0.7061256
+      scale:
+        - 5.3042064
+        - 1
+        - 0.18736887
+      parent: 905100000000000002
+      children:
+        []
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 1
+        - 1
+        - 1
+      offset:
+        - 0
+        - 0
+        - -0
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/Farm/materials/Lit-31321ba1.material
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/Farm/models/unity-builtin-10202.gltf
+      static: true
+      applyNodeTransform: true
+      nodeIndex: -1
+  - Entity: 905100000000000009
+    Name: Spawn (3)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -265.18616
+        - -1945.3837
+        - -2.2169495
+      rotation:
+        - 0
+        - -0.9998347
+        - -0
+        - -0.018183824
+      scale:
+        - 2.8334515
+        - 11.354887
+        - 1.5387484
+      parent: 905100000000000043
+      children:
+        - 905100000000000018
+        - 905100000000000023
+  - Entity: 905100000000000010
+    Name: Plane (2)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -429
+        - -27.8
+        - -94.6
+      rotation:
+        - 0
+        - 0
+        - -0
+        - 1
+      scale:
+        - 30
+        - 1
+        - 30
+      parent: 905100000000000049
+      children:
+        []
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/Farm/models/unity-builtin-10209.gltf
+      static: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/Farm/materials/Lit-31321ba1.material
+    Canis::MeshCollider:
+      active: true
+      useAttachedModel: true
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+  - Entity: 905100000000000011
+    Name: Cube (1)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -139.9
+        - 165.7
+        - -129
+      rotation:
+        - 0.0040549273
+        - 0.9999842
+        - -1.5792628e-05
+        - -0.0038946285
+      scale:
+        - 128.37053
+        - 22.163006
+        - 12.304446
+      parent: 905100000000000031
+      children:
+        []
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 1
+        - 1
+        - 1
+      offset:
+        - 0
+        - 0
+        - -0
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/Farm/materials/Lit-31321ba1.material
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/Farm/models/unity-builtin-10202.gltf
+      static: true
+      applyNodeTransform: true
+      nodeIndex: -1
+  - Entity: 905100000000000012
+    Name: Spawn (2)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - 311.81384
+        - -1945.3837
+        - 270.22305
+      rotation:
+        - 0
+        - 0
+        - -0
+        - 1
+      scale:
+        - 2.8334515
+        - 11.354887
+        - 1.5387485
+      parent: 905100000000000043
+      children:
+        - 905100000000000020
+        - 905100000000000046
+  - Entity: 905100000000000013
+    Name: Directional Light
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -51.611702
+        - 216.31169
+        - 31.83631
+      rotation:
+        - -0.4356818
+        - 0.64614534
+        - 0.40635142
+        - 0.4770285
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 905100000000000007
+      children:
+        []
+    Canis::PointLight:
+      enabled: true
+      color:
+        - 1
+        - 0.95686275
+        - 0.8392157
+        - 1
+      intensity: 2.31
+      range: 10
+    Canis::BakeLight:
+      type: 1
+      spotAngle: 30
+      innerAngle: 21.80208
+  - Entity: 905100000000000014
+    Name: Cylinder (1)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - 386.50006
+        - 59.911697
+        - -469.50003
+      rotation:
+        - 0
+        - 0
+        - -0
+        - 1
+      scale:
+        - 94.616104
+        - 94.616104
+        - 94.616104
+      parent: 905100000000000007
+      children:
+        []
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/Farm/materials/Lit-31321ba1.material
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/Farm/models/Cylinder-4300000.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::MeshCollider:
+      active: true
+      useAttachedModel: true
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+  - Entity: 905100000000000015
+    Name: Cube (1)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -118.69
+        - 163.1
+        - -158.92
+      rotation:
+        - 0
+        - 0.99999243
+        - -0
+        - -0.00389466
+      scale:
+        - 82.80969
+        - 23.87226
+        - 11.674047
+      parent: 905100000000000042
+      children:
+        - 905100000000000003
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 1
+        - 1
+        - 1
+      offset:
+        - 0
+        - 0
+        - -0
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/Farm/materials/Lit-31321ba1.material
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/Farm/models/unity-builtin-10202.gltf
+      static: true
+      applyNodeTransform: true
+      nodeIndex: -1
+  - Entity: 905100000000000016
+    Name: ProbeVolumePerSceneData
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - 0
+        - 0
+        - -0
+      rotation:
+        - -0
+        - -0
+        - 0
+        - 1
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 0
+      children:
+        []
+  - Entity: 905100000000000017
+    Name: Cube (2)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -191.4
+        - 163.90004
+        - -125.6
+      rotation:
+        - 0
+        - 0.7112939
+        - -0
+        - 0.7028947
+      scale:
+        - 61.921715
+        - 23.872261
+        - 15.102104
+      parent: 905100000000000038
+      children:
+        []
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 1
+        - 1
+        - 1
+      offset:
+        - 0
+        - 0
+        - -0
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/Farm/materials/Lit-31321ba1.material
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/Farm/models/unity-builtin-10202.gltf
+      static: true
+      applyNodeTransform: true
+      nodeIndex: -1
+  - Entity: 905100000000000018
+    Name: Cube (2)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -154.3
+        - 163.89998
+        - -28.2
+      rotation:
+        - 0
+        - -0.7168574
+        - -0
+        - 0.69721985
+      scale:
+        - 62.394287
+        - 23.87226
+        - 11.674047
+      parent: 905100000000000009
+      children:
+        - 905100000000000047
+        - 905100000000000048
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 1
+        - 1
+        - 1
+      offset:
+        - 0
+        - 0
+        - -0
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/Farm/materials/Lit-31321ba1.material
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/Farm/models/unity-builtin-10202.gltf
+      static: true
+      applyNodeTransform: true
+      nodeIndex: -1
+  - Entity: 905100000000000019
+    Name: Cylinder (2)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -660.00006
+        - 59.911697
+        - 467
+      rotation:
+        - 0
+        - 0
+        - -0
+        - 1
+      scale:
+        - 94.616104
+        - 94.616104
+        - 94.616104
+      parent: 905100000000000007
+      children:
+        []
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/Farm/materials/Lit-31321ba1.material
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/Farm/models/Cylinder-4300000.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::MeshCollider:
+      active: true
+      useAttachedModel: true
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+  - Entity: 905100000000000020
+    Name: Cube (2)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -154.3
+        - 163.89998
+        - -28.2
+      rotation:
+        - 0
+        - -0.7168574
+        - -0
+        - 0.69721985
+      scale:
+        - 62.394287
+        - 23.87226
+        - 11.674047
+      parent: 905100000000000012
+      children:
+        - 905100000000000036
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 1
+        - 1
+        - 1
+      offset:
+        - 0
+        - 0
+        - -0
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/Farm/materials/Lit-31321ba1.material
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/Farm/models/unity-builtin-10202.gltf
+      static: true
+      applyNodeTransform: true
+      nodeIndex: -1
+  - Entity: 905100000000000021
+    Name: Plane
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -83.760605
+        - -33.0883
+        - 10.327389
+      rotation:
+        - 0
+        - 0
+        - -0
+        - 1
+      scale:
+        - 100
+        - 1
+        - 100
+      parent: 905100000000000049
+      children:
+        []
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/Farm/models/unity-builtin-10209.gltf
+      static: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/Farm/materials/Lit-31321ba1.material
+    Canis::MeshCollider:
+      active: true
+      useAttachedModel: true
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+  - Entity: 905100000000000022
+    Name: Cube (2)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - 0.39
+        - 0
+        - -4.8
+      rotation:
+        - 0
+        - -0.7080866
+        - -0
+        - 0.7061256
+      scale:
+        - 9.332751
+        - 1
+        - 0.18736887
+      parent: 905100000000000023
+      children:
+        []
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 1
+        - 1
+        - 1
+      offset:
+        - 0
+        - 0
+        - -0
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/Farm/materials/Lit-31321ba1.material
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/Farm/models/unity-builtin-10202.gltf
+      static: true
+      applyNodeTransform: true
+      nodeIndex: -1
+  - Entity: 905100000000000023
+    Name: Cube (1)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -129.2
+        - 163.89998
+        - -169.5
+      rotation:
+        - 0
+        - 0.99999243
+        - -0
+        - -0.00389466
+      scale:
+        - 62.39428
+        - 23.87226
+        - 11.674047
+      parent: 905100000000000009
+      children:
+        - 905100000000000022
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 1
+        - 1
+        - 1
+      offset:
+        - 0
+        - 0
+        - -0
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/Farm/materials/Lit-31321ba1.material
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/Farm/models/unity-builtin-10202.gltf
+      static: true
+      applyNodeTransform: true
+      nodeIndex: -1
+  - Entity: 905100000000000024
+    Name: Spawn (3)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -265.18616
+        - -1945.3837
+        - -2.2169495
+      rotation:
+        - 0
+        - -0.9998347
+        - -0
+        - -0.018183824
+      scale:
+        - 2.8334515
+        - 11.354887
+        - 1.5387484
+      parent: 905100000000000005
+      children:
+        - 905100000000000034
+        - 905100000000000039
+  - Entity: 905100000000000025
+    Name: GameResourcesSubScene
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - 0
+        - 11.200001
+        - -0
+      rotation:
+        - -0
+        - -0
+        - 0
+        - 1
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 0
+      children:
+        []
+  - Entity: 905100000000000026
+    Name: Cube (1)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - 42
+        - 4.6117015
+        - -518
+      rotation:
+        - -0.008136072
+        - -0.70486087
+        - 0.017278159
+        - 0.7090885
+      scale:
+        - 202.06718
+        - 79.25474
+        - 253.3031
+      parent: 905100000000000007
+      children:
+        []
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 1
+        - 1
+        - 1
+      offset:
+        - 0
+        - 0
+        - -0
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/Farm/materials/Lit-31321ba1.material
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/Farm/models/unity-builtin-10202.gltf
+      static: true
+      applyNodeTransform: true
+      nodeIndex: -1
+  - Entity: 905100000000000027
+    Name: BuildingUIManager
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - 0
+        - 0
+        - -0
+      rotation:
+        - -0
+        - -0
+        - 0
+        - 1
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 0
+      children:
+        []
+  - Entity: 905100000000000028
+    Name: Plane (1)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - 266
+        - -27.8
+        - 149.6
+      rotation:
+        - 0
+        - 0
+        - -0
+        - 1
+      scale:
+        - 30
+        - 1
+        - 30
+      parent: 905100000000000049
+      children:
+        []
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/Farm/models/unity-builtin-10209.gltf
+      static: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/Farm/materials/Lit-31321ba1.material
+    Canis::MeshCollider:
+      active: true
+      useAttachedModel: true
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+  - Entity: 905100000000000029
+    Name: Cube (2)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - 0.3844055
+        - 0
+        - -3.0472302
+      rotation:
+        - 0
+        - -0.7067954
+        - -0
+        - 0.7074181
+      scale:
+        - 5.3042064
+        - 1
+        - 0.18736887
+      parent: 905100000000000034
+      children:
+        []
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 1
+        - 1
+        - 1
+      offset:
+        - 0
+        - 0
+        - -0
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/Farm/materials/Lit-31321ba1.material
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/Farm/models/unity-builtin-10202.gltf
+      static: true
+      applyNodeTransform: true
+      nodeIndex: -1
+  - Entity: 905100000000000030
+    Name: Cube (2)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - 0.39
+        - 0
+        - -4.8
+      rotation:
+        - 0
+        - -0.7080866
+        - -0
+        - 0.7061256
+      scale:
+        - 9.332751
+        - 1
+        - 0.18736887
+      parent: 905100000000000039
+      children:
+        []
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 1
+        - 1
+        - 1
+      offset:
+        - 0
+        - 0
+        - -0
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/Farm/materials/Lit-31321ba1.material
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/Farm/models/unity-builtin-10202.gltf
+      static: true
+      applyNodeTransform: true
+      nodeIndex: -1
+  - Entity: 905100000000000031
+    Name: Spawn
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - 701
+        - -390.18832
+        - 319.55304
+      rotation:
+        - 0
+        - 0
+        - -0
+        - 1
+      scale:
+        - 2.3376
+        - 2.3376
+        - 2.3376
+      parent: 905100000000000007
+      children:
+        - 905100000000000001
+        - 905100000000000011
+        - 905100000000000032
+        - 905100000000000044
+  - Entity: 905100000000000032
+    Name: Cube (2)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -197.7
+        - 165.5
+        - -96.4
+      rotation:
+        - 0.025101341
+        - 0.7082855
+        - -0.02003395
+        - 0.7051952
+      scale:
+        - 51.802822
+        - 22.242975
+        - 11.690674
+      parent: 905100000000000031
+      children:
+        []
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 1
+        - 1
+        - 1
+      offset:
+        - 0
+        - 0
+        - -0
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/Farm/materials/Lit-31321ba1.material
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/Farm/models/unity-builtin-10202.gltf
+      static: true
+      applyNodeTransform: true
+      nodeIndex: -1
+  - Entity: 905100000000000033
+    Name: Cube (2)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -189.8
+        - 163.8
+        - -19.8
+      rotation:
+        - 0
+        - -0.7007882
+        - -0
+        - 0.7133693
+      scale:
+        - 62.23574
+        - 23.872261
+        - 12.848536
+      parent: 905100000000000038
+      children:
+        []
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 1
+        - 1
+        - 1
+      offset:
+        - 0
+        - 0
+        - -0
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/Farm/materials/Lit-31321ba1.material
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/Farm/models/unity-builtin-10202.gltf
+      static: true
+      applyNodeTransform: true
+      nodeIndex: -1
+  - Entity: 905100000000000034
+    Name: Cube (2)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -161.3
+        - 163.89998
+        - -27.9
+      rotation:
+        - 0
+        - -0.71564335
+        - -0
+        - 0.698466
+      scale:
+        - 63.130543
+        - 24.153954
+        - 3.8005655
+      parent: 905100000000000024
+      children:
+        - 905100000000000029
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 1
+        - 1
+        - 1
+      offset:
+        - 0
+        - 0
+        - -0
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/Farm/materials/Lit-31321ba1.material
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/Farm/models/unity-builtin-10202.gltf
+      static: true
+      applyNodeTransform: true
+      nodeIndex: -1
+  - Entity: 905100000000000035
+    Name: FarmSpawnSubScene
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - 0
+        - 11.200001
+        - -0
+      rotation:
+        - -0
+        - -0
+        - 0
+        - 1
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 0
+      children:
+        []
+  - Entity: 905100000000000036
+    Name: Cube (2)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - 0.3844053
+        - 0
+        - -3.0472484
+      rotation:
+        - 0
+        - -0.7080866
+        - -0
+        - 0.7061256
+      scale:
+        - 5.3042064
+        - 1
+        - 0.18736887
+      parent: 905100000000000020
+      children:
+        []
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 1
+        - 1
+        - 1
+      offset:
+        - 0
+        - 0
+        - -0
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/Farm/materials/Lit-31321ba1.material
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/Farm/models/unity-builtin-10202.gltf
+      static: true
+      applyNodeTransform: true
+      nodeIndex: -1
+  - Entity: 905100000000000037
+    Name: LightingProfile
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - 0
+        - 0
+        - -0
+      rotation:
+        - -0
+        - -0
+        - 0
+        - 1
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 0
+      children:
+        []
+  - Entity: 905100000000000038
+    Name: Spawn (1)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -928
+        - -376.08832
+        - -309
+      rotation:
+        - 0
+        - -0.99988055
+        - -0
+        - -0.015458713
+      scale:
+        - 2.2727995
+        - 2.2728
+        - 2.2727995
+      parent: 905100000000000007
+      children:
+        - 905100000000000017
+        - 905100000000000033
+        - 905100000000000040
+        - 905100000000000050
+  - Entity: 905100000000000039
+    Name: Cube (1)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -153.33
+        - 163.89998
+        - -169.8
+      rotation:
+        - 0
+        - 0.99999243
+        - -0
+        - -0.00389466
+      scale:
+        - 20.312881
+        - 24.153954
+        - 11.811802
+      parent: 905100000000000024
+      children:
+        - 905100000000000030
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 1
+        - 1
+        - 1
+      offset:
+        - 0
+        - 0
+        - -0
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/Farm/materials/Lit-31321ba1.material
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/Farm/models/unity-builtin-10202.gltf
+      static: true
+      applyNodeTransform: true
+      nodeIndex: -1
+  - Entity: 905100000000000040
+    Name: Cube (2)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -151.1
+        - 163.8
+        - 3.7
+      rotation:
+        - -0.010775978
+        - -0.7023041
+        - -0.7117162
+        - 0.010633473
+      scale:
+        - 64.13927
+        - 11.701085
+        - 23.844519
+      parent: 905100000000000038
+      children:
+        []
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 1
+        - 1
+        - 1
+      offset:
+        - 0
+        - 0
+        - -0
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/Farm/materials/Lit-31321ba1.material
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/Farm/models/unity-builtin-10202.gltf
+      static: true
+      applyNodeTransform: true
+      nodeIndex: -1
+  - Entity: 905100000000000041
+    Name: Cylinder
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -84.9957
+        - 11.911698
+        - 12.24531
+      rotation:
+        - 0
+        - 0
+        - -0
+        - 1
+      scale:
+        - 346.7818
+        - 108.9556
+        - 346.7818
+      parent: 905100000000000007
+      children:
+        []
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/Farm/materials/Lit-31321ba1.material
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/Farm/models/Cylinder-4300000.gltf
+      static: true
+      castShadow: true
+      applyNodeTransform: true
+      nodeIndex: -1
+    Canis::MeshCollider:
+      active: true
+      useAttachedModel: true
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+  - Entity: 905100000000000042
+    Name: Spawn (2)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - 311.81384
+        - -1945.3837
+        - 270.22305
+      rotation:
+        - 0
+        - 0
+        - -0
+        - 1
+      scale:
+        - 2.8334515
+        - 11.354887
+        - 1.5387485
+      parent: 905100000000000005
+      children:
+        - 905100000000000002
+        - 905100000000000015
+        - 905100000000000045
+  - Entity: 905100000000000043
+    Name: Barn (1)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -577
+        - 135.9117
+        - -320
+      rotation:
+        - 0
+        - -0.9999815
+        - -0
+        - 0.0060851136
+      scale:
+        - 1
+        - 0.76504004
+        - 1
+      parent: 905100000000000007
+      children:
+        - 905100000000000009
+        - 905100000000000012
+  - Entity: 905100000000000044
+    Name: Cube (2)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -197.79999
+        - 163.89998
+        - -1.9999975
+      rotation:
+        - 0
+        - -0.69996005
+        - -0
+        - 0.7141821
+      scale:
+        - 62.394287
+        - 23.87226
+        - 11.674047
+      parent: 905100000000000031
+      children:
+        []
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 1
+        - 1
+        - 1
+      offset:
+        - 0
+        - 0
+        - -0
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/Farm/materials/Lit-31321ba1.material
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/Farm/models/unity-builtin-10202.gltf
+      static: true
+      applyNodeTransform: true
+      nodeIndex: -1
+  - Entity: 905100000000000045
+    Name: Cube (3)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -70
+        - 170.2
+        - -159.7
+      rotation:
+        - -0
+        - -0
+        - 0
+        - 1
+      scale:
+        - 19.769768
+        - 9.862767
+        - 11.674047
+      parent: 905100000000000042
+      children:
+        []
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 1
+        - 1
+        - 1
+      offset:
+        - 0
+        - 0
+        - -0
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/Farm/materials/Lit-31321ba1.material
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/Farm/models/unity-builtin-10202.gltf
+      static: true
+      applyNodeTransform: true
+      nodeIndex: -1
+  - Entity: 905100000000000046
+    Name: Cube (1)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -129.2
+        - 163.89998
+        - -169.5
+      rotation:
+        - 0
+        - 0.99999243
+        - -0
+        - -0.00389466
+      scale:
+        - 62.39428
+        - 23.87226
+        - 11.674047
+      parent: 905100000000000012
+      children:
+        - 905100000000000000
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 1
+        - 1
+        - 1
+      offset:
+        - 0
+        - 0
+        - -0
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/Farm/materials/Lit-31321ba1.material
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/Farm/models/unity-builtin-10202.gltf
+      static: true
+      applyNodeTransform: true
+      nodeIndex: -1
+  - Entity: 905100000000000047
+    Name: Cube (3)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - 0.37
+        - 0.279
+        - -1.35
+      rotation:
+        - 0
+        - -0.7080866
+        - -0
+        - 0.7061256
+      scale:
+        - 2.268989
+        - 0.43252
+        - 0.18736887
+      parent: 905100000000000018
+      children:
+        []
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 1
+        - 1
+        - 1
+      offset:
+        - 0
+        - 0
+        - -0
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/Farm/materials/Lit-31321ba1.material
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/Farm/models/unity-builtin-10202.gltf
+      static: true
+      applyNodeTransform: true
+      nodeIndex: -1
+  - Entity: 905100000000000048
+    Name: Cube (2)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - 0.384
+        - 0
+        - -3.14
+      rotation:
+        - 0
+        - -0.7080866
+        - -0
+        - 0.7061256
+      scale:
+        - 2.268989
+        - 1
+        - 0.18736887
+      parent: 905100000000000018
+      children:
+        []
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 1
+        - 1
+        - 1
+      offset:
+        - 0
+        - 0
+        - -0
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/Farm/materials/Lit-31321ba1.material
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/Farm/models/unity-builtin-10202.gltf
+      static: true
+      applyNodeTransform: true
+      nodeIndex: -1
+  - Entity: 905100000000000049
+    Name: Environment
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - 0
+        - 10.1
+        - -0
+      rotation:
+        - -0
+        - -0
+        - 0
+        - 1
+      scale:
+        - 0.1
+        - 0.1
+        - 0.1
+      parent: 0
+      children:
+        - 905100000000000007
+        - 905100000000000010
+        - 905100000000000021
+        - 905100000000000028
+  - Entity: 905100000000000050
+    Name: Cube (1)
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - -140.2
+        - 163.90004
+        - -161.7
+      rotation:
+        - 0
+        - 0.99998415
+        - -0
+        - -0.0056395694
+      scale:
+        - 117.29382
+        - 23.87226
+        - 11.674047
+      parent: 905100000000000038
+      children:
+        []
+    Canis::BoxCollider:
+      active: true
+      size:
+        - 1
+        - 1
+        - 1
+      offset:
+        - 0
+        - 0
+        - -0
+    Canis::Rigidbody:
+      motionType: 0
+      useGravity: false
+      isSensor: false
+    Canis::Material:
+      MaterialSlots:
+        - path: assets/RigTheMap/Maps/Farm/materials/Lit-31321ba1.material
+    Canis::Model:
+      ModelAsset:
+        path: assets/RigTheMap/Maps/Farm/models/unity-builtin-10202.gltf
+      static: true
+      applyNodeTransform: true
+      nodeIndex: -1
+  - Entity: 905100000000000051
+    Name: LeaderboardSpawner
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+        - 0
+        - 11.200001
+        - -0
+      rotation:
+        - -0
+        - -0
+        - 0
+        - 1
+      scale:
+        - 1
+        - 1
+        - 1
+      parent: 0
+      children:
+        []
+  - Entity: 15524685275653414526
+    Name: Blue spawn 1
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+      - -51
+      - 8
+      - -16.6
+      scale:
+      - 1
+      - 1
+      - 1
+      rotation:
+      - 0
+      - 0
+      - 0
+      - 1
+      parent: 0
+      children: []
+    RigTheMap::TeamSpawn:
+      team: 0
+      lane: 0
+  - Entity: 2218359753813279573
+    Name: Blue spawn 2
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+      - -51
+      - 8
+      - -2
+      scale:
+      - 1
+      - 1
+      - 1
+      rotation:
+      - 0
+      - 0
+      - 0
+      - 1
+      parent: 0
+      children: []
+    RigTheMap::TeamSpawn:
+      team: 0
+      lane: 1
+  - Entity: 5396223443016292857
+    Name: Green spawn 1
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+      - 28.8
+      - 8
+      - 10.6
+      scale:
+      - 1
+      - 1
+      - 1
+      rotation:
+      - 0
+      - 0
+      - 0
+      - 1
+      parent: 0
+      children: []
+    RigTheMap::TeamSpawn:
+      team: 1
+      lane: 0
+  - Entity: 1639645515607924776
+    Name: Green spawn 2
+    Active: true
+    Canis::Transform:
+      active: true
+      position:
+      - 28.8
+      - 8
+      - 22.5
+      scale:
+      - 1
+      - 1
+      - 1
+      rotation:
+      - 0
+      - 0
+      - 0
+      - 1
+      parent: 0
+      children: []
+    RigTheMap::TeamSpawn:
+      team: 1
+      lane: 1

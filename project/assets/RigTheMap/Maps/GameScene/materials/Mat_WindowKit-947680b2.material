@@ -1,0 +1,28 @@
+shader:
+  path: assets/RigTheMap/Maps/GameScene/materials/source-converted/Mat_WindowKit-947680b2
+color:
+- 1
+- 1
+- 1
+- 1
+roughnessValue: 1
+metallicValue: 1
+specularValue: 0.3
+backFaceCulling: true
+normalScale: 1
+emissionColor:
+- 1
+- 1
+- 1
+- 1
+emissionIntensity: 1.600000023841858
+albedo:
+  path: assets/RigTheMap/Maps/GameScene/textures/source-converted/Mat_WindowKit-947680b2-albedo.png
+normal:
+  path: assets/RigTheMap/Maps/GameScene/textures/source-converted/Mat_WindowKit-947680b2-normal.png
+roughness:
+  path: assets/RigTheMap/Maps/GameScene/textures/source-converted/Mat_WindowKit-947680b2-roughness-ao.png
+metallic:
+  path: assets/RigTheMap/Maps/GameScene/textures/source-converted/Mat_WindowKit-947680b2-metallic.png
+emission:
+  path: assets/RigTheMap/Maps/GameScene/textures/source-converted/Mat_WindowKit-947680b2-emission.png

@@ -1,0 +1,11 @@
+shader:
+  path: assets/shaders/model3d
+color:
+  - 0
+  - 0
+  - 1
+  - 1
+roughnessValue: 0.5
+metallicValue: 0
+specularValue: 0.3
+backFaceCulling: true

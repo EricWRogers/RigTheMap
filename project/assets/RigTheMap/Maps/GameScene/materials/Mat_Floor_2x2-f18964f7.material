@@ -1,0 +1,28 @@
+shader:
+  path: assets/RigTheMap/Maps/GameScene/materials/source-converted/Mat_Floor_2x2-f18964f7
+color:
+- 1
+- 1
+- 1
+- 1
+roughnessValue: 1
+metallicValue: 1
+specularValue: 0.3
+backFaceCulling: true
+albedo:
+  path: assets/RigTheMap/Maps/GameScene/textures/source-converted/Mat_Floor_2x2-f18964f7-albedo.png
+normal:
+  path: assets/RigTheMap/Maps/GameScene/textures/source-converted/Mat_Floor_2x2-f18964f7-normal.png
+normalScale: 1
+emissionColor:
+- 1
+- 1
+- 1
+- 1
+emissionIntensity: 1.0
+roughness:
+  path: assets/RigTheMap/Maps/GameScene/textures/source-converted/Mat_Floor_2x2-f18964f7-roughness-ao.png
+metallic:
+  path: assets/RigTheMap/Maps/GameScene/textures/source-converted/Mat_Floor_2x2-f18964f7-metallic.png
+emission:
+  path: assets/RigTheMap/Maps/GameScene/textures/source-converted/Mat_Floor_2x2-f18964f7-emission.png

@@ -1,0 +1,96 @@
+Entities:
+- Entity: 9493840929400657262
+  Name: Health pickup
+  Active: true
+  Canis::Transform:
+    active: true
+    position:
+    - 0
+    - 0
+    - 0
+    scale:
+    - 0.5
+    - 0.25
+    - 0.5
+    rotation:
+    - 0
+    - 0
+    - 0
+    - 1
+    parent: 0
+    children:
+    - 5058405959980549836
+    - 9155786231901474111
+  Canis::Model:
+    ModelAsset:
+      uuid: 17154083321347000101
+  Canis::Material:
+    color:
+    - 0.07
+    - 0.384
+    - 0.157
+    - 1
+    MaterialAsset:
+      uuid: 17490362529814420531
+- Entity: 5058405959980549836
+  Name: Cross horizontal
+  Active: true
+  Canis::Transform:
+    active: true
+    position:
+    - 0
+    - 0.568
+    - 0
+    scale:
+    - 0.633
+    - 0.048
+    - 0.257
+    rotation:
+    - 0
+    - 0
+    - 0
+    - 1
+    parent: 9493840929400657262
+    children: []
+  Canis::Model:
+    ModelAsset:
+      uuid: 17154083321347000101
+  Canis::Material:
+    color:
+    - 1
+    - 1
+    - 1
+    - 1
+    MaterialAsset:
+      uuid: 17490362529814420531
+- Entity: 9155786231901474111
+  Name: Cross vertical
+  Active: true
+  Canis::Transform:
+    active: true
+    position:
+    - 0
+    - 0.568
+    - 0
+    scale:
+    - 0.257
+    - 0.048
+    - 0.633
+    rotation:
+    - 0
+    - 0
+    - 0
+    - 1
+    parent: 9493840929400657262
+    children: []
+  Canis::Model:
+    ModelAsset:
+      uuid: 17154083321347000101
+  Canis::Material:
+    color:
+    - 1
+    - 1
+    - 1
+    - 1
+    MaterialAsset:
+      uuid: 17490362529814420531

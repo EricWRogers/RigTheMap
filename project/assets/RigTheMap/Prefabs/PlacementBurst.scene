@@ -1,0 +1,53 @@
+Entities:
+- Entity: 129664104145268440
+  Name: PlacementBurst
+  Active: true
+  Canis::Transform:
+    active: true
+    position:
+    - 0
+    - 0
+    - 0
+    scale:
+    - 1
+    - 1
+    - 1
+    rotation:
+    - 0
+    - 0
+    - 0
+    - 1
+    parent: 0
+    children: []
+  Canis::ParticleEmitter:
+    playOnStart: false
+    destroyEntityWhenDone: true
+    spriteBurst: true
+    spriteColumns: 1
+    spriteRows: 1
+    spriteFrameCount: 1
+    spriteFrameRate: 30
+    spriteSize:
+    - 0.75
+    - 0.75
+    particleLifetime: 0.28
+    emissionDuration: 0.28
+    startColor:
+    - 0.79
+    - 0.78
+    - 0.72
+    - 0.7
+    endColor:
+    - 0.79
+    - 0.78
+    - 0.72
+    - 0
+    spriteScaleRange:
+    - 0.85
+    - 1.15
+    spriteRotationRange:
+    - -0.2
+    - 0.2
+  RigTheMap::EffectEmitter:
+    sprite:
+      uuid: 14627979285671191963

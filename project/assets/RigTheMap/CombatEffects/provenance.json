@@ -1,0 +1,14 @@
+{
+  "BulletHoleMetalThroughAlbedo.png": {
+    "source": "/home/eric/Git/RigTheMap/Assets/Art/Textures/BulletHoleMetalThroughAlbedo.png",
+    "sha256": "7ebb4a75dfcffcadd27aa0f733f6debf98f027e43e5395abdc12787ec343ba9e"
+  },
+  "BulletHoleMetalThroughNormal.png": {
+    "source": "/home/eric/Git/RigTheMap/Assets/Art/Textures/BulletHoleMetalThroughNormal.png",
+    "sha256": "ae2d5234c3c39052fe5bae5c8f0bb2c7e86015c7ee119a4a1dadba854e63aabf"
+  },
+  "materialSource": {
+    "source": "/home/eric/Git/RigTheMap/Assets/Art/Materials/BulletDecalMetal.mat",
+    "sha256": "3705bd45659902613b4658aa5491a2c3d9738b810cb382e2f741d83a96e80623"
+  }
+}

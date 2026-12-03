@@ -1,0 +1,7 @@
+shader:
+  uuid: 6400860063539446878
+color: [1, 1, 1, 1]
+emissionColor: [1, 0.75, 0.25, 1]
+emissionIntensity: 2
+roughnessValue: 1
+backFaceCulling: true

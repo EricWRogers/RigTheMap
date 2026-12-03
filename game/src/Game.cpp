@@ -6,45 +6,45 @@
 #include <Canis/App.hpp>
 #include <Canis/Debug.hpp>
 
-#include <GameData.hpp>
+#include <RigTheMap/Runtime.hpp>
 #include <RegisterScripts.generated.hpp>
+
+using namespace Canis;
 
 extern "C"
 {
     void* GameInit(void* _app)
     {
-        Canis::App& app = *static_cast<Canis::App*>(_app);
+        App& app = *static_cast<App*>(_app);
         RegisterGeneratedScripts(app);
         auto& input = app.scene.GetInputManager();
         std::string inputError;
         if (!input.Actions().RegisterSchema(GeneratedInput::Schema(), inputError) ||
-            !input.Actions().Load(Canis::GetProjectConfig().inputAsset, inputError))
-            Canis::Debug::Error("Input initialization failed: %s", inputError.c_str());
-        if (!input.Actions().LoadOverrides(Canis::InputUserOverridesPath(), inputError))
-            Canis::Debug::Warning("Input overrides reset: %s", inputError.c_str());
-        input.Actions().SetGlyphCatalog("assets/textures/input/glyphs.canis");
+            !input.Actions().Load(GetProjectConfig().inputAsset, inputError))
+            Debug::Error("Input initialization failed: %s", inputError.c_str());
+        if (!input.Actions().LoadOverrides(InputUserOverridesPath(), inputError))
+            Debug::Warning("Input overrides reset: %s", inputError.c_str());
         input.EnableMap(InputMap::Gameplay);
+        input.EnableMap(InputMap::UI);
 
-        Canis::Debug::Log("Game initialized.");
-        return new GameData{};
+        Debug::Log("Game initialized.");
+        return new RigTheMap::Runtime(app);
     }
 
     void GameUpdate(void* _app, float _deltaTime, void* _data)
     {
         (void)_app;
-        (void)_deltaTime;
-
-        GameData& gameData = *static_cast<GameData*>(_data);
-        gameData.frameCount++;
+        static_cast<RigTheMap::Runtime*>(_data)->Update(_deltaTime);
     }
 
     void GameShutdown(void* _app, void* _data)
     {
-        Canis::App& app = *static_cast<Canis::App*>(_app);
+        App& app = *static_cast<App*>(_app);
+        delete static_cast<RigTheMap::Runtime*>(_data);
+        app.scene.GetInputManager().actionInputProvider = {};
         app.scene.GetInputManager().Actions().UnregisterSchema();
         UnRegisterGeneratedScripts(app);
 
-        Canis::Debug::Log("Game shutdown.");
-        delete static_cast<GameData*>(_data);
+        Debug::Log("Game shutdown.");
     }
 }
