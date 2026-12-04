@@ -1,6 +1,8 @@
 #pragma once
+
 #include <Multiplayer/NetworkGame.hpp>
 #include <Presentation.hpp>
+#include <array>
 class Runtime
 {
   public:
@@ -55,6 +57,8 @@ class Runtime
     bool m_connectionInitialized = false;
     std::string m_message, m_loadedPath;
     float m_yaw = 0, m_pitch = 0, m_clock = 0;
+    float m_nextConfigBroadcast = 0;
+    std::array<int, 3> m_publishedConfig{};
     std::string m_placementNotice;
     float m_placementNoticeTime = 0;
     int m_previousPhase = 0, m_menuActions = 0;

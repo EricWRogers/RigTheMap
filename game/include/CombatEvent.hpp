@@ -27,6 +27,7 @@ struct CombatEvent
     CombatHit hit = CombatHit::Miss;
     bool startsShot = false;
     Detail::Vec3 origin{0}, direction{0}, point{0}, normal{0};
+    double recordedAt = 0;
 };
 inline constexpr std::size_t maxCombatEvents = 96;
 inline constexpr float hammerImpactSeconds = .22f;

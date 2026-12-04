@@ -1,5 +1,6 @@
 #include <Maps.hpp>
 #include <Simulation.hpp>
+#include <algorithm>
 #include <iomanip>
 #include <limits>
 #include <locale>
@@ -9,6 +10,11 @@ using namespace Canis;
 
 namespace
 {
+constexpr std::size_t snapshotByteLimit = 65536;
+constexpr std::size_t networkEffectByteLimit = 4096;
+constexpr std::size_t networkPlacementBatch = 8;
+constexpr double networkEffectSeconds = .20;
+
 // Counters persist across matches; preserve normal awards without signed overflow.
 void AddStat(int &_value, int _amount)
 {
@@ -434,6 +440,7 @@ void Simulation::PushCombatEvent(CombatEvent _event)
     if (m_nextCombatSerial == std::numeric_limits<std::uint64_t>::max())
         return;
     _event.serial = m_nextCombatSerial++;
+    _event.recordedAt = m_combatClock;
     if (combatEvents.size() >= maxCombatEvents)
         combatEvents.erase(combatEvents.begin());
     combatEvents.push_back(_event);
@@ -665,6 +672,7 @@ void Simulation::Tick(float _dt)
 {
     if (!IsFinite(_dt) || _dt <= 0 || _dt > .1f)
         return;
+    m_combatClock += _dt;
     if (phase == Phase::Lobby || phase == Phase::Over)
         return;
     if (phase == Phase::Build)
@@ -809,9 +817,32 @@ void Simulation::Tick(float _dt)
 }
 std::string Simulation::Snapshot() const
 {
+    return EncodeSnapshot(combatEvents, snapshotByteLimit);
+}
+
+std::string Simulation::NetworkSnapshot(PlacementSnapshot _placements) const
+{
+    // Give effect packets time to survive a short loss burst without carrying
+    // old combat into every snapshot of the following build phase.
+    const auto first = std::ranges::lower_bound(combatEvents, m_combatClock - networkEffectSeconds,
+                                                {}, &CombatEvent::recordedAt);
+    return EncodeSnapshot(std::span<const CombatEvent>(first, combatEvents.end()), networkEffectByteLimit,
+                          _placements);
+}
+
+std::string Simulation::EncodeSnapshot(std::span<const CombatEvent> _events, std::size_t _maxEffectBytes,
+                                       PlacementSnapshot _placements) const
+{
+    const bool incremental = _placements.epoch != 0;
+    if (_placements.firstPlacement > blocks.size() || (!incremental && _placements.firstPlacement != 0))
+        return {};
+    const auto lastPlacement = incremental
+        ? Min(blocks.size(), _placements.firstPlacement + networkPlacementBatch)
+        : blocks.size();
     std::ostringstream o;
     o.imbue(std::locale::classic());
-    o << std::setprecision(std::numeric_limits<float>::max_digits10) << 4 << ' ' << int(phase) << ' ' << round
+    o << std::setprecision(std::numeric_limits<float>::max_digits10) << (incremental ? 5 : 4)
+      << ' ' << int(phase) << ' ' << round
       << ' ' << wins[0] << ' ' << wins[1] << ' ' << winner << ' ' << remaining << ' ' << players.size()
       << ' ';
     auto vector = [&](Vec3 _v) { o << _v.x << ' ' << _v.y << ' ' << _v.z << ' '; };
@@ -833,11 +864,23 @@ std::string Simulation::Snapshot() const
             o << ammo << ' ';
     }
     o << blocks.size() << ' ';
-    for (auto &b : blocks)
+    if (incremental)
     {
+        o << _placements.epoch << ' ' << _placements.firstPlacement << ' ' << lastPlacement << ' ';
+        if (!blocks.empty())
+        {
+            for (const auto &block : blocks)
+                o << (block.pickupAvailable ? '1' : '0');
+            o << ' ';
+        }
+    }
+    for (std::size_t i = _placements.firstPlacement; i < lastPlacement; ++i)
+    {
+        const auto &b = blocks[i];
         o << b.owner << ' ' << b.kind << ' ' << b.x << ' ' << b.z << ' ' << b.y << ' ' << b.rotation << ' ';
         vector(b.normal);
-        o << b.pickupAvailable << ' ';
+        if (!incremental)
+            o << b.pickupAvailable << ' ';
     }
     o << projectiles.size() << ' ';
     for (auto &p : projectiles)
@@ -849,10 +892,12 @@ std::string Simulation::Snapshot() const
     }
     // Cosmetic history may be trimmed under the wire budget; gameplay state never is.
     const auto base = o.str();
+    const auto serial = std::to_string(m_nextCombatSerial) + " ";
     std::vector<std::string> effects;
-    size_t effectBytes = 0;
-    for (const auto &e : combatEvents)
+    std::size_t effectBytes = 0;
+    for (auto it = _events.rbegin(); it != _events.rend(); ++it)
     {
+        const auto &e = *it;
         std::ostringstream v;
         v.imbue(std::locale::classic());
         v << std::setprecision(std::numeric_limits<float>::max_digits10);
@@ -860,23 +905,24 @@ std::string Simulation::Snapshot() const
           << int(e.hit) << ' ' << e.startsShot << ' ';
         for (auto point : {e.origin, e.direction, e.point, e.normal})
             v << point.x << ' ' << point.y << ' ' << point.z << ' ';
-        effects.push_back(v.str());
-        effectBytes += effects.back().size();
+        auto encoded = v.str();
+        const auto nextBytes = effectBytes + encoded.size();
+        if (nextBytes > _maxEffectBytes ||
+            base.size() + serial.size() + std::to_string(effects.size() + 1).size() + 1 + nextBytes >
+                snapshotByteLimit)
+            break;
+        effectBytes = nextBytes;
+        effects.push_back(std::move(encoded));
     }
-    const auto serial = std::to_string(m_nextCombatSerial) + " ";
-    size_t first = 0;
-    while (first < effects.size() &&
-           base.size() + serial.size() + std::to_string(effects.size() - first).size() + 1 + effectBytes >
-               65536)
-        effectBytes -= effects[first++].size();
-    auto encoded = base + serial + std::to_string(effects.size() - first) + " ";
-    for (; first < effects.size(); ++first)
-        encoded += effects[first];
-    return encoded.size() <= 65536 ? encoded : std::string{};
+    auto encoded = base + serial + std::to_string(effects.size()) + " ";
+    encoded.reserve(encoded.size() + effectBytes);
+    for (auto it = effects.rbegin(); it != effects.rend(); ++it)
+        encoded += *it;
+    return encoded.size() <= snapshotByteLimit ? encoded : std::string{};
 }
-bool Simulation::Restore(const std::string &_data)
+bool Simulation::Restore(const std::string &_data, PlacementSnapshot *_placements)
 {
-    if (_data.size() > 65536)
+    if (_data.size() > snapshotByteLimit)
         return false;
     Simulation next;
     std::istringstream in(_data);
@@ -892,7 +938,8 @@ bool Simulation::Restore(const std::string &_data)
     size_t count;
     if (!(in >> version >> ph >> next.round >> next.wins[0] >> next.wins[1] >> next.winner >>
           next.remaining >> count) ||
-        version != 4 || ph < 0 || ph > 3 || count > 32 || next.round < 1 || next.round > 3 ||
+        (version != 4 && (version != 5 || !_placements)) || ph < 0 || ph > 3 || count > 32 ||
+        next.round < 1 || next.round > 3 ||
         next.wins[0] < 0 || next.wins[0] > 2 || next.wins[1] < 0 || next.wins[1] > 2 || next.winner < -1 ||
         next.winner > 1 || !bounded(next.remaining, 0, 120))
         return false;
@@ -937,16 +984,38 @@ bool Simulation::Restore(const std::string &_data)
     }
     if (!(in >> count) || count > 512)
         return false;
-    for (size_t n = 0; n < count; ++n)
+    const auto blockCount = count;
+    PlacementSnapshot placements;
+    placements.totalPlacements = blockCount;
+    std::string pickupFlags;
+    auto lastPlacement = blockCount;
+    if (version == 5)
+    {
+        if (!(in >> placements.epoch >> placements.firstPlacement >> lastPlacement) || !placements.epoch ||
+            placements.epoch < _placements->epoch || placements.firstPlacement > lastPlacement ||
+            lastPlacement > count || lastPlacement - placements.firstPlacement > networkPlacementBatch ||
+            placements.firstPlacement > (placements.epoch == _placements->epoch ? blocks.size() : 0) ||
+            (count && (!(in >> pickupFlags) || pickupFlags.size() != count ||
+                       pickupFlags.find_first_not_of("01") != std::string::npos)))
+            return false;
+        if (placements.epoch == _placements->epoch)
+            next.blocks.assign(blocks.begin(), blocks.begin() + Min(blocks.size(), blockCount));
+        next.blocks.reserve(Max(next.blocks.size(), lastPlacement));
+    }
+    for (std::size_t n = placements.firstPlacement; n < lastPlacement; ++n)
     {
         Block b;
         if (!(in >> b.owner >> b.kind >> b.x >> b.z >> b.y >> b.rotation) || b.kind < 0 || b.kind > 6 ||
             !bounded(b.x, -100000, 100000) || !bounded(b.y, -100000, 100000) ||
             !bounded(b.z, -100000, 100000) || !bounded(b.rotation, -180, 180) || !vector(b.normal, 1) ||
-            !(in >> b.pickupAvailable))
+            (version == 4 && !(in >> b.pickupAvailable)))
             return false;
-        next.blocks.push_back(b);
+        if (n == next.blocks.size())
+            next.blocks.push_back(b);
     }
+    if (version == 5)
+        for (std::size_t n = 0; n < next.blocks.size(); ++n)
+            next.blocks[n].pickupAvailable = pickupFlags[n] == '1';
     if (!(in >> count) || count > 256)
         return false;
     for (size_t n = 0; n < count; ++n)
@@ -973,11 +1042,12 @@ bool Simulation::Restore(const std::string &_data)
             ((kind == 1 || kind == 2) && e.weapon != 2) || ((kind == 3 || kind == 4) && e.weapon != 1) ||
             ((kind == 1 || kind == 3) && hit != 0) || (e.startsShot && kind != 0 && kind != 3) ||
             ((hit == 0 || hit == 1) && e.target != 0) || ((hit == 2 || hit == 3) && e.target == 0) ||
-            (hit == 3 && e.target > next.blocks.size()) ||
+            (hit == 3 && e.target > blockCount) ||
             ((hit == 1 || hit == 3) && Abs(Length(e.normal) - 1) > .01f))
             return false;
         e.kind = CombatEventKind(kind);
         e.hit = CombatHit(hit);
+        e.recordedAt = m_combatClock;
         previousSerial = e.serial;
         next.combatEvents.push_back(e);
     }
@@ -995,5 +1065,7 @@ bool Simulation::Restore(const std::string &_data)
     wins[1] = next.wins[1];
     winner = next.winner;
     remaining = next.remaining;
+    if (_placements)
+        *_placements = placements;
     return true;
 }

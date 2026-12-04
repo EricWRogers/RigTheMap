@@ -9,8 +9,17 @@
 #include <map>
 #include <optional>
 #include <random>
+#include <span>
 #include <string_view>
 #include <vector>
+
+struct PlacementSnapshot
+{
+    std::uint64_t epoch = 0;
+    std::size_t firstPlacement = 0;
+    std::size_t totalPlacements = 0;
+};
+
 class Simulation
 {
   public:
@@ -45,11 +54,16 @@ class Simulation
     void PredictMovement(Player &_player, float _dt) const;
     std::optional<Block> PreviewPlacement(const Player &_player) const;
     std::string Snapshot() const;
-    bool Restore(const std::string &_data);
+    std::string NetworkSnapshot(PlacementSnapshot _placements = {}) const;
+    bool Restore(const std::string &_data, PlacementSnapshot *_placements = nullptr);
+    std::uint64_t LastCombatSerial() const { return m_nextCombatSerial - 1; }
 
   private:
     std::mt19937 m_random{1};
     std::uint64_t m_nextCombatSerial = 1;
+    double m_combatClock = 0;
+    std::string EncodeSnapshot(std::span<const CombatEvent> _events, std::size_t _maxEffectBytes,
+                               PlacementSnapshot _placements = {}) const;
     void RecordCombat(Player &, Vec3 _direction, float _distance, Player *_target,
                       CombatEventKind _kind = CombatEventKind::Shot, bool _startsShot = false);
     void StrikeHammer(Player &);

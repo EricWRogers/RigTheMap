@@ -146,8 +146,11 @@ Press Delete to clear an existing value while the field has focus.
   rejections to the local player.
 - [NetworkGame](game/src/Multiplayer/NetworkGame.cpp) uses Canis NetworkSession for
   direct and relay play. The host validates commands, publishes movement at
-  120 Hz, and sends full match snapshots at 60 Hz. Remote players interpolate
-  with a two-tick buffer of about 16.7 ms.
+  120 Hz, and sends full match snapshots at up to 60 Hz. Large snapshots are
+  paced by size, and visual events are sent for a short time. Remote players
+  interpolate with a two-tick buffer of about 16.7 ms.
+  Placement transforms are sent until every client acknowledges them.
+  Later snapshots still report health-pickup availability.
 - [Presentation](game/src/Presentation.cpp) spawns the player, HUD,
   and menu, then connects their live instances.
   [CombatFeedback](game/src/Effects/CombatFeedback.cpp) plays confirmed combat

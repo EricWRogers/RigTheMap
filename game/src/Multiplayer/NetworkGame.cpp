@@ -7,6 +7,11 @@ using namespace Canis;
 
 namespace
 {
+constexpr double snapshotBytesPerSecond = 192000;
+// Approximate the game-state prefix, relay envelope and UDP/IP headers.
+constexpr std::size_t snapshotPacketOverhead = 100;
+constexpr auto placementAck = "rtm_placement_ack";
+
 bool Number(const std::string &_text, uint64_t &_n)
 {
     if (_text.empty())
@@ -143,7 +148,8 @@ void NetworkGame::StageInput(Detail::MoveIntent _input)
 
 bool NetworkGame::PredictionReady() const
 {
-    return m_confirmedRevision && m_tick - m_confirmedTick <= .35 * PlayerMotion::tickRate;
+    return m_confirmedRevision && m_tick - m_confirmedTick <= .35 * PlayerMotion::tickRate &&
+           state.blocks.size() == m_receivedPlacements.totalPlacements;
 }
 
 std::optional<Vec3> NetworkGame::PredictedFeet(float _deltaTime)
@@ -236,6 +242,14 @@ void NetworkGame::Reset()
     m_outgoing = m_inputSequence = m_revision = m_received = 0;
     m_accumulator = 0;
     m_assemblyAge = 0;
+    m_nextSnapshotTick = 0;
+    m_snapshotPhase = Phase::Lobby;
+    m_snapshotRound = 0;
+    m_placementEpoch = 1;
+    m_placementCount = 0;
+    m_placementAcks.clear();
+    m_receivedPlacements = {};
+    m_nextPlacementAckTick = 0;
     m_tick = m_lastMotionTick = m_lastSnapshotTick = 0;
     m_motionRevision = 0;
     m_motionAssembly = {};
@@ -297,6 +311,21 @@ void NetworkGame::Update(float _deltaTime)
     }
 }
 
+void NetworkGame::AcknowledgePlacements(std::uint32_t _sender, const std::string &_payload)
+{
+    if (_payload.size() > 32)
+        return;
+    std::istringstream in(_payload);
+    std::string epochText, countText, extra;
+    std::uint64_t epoch, count;
+    if (in >> epochText >> countText && !(in >> extra) && Number(epochText, epoch) &&
+        Number(countText, count) && epoch == m_placementEpoch && count <= state.blocks.size())
+    {
+        auto &acknowledged = m_placementAcks[_sender];
+        acknowledged = Max(acknowledged, static_cast<std::size_t>(count));
+    }
+}
+
 void NetworkGame::Tick(float _dt, std::uint32_t _local)
 {
     ++m_tick;
@@ -343,11 +372,21 @@ void NetworkGame::Tick(float _dt, std::uint32_t _local)
             m_inputs.erase(id);
             m_inputAge.erase(id);
         }
+        std::erase_if(m_placementAcks, [&](const auto &_ack) { return !connected.contains(_ack.first); });
         std::map<uint32_t, int> counts;
         for (auto &a : net.ConsumeGameActions())
         {
-            if (a.action != "rtm2" || a.payload.size() > 380 || !state.players.count(a.senderClientId) ||
-                ++counts[a.senderClientId] > 32)
+            if (!connected.contains(a.senderClientId) || ++counts[a.senderClientId] > 32)
+            {
+                ++rejected;
+                continue;
+            }
+            if (a.action == placementAck && a.senderClientId != _local)
+            {
+                AcknowledgePlacements(a.senderClientId, a.payload);
+                continue;
+            }
+            if (a.action != "rtm2" || a.payload.size() > 380 || !state.players.count(a.senderClientId))
             {
                 ++rejected;
                 continue;
@@ -405,6 +444,13 @@ void NetworkGame::Tick(float _dt, std::uint32_t _local)
             }
         }
         state.Tick(_dt);
+        const bool placementsChanged = m_placementCount != state.blocks.size();
+        if (state.blocks.size() < m_placementCount)
+        {
+            ++m_placementEpoch;
+            m_placementAcks.clear();
+        }
+        m_placementCount = state.blocks.size();
         m_motion.Record(state, m_tick);
         auto movement = Wire::Pack(++m_motionRevision, PlayerMotion::Snapshot(state));
         if (movement.empty() || movement.size() > motionChunks)
@@ -415,9 +461,20 @@ void NetworkGame::Tick(float _dt, std::uint32_t _local)
 
         static_assert(PlayerMotion::tickRate % snapshotRate == 0);
         constexpr int ticksPerSnapshot = PlayerMotion::tickRate / snapshotRate;
-        if ((m_motionRevision - 1) % ticksPerSnapshot == 0)
+        if (m_tick >= m_nextSnapshotTick || state.phase != m_snapshotPhase || state.round != m_snapshotRound ||
+            placementsChanged)
         {
-            auto chunks = Wire::Pack(++m_revision, state.Snapshot());
+            m_snapshotPhase = state.phase;
+            m_snapshotRound = state.round;
+            m_nextSnapshotTick = m_tick + ticksPerSnapshot;
+            auto firstPlacement = m_placementCount;
+            for (const auto id : connected)
+                if (id != _local)
+                {
+                    const auto ack = m_placementAcks.find(id);
+                    firstPlacement = Min(firstPlacement, ack == m_placementAcks.end() ? 0 : ack->second);
+                }
+            auto chunks = Wire::Pack(++m_revision, state.NetworkSnapshot({m_placementEpoch, firstPlacement}));
             if (chunks.empty())
                 ++deliveryFailures;
             else
@@ -428,8 +485,16 @@ void NetworkGame::Tick(float _dt, std::uint32_t _local)
                 for (const auto &entry : state.players)
                     confirmed += ' ' + std::to_string(m_inputs[entry.first]);
                 net.PublishGameState("rtm_prediction", confirmed);
+                std::size_t bytes = confirmed.size() + snapshotPacketOverhead;
                 for (std::size_t i = 0; i < chunks.size(); ++i)
+                {
+                    bytes += chunks[i].size() + snapshotPacketOverhead;
                     net.PublishGameState(ChunkKey(i), chunks[i]);
+                }
+                // Keep motion at its fixed rate when a large match snapshot
+                // would otherwise occupy most of the outgoing bandwidth.
+                const double budgetTicks = bytes * PlayerMotion::tickRate / snapshotBytesPerSecond;
+                m_nextSnapshotTick = m_tick + Max(double(ticksPerSnapshot), budgetTicks);
             }
         }
     }
@@ -463,14 +528,21 @@ void NetworkGame::Tick(float _dt, std::uint32_t _local)
             uint64_t nextRevision = m_received;
             if (net.TryGetGameState(ChunkKey(i), packet) && m_assembly.Accept(packet, nextRevision, snapshot))
             {
-                // Even a complete wire revision is committed only if the simulation
-                // accepts every field. Preserve config and geometry callbacks.
-                Simulation next = state;
-                if (next.Restore(snapshot))
+                // Restore commits only validated fields and keeps local callbacks.
+                const auto previousEpoch = m_receivedPlacements.epoch;
+                const auto previousCount = state.blocks.size();
+                if (state.Restore(snapshot, &m_receivedPlacements))
                 {
-                    state = std::move(next);
                     m_received = nextRevision;
                     m_lastSnapshotTick = m_tick;
+                    if (m_receivedPlacements.epoch && m_receivedPlacements.firstPlacement < state.blocks.size() &&
+                        (previousEpoch != m_receivedPlacements.epoch || previousCount != state.blocks.size() ||
+                         m_tick >= m_nextPlacementAckTick))
+                    {
+                        net.SendGameAction(placementAck, std::to_string(m_receivedPlacements.epoch) + " " +
+                                                           std::to_string(state.blocks.size()));
+                        m_nextPlacementAckTick = m_tick + .1 * PlayerMotion::tickRate;
+                    }
                     // Older hosts only publish full snapshots. Keep interpolating
                     // from those when a separate movement stream is unavailable.
                     if (!m_motionRevision || m_tick - m_lastMotionTick > .2 * PlayerMotion::tickRate)

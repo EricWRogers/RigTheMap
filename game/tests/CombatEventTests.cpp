@@ -46,10 +46,69 @@ void fire(Simulation &s)
     s.Tick(.01f);
     CHECK(s.Action(1, "input", "0 0 0 0 0 0 0"));
 }
+
+void checkLateRoundSnapshot()
+{
+    Simulation host;
+    host.config.buildSeconds = .01f;
+    host.config.lives = 1;
+    for (std::uint32_t id = 1; id <= 4; ++id)
+    {
+        CHECK(host.Add(id, "Player"));
+        CHECK(host.Action(id, "ready", "1"));
+    }
+    CHECK(host.Action(1, "start", ""));
+    host.Tick(.02f);
+    CHECK(host.phase == Phase::Fight);
+    host.config.buildSeconds = 10;
+
+    for (auto &[id, player] : host.players)
+    {
+        player.position = {10.125f * id, 0, 0};
+        player.selected = player.primary = 3;
+        CHECK(host.Action(id, "input", "0 0 0 0 1 0 0"));
+    }
+    for (int volley = 0; volley < 4; ++volley)
+    {
+        for (auto &[id, player] : host.players)
+            player.weapon = {weapons[3].magazine, 0, 0};
+        host.Tick(.01f);
+    }
+    CHECK(host.combatEvents.size() == maxCombatEvents);
+    Simulation guest;
+    CHECK(guest.Restore(host.NetworkSnapshot()));
+    CHECK(!guest.combatEvents.empty() && guest.combatEvents.size() < maxCombatEvents);
+    CHECK(guest.combatEvents.back().serial == host.LastCombatSerial());
+    auto withoutEffects = host;
+    withoutEffects.combatEvents.clear();
+    CHECK(host.NetworkSnapshot().size() <= withoutEffects.Snapshot().size() + 4097);
+
+    for (auto &[id, player] : host.players)
+    {
+        CHECK(host.Action(id, "input", "0 0 0 0 0 0 0"));
+        if (player.team == 1)
+            player.health = player.lives = 0;
+    }
+    host.Tick(.01f);
+    CHECK(host.phase == Phase::Build && host.round == 2);
+    host.blocks.resize(36);
+    advance(host, .25f);
+    const auto before = host.Snapshot().size();
+    const auto network = host.NetworkSnapshot();
+    CHECK(guest.Restore(network));
+    CHECK(guest.round == 2 && guest.phase == Phase::Build && guest.players.size() == 4);
+    CHECK(guest.blocks.size() == 36 && guest.combatEvents.empty());
+    CHECK(guest.LastCombatSerial() == host.LastCombatSerial());
+    CHECK(network.size() * 3 < before);
+    std::cout << "Four-player second build snapshot: " << before << " bytes with combat history, "
+              << network.size() << " bytes on the network\n";
+}
+
 int main()
 {
     try
     {
+        checkLateRoundSnapshot();
         {
             auto match = fight(0);
             match.worldRay = {};

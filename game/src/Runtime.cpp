@@ -152,10 +152,19 @@ void Runtime::UpdateSession()
         m_message = reason.empty() ? "Session disconnected" : reason;
     }
     if (m_game.net.IsHost())
-        m_game.net.PublishGameState("rtm_runtime_config", std::to_string(m_selectedMap) + " " +
-                                                              std::to_string(m_game.state.config.lives) +
-                                                              " " +
-                                                              std::to_string(m_game.state.config.builds));
+    {
+        const auto &rules = m_game.state.config;
+        const std::array config{m_selectedMap, rules.lives, rules.builds};
+        if (config != m_publishedConfig || m_clock >= m_nextConfigBroadcast)
+        {
+            m_game.net.PublishGameState("rtm_runtime_config", std::to_string(config[0]) + " " +
+                                            std::to_string(config[1]) + " " + std::to_string(config[2]));
+            m_publishedConfig = config;
+            m_nextConfigBroadcast = m_clock + .25f;
+        }
+    }
+    else
+        m_nextConfigBroadcast = 0;
     if (m_game.net.IsClient())
     {
         std::string config;

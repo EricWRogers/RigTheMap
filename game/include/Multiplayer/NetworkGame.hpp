@@ -51,6 +51,14 @@ class NetworkGame
     uint64_t m_outgoing = 0, m_inputSequence = 0, m_revision = 0, m_received = 0;
     double m_accumulator = 0;
     float m_assemblyAge = 0;
+    double m_nextSnapshotTick = 0;
+    Phase m_snapshotPhase = Phase::Lobby;
+    int m_snapshotRound = 0;
+    std::uint64_t m_placementEpoch = 1;
+    std::size_t m_placementCount = 0;
+    std::map<std::uint32_t, std::size_t> m_placementAcks;
+    PlacementSnapshot m_receivedPlacements;
+    double m_nextPlacementAckTick = 0;
     std::uint64_t m_motionRevision = 0;
     double m_lastMotionTick = 0, m_lastSnapshotTick = 0;
     Wire::Assembly m_motionAssembly;
@@ -66,6 +74,7 @@ class NetworkGame
     double m_confirmedTick = 0;
 
     void Tick(float _deltaTime, std::uint32_t _local);
+    void AcknowledgePlacements(std::uint32_t _sender, const std::string &_payload);
     void UpdatePrediction(std::uint32_t _local, float _deltaTime);
     bool PredictionReady() const;
     bool HasNewerMovement(std::uint32_t _local) const;

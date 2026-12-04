@@ -36,6 +36,30 @@ int main()
     assert(client.Snapshot() == before);
     std::cout << "PASS real 32-player/96-building transactional snapshot, " << source.size() << " bytes, "
               << chunks.size() << " bounded chunks\n";
+
+    Simulation joining;
+    PlacementSnapshot placements;
+    assert(!joining.Restore(host.NetworkSnapshot({1, 8}), &placements));
+    assert(joining.players.empty() && joining.blocks.empty() && placements.epoch == 0);
+    assert(joining.Restore(host.NetworkSnapshot({1, 0}), &placements));
+    assert(joining.players.size() == 32 && !joining.blocks.empty() && joining.blocks.size() < 96);
+    while (joining.blocks.size() < 96)
+    {
+        const auto known = joining.blocks.size();
+        assert(joining.Restore(host.NetworkSnapshot({1, known}), &placements));
+        assert(joining.blocks.size() > known);
+    }
+    assert(joining.Snapshot() == host.Snapshot());
+    const auto compact = host.NetworkSnapshot({1, 96});
+    assert(compact.size() < source.size());
+    assert(joining.Restore(compact, &placements));
+    assert(joining.Restore(host.NetworkSnapshot({1, 0}), &placements));
+    assert(joining.Snapshot() == host.Snapshot()); // A slower peer cannot shrink this client's layout.
+    assert(host.Action(1, "return", ""));
+    assert(joining.Restore(host.NetworkSnapshot({2, 0}), &placements) && joining.blocks.empty());
+    assert(!joining.Restore(compact, &placements)); // Delayed previous match.
+    assert(joining.Restore(host.Snapshot(), &placements) && placements.epoch == 0);
+
     // Exercise configured host state through the real chunk assembler, not just restore.
     uint64_t nextRevision = revision;
     for (int lives = 1; lives <= 10; ++lives)

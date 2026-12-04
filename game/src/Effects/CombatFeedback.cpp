@@ -42,7 +42,7 @@ void CombatFeedback::Show(const Simulation &_match, const MatchAssets &_assets, 
                           WorldActors &_actors, WeaponController &_weapon, float _deltaTime)
 {
     const auto &events = _match.combatEvents;
-    if (m_lastSerial && (events.empty() || events.back().serial < m_lastSerial))
+    if (m_lastSerial && (_match.phase == Phase::Lobby || _match.LastCombatSerial() < m_lastSerial))
     {
         m_effects.Reset();
         m_lastSerial = 0;

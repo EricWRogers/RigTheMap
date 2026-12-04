@@ -19,6 +19,19 @@ std::uint64_t Revision(Canis::NetworkSession &_net, const char *_key)
     return revision;
 }
 
+std::string PublishedSnapshot(Canis::NetworkSession &_net)
+{
+    Wire::Assembly assembly;
+    std::uint64_t revision = 0;
+    std::string chunk, snapshot;
+    for (std::size_t i = 0; i < Wire::maxChunks && _net.TryGetGameState("rtm_chunk_" + std::to_string(i), chunk);
+         ++i)
+        if (assembly.Accept(chunk, revision, snapshot))
+            return snapshot;
+    assert(false);
+    return {};
+}
+
 void CheckInterpolation()
 {
     Simulation state;
@@ -112,12 +125,14 @@ void CheckRoundTwoCamera()
     for (auto &peer : peers)
         assert(peer.Join("127.0.0.1", port, "Guest", scene));
 
+    bool updateLastGuest = true;
     auto pumpGuests = [&] {
         std::this_thread::sleep_for(1ms);
         for (auto &guest : guests)
         {
             guest.net.Update(step);
-            guest.Update(step);
+            if (updateLastGuest || &guest != &guests.back())
+                guest.Update(step);
         }
     };
     auto pump = [&] {
@@ -196,6 +211,75 @@ void CheckRoundTwoCamera()
     assert(Distance(*moving, stale.position) > .25f);
     waitFor([&] { return guest.state.round == 2 && guest.PredictedFeet(0).has_value(); });
     assert(!guest.LatestCameraFeet());
+
+    // Accumulate terrain across three rounds and keep the movement stream
+    // independent of the larger full snapshot.
+    host.state.config.buildSeconds = 10;
+    host.state.phase = Phase::Fight;
+    for (auto &[id, player] : host.state.players)
+        if (player.team == 0)
+            player.health = player.lives = 0;
+    for (int i = 0; i < 36; ++i)
+    {
+        Block block{};
+        block.owner = 1;
+        block.kind = i == 35 ? 5 : 1;
+        block.x = 200.12543f + i * 2.4271f;
+        block.y = .6172953f;
+        block.z = 181.54137f + i;
+        block.rotation = 12.36175f + i;
+        block.normal = SafeNormalize(Vec3{.213654f, .952728f, .171562f});
+        host.state.blocks.push_back(block);
+    }
+    updateLastGuest = false;
+    const auto beforeRoundThree = Revision(transport, "rtm_chunk_0");
+    pump();
+    assert(host.state.round == 3 && host.state.phase == Phase::Build);
+    assert(Revision(transport, "rtm_chunk_0") == beforeRoundThree + 1);
+    waitFor([&] { return guest.state.round == 3 && !guest.state.blocks.empty(); });
+    assert(guest.state.blocks.size() < 36 && guests.back().state.blocks.empty());
+    assert(!guest.PredictedFeet(0));
+    updateLastGuest = true;
+    waitFor([&] {
+        return std::ranges::all_of(guests, [](const auto &_guest) {
+            return _guest.state.round == 3 && _guest.state.blocks.size() == 36;
+        }) && guest.PredictedFeet(0).has_value();
+    });
+    auto published = host.state;
+    PlacementSnapshot placements{1, 0};
+    waitFor([&] {
+        return published.Restore(PublishedSnapshot(transport), &placements) && placements.firstPlacement == 36;
+    });
+    const auto payloadSize = PublishedSnapshot(transport).size();
+    assert(payloadSize * 2 < host.state.Snapshot().size());
+
+    host.state.blocks.back().pickupAvailable = false;
+    waitFor([&] {
+        return std::ranges::all_of(guests, [](const auto &_guest) {
+            return !_guest.state.blocks.back().pickupAvailable;
+        });
+    });
+    assert(published.Restore(PublishedSnapshot(transport), &placements) && placements.firstPlacement == 36);
+    const auto motionBefore = Revision(transport, "rtm_move_0");
+    const auto fullBefore = Revision(transport, "rtm_chunk_0");
+    const auto cameraBefore = guest.PredictedFeet(0);
+    assert(cameraBefore);
+    for (int i = 0; i < 120; ++i)
+        pump();
+    const auto fullSent = Revision(transport, "rtm_chunk_0") - fullBefore;
+    const auto cameraAfter = guest.PredictedFeet(0);
+    assert(Revision(transport, "rtm_move_0") == motionBefore + 120);
+    assert(fullSent == 60);
+    assert(cameraAfter && Distance(*cameraBefore, *cameraAfter) > 1);
+    std::cout << "Four-player round three: 120 movement updates and " << fullSent
+              << " snapshots per simulated second, with 36 placements cached on each client\n";
+
+    assert(host.state.Action(1, "return", ""));
+    waitFor([&] {
+        return std::ranges::all_of(guests, [](const auto &_guest) {
+            return _guest.state.phase == Phase::Lobby && _guest.state.blocks.empty();
+        });
+    });
 }
 }
 int main()
