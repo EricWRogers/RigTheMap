@@ -78,7 +78,7 @@ void Presentation::ActivateMenu(std::string_view _row, std::string_view _directi
 
 void Presentation::Draw(const Simulation &_match, uint32_t _local, const MenuFrame &_menu, bool _showMenu,
                         Vector2 _look, const std::string &_notice, float _deltaTime, PlayerMotion *_motion, bool _guest,
-                        std::optional<Vector3> _predictedFeet)
+                        std::optional<Vector3> _predictedFeet, std::optional<Vector3> _latestCameraFeet)
 {
     if (!IsReady())
         return;
@@ -101,15 +101,18 @@ void Presentation::Draw(const Simulation &_match, uint32_t _local, const MenuFra
     Vector3 feet{0};
     if (player)
         feet = _motion && _guest ? _motion->Sample(*player, _match.phase, _match.round).position : player->position;
-    if (_predictedFeet)
+    if (_latestCameraFeet)
+        feet = *_latestCameraFeet;
+    else if (_predictedFeet)
         feet = *_predictedFeet;
-    rig.Aim(player ? &feet : nullptr, _look);
+    rig.Aim(player || _latestCameraFeet ? &feet : nullptr, _look);
     if (player && _motion && _guest && IsPresentationTracing())
     {
         std::ostringstream trace;
         trace << "{\"event\":\"camera_position\",\"position\":[" << feet.x << ',' << feet.y << ',' << feet.z
               << "],\"grounded\":" << (player->grounded ? "true" : "false")
               << ",\"predicted\":" << (_predictedFeet ? "true" : "false")
+              << ",\"using_latest_movement\":" << (_latestCameraFeet ? "true" : "false")
               << ",\"confirmed\":[" << player->position.x << ',' << player->position.y << ','
               << player->position.z << "]}";
         TracePresentation(trace.str());

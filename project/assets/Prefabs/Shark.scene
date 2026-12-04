@@ -1,132 +1,118 @@
+Environment:
+  ClearColor: [1, 1, 1, 1]
+  AmbientLight: [0.24, 0.26, 0.32, 1]
+  AmbientLightIntensity: 1
+  Reflections: true
+  ShowColliders: false
+  Baking:
+    Lightmaps: true
+    StaticShadows: true
+    Occlusion: true
+  LightingProbes:
+    []
+  CloudVolume:
+    Enabled: false
+    BaseHeight: 80
+    Thickness: 60
+    Center: [0, 0]
+    HalfExtents: [450, 450]
+    NoiseScale: 0.008
+    WindVelocity: [2, 0.7]
+    Steps: 24
+    Extinction: 0.08
+  SurfaceWetness:
+    Enabled: false
+    Amount: 0
+    DryRoughness: 0.85
+    WetRoughness: 0.22
+    Darkening: 0.22
+  LightingScenarioSources: []
 Entities:
-- Entity: 5983660402222691547
-  Name: Shark
-  Active: true
-  Canis::Transform:
-    active: true
-    position:
-    - 0
-    - 0
-    - 0
-    rotation:
-    - 0
-    - 0
-    - 0
-    - 1
-    scale:
-    - 1
-    - 1
-    - 1
-    parent: 0
-    children:
-    - 11293147036351496236
-    - 9270063168549030567
-    - 195084737174434982
-    - 14870346198615374376
-  WeaponVisual:
-    muzzle: 9270063168549030567
-    firstPersonGrip:
-    - 0.29
-    - -0.35
-    - -0.48
-    holdPitch: 0
-    rightGrip: 195084737174434982
-    leftGrip: 14870346198615374376
-    worldScale: 1.4
-    worldGripOffset:
-    - 0
-    - -0.018
-    - -0.038
-- Entity: 11293147036351496236
-  Name: Model
-  Active: true
-  Canis::Transform:
-    active: true
-    position:
-    - 0
-    - 0.132
-    - -0.053
-    rotation:
-    - 0
-    - 0
-    - 0
-    - 1
-    scale:
-    - 0.73
-    - 0.73
-    - 0.73
-    parent: 5983660402222691547
-    children: []
-  Canis::Model:
-    ModelAsset:
-      uuid: 2913228492348480381
-  Canis::Material:
-    color:
-    - 1
-    - 1
-    - 1
-    - 1
-    MaterialAsset:
-      uuid: 912605954264502524
-    MaterialSlots:
-    - uuid: 912605954264502524
-- Entity: 9270063168549030567
-  Name: Muzzle
-  Active: true
-  Canis::Transform:
-    active: true
-    position:
-    - 0
-    - 0.24
-    - -0.433
-    rotation:
-    - 0
-    - 0
-    - 0
-    - 1
-    scale:
-    - 1
-    - 1
-    - 1
-    parent: 5983660402222691547
-    children: []
-- Entity: 195084737174434982
-  Name: Right Hand Grip
-  Active: true
-  Canis::Transform:
-    active: true
-    position:
-    - 0.02
-    - 0.048
-    - -0.055
-    rotation:
-    - 0
-    - 0
-    - 0
-    - 1
-    scale:
-    - 1
-    - 1
-    - 1
-    parent: 5983660402222691547
-    children: []
-- Entity: 14870346198615374376
-  Name: Left Hand Grip
-  Active: true
-  Canis::Transform:
-    active: true
-    position:
-    - -0.028
-    - 0.13
-    - -0.19
-    rotation:
-    - 0
-    - 0
-    - 0
-    - 1
-    scale:
-    - 1
-    - 1
-    - 1
-    parent: 5983660402222691547
-    children: []
+  - Entity: 5983660402222691547
+    Name: Shark
+    Tag: ""
+    Active: true
+    EditorLocked: false
+    Canis::Transform:
+      active: true
+      position: [0, 0, 0]
+      rotation: [0, -0, 0]
+      scale: [1, 1, 1]
+      parent: 0
+      children:
+        - 11293147036351496236
+        - 9270063168549030567
+        - 195084737174434982
+        - 14870346198615374376
+    WeaponVisual:
+      muzzle: 9270063168549030567
+      rightGrip: 195084737174434982
+      leftGrip: 14870346198615374376
+      firstPersonGrip: [0.29, -0.35, -0.48]
+      holdPitch: 0
+      worldScale: 1.4
+      worldGripOffset: [0, -0.018, -0.038]
+      worldPitchWeight: 1
+      worldHoldRotation: [0, -0, 0]
+  - Entity: 11293147036351496236
+    Name: Model
+    Tag: ""
+    Active: true
+    EditorLocked: false
+    Canis::Transform:
+      active: true
+      position: [0, 0.132, -0.053]
+      rotation: [0, -0, 0]
+      scale: [0.73, 0.73, 0.73]
+      parent: 5983660402222691547
+      children:
+        []
+    Canis::Material:
+      color: [1, 1, 1, 1]
+      MaterialAsset:
+        uuid: 912605954264502524
+      MaterialSlots:
+        - uuid: 912605954264502524
+    Canis::Model:
+      color: [1, 1, 1, 1]
+      ModelAsset:
+        uuid: 2913228492348480381
+  - Entity: 9270063168549030567
+    Name: Muzzle
+    Tag: ""
+    Active: true
+    EditorLocked: false
+    Canis::Transform:
+      active: true
+      position: [0, 0.24, -0.433]
+      rotation: [0, -0, 0]
+      scale: [1, 1, 1]
+      parent: 5983660402222691547
+      children:
+        []
+  - Entity: 195084737174434982
+    Name: Right Hand Grip
+    Tag: ""
+    Active: true
+    EditorLocked: false
+    Canis::Transform:
+      active: true
+      position: [0.02, 0.048, -0.055]
+      rotation: [0, -0, 0]
+      scale: [1, 1, 1]
+      parent: 5983660402222691547
+      children:
+        []
+  - Entity: 14870346198615374376
+    Name: Left Hand Grip
+    Tag: ""
+    Active: true
+    EditorLocked: false
+    Canis::Transform:
+      active: true
+      position: [-0.028, 0.13, -0.19]
+      rotation: [0, -0, 0]
+      scale: [1, 1, 1]
+      parent: 5983660402222691547
+      children:
+        []

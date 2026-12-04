@@ -1,3 +1,6 @@
+inputAsset: project_settings/input.canis
+tags:
+  []
 gameName: DListers
 gameVersion: 0.0.0
 assetVersion: 0.0.0
@@ -7,25 +10,22 @@ frameLimit: 120
 frameLimitEditor: 120
 overrideSeed: false
 seed: 0
-volume: 1
+volume: 0.4060606
 musicVolume: 1
 sfxVolume: 1
 mute: false
 editor: true
 syncMode: 0
+gpuPreference: 2
 iconUUID: 8708093225096235882
 launchScene: 912345678901234568
 launchExecutablePath: ""
 launchWorkingDirectory: ""
 launchArguments: ""
-editorWindowWidth: 1280
-editorWindowHeight: 720
+editorWindowWidth: 1920
+editorWindowHeight: 1140
 targetGameWidth: 1280
 targetGameHeight: 720
-inputAsset: project_settings/input.canis
-tags:
-  []
 windowMode: 0
-gpuPreference: 2
 windowResizable: true
 windowStartMaximized: false

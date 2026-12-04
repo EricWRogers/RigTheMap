@@ -148,10 +148,35 @@ const PlayerMotion::SampledPlayer *PlayerMotion::Find(const Frame &_frame, std::
     return it != _frame.players.end() && it->id == _id ? &*it : nullptr;
 }
 
+bool PlayerMotion::MatchesLatest(const Player &_player, Phase _phase, int _round) const
+{
+    if (m_frames.empty() || _phase != m_phase || _round != m_round)
+        return false;
+    const auto *latest = Find(m_frames.back(), _player.id);
+    return latest && latest->deaths == _player.deaths && latest->team == _player.team &&
+           latest->alive == (_player.health > 0);
+}
+
+bool PlayerMotion::CanMove(std::uint32_t _id) const
+{
+    if (m_frames.empty() || (m_phase != Phase::Build && m_phase != Phase::Fight))
+        return false;
+    const auto *latest = Find(m_frames.back(), _id);
+    return latest && latest->alive;
+}
+
+std::optional<Vec3> PlayerMotion::LatestFeet(std::uint32_t _id) const
+{
+    if (!m_frames.empty())
+        if (const auto *latest = Find(m_frames.back(), _id))
+            return latest->pose.position;
+    return std::nullopt;
+}
+
 PlayerPose PlayerMotion::Sample(const Player &_player, Phase _phase, int _round) const
 {
     const PlayerPose current{_player.position, _player.input, _player.grounded};
-    if (m_frames.empty() || _phase != m_phase || _round != m_round)
+    if (!MatchesLatest(_player, _phase, _round))
         return current;
 
     const double tick = m_renderTick;
@@ -166,8 +191,6 @@ PlayerPose PlayerMotion::Sample(const Player &_player, Phase _phase, int _round)
                _p->alive == (_player.health > 0);
     };
     const auto *latest = Find(m_frames.back(), _player.id);
-    if (!sameLife(latest))
-        return current;
     if (!sameLife(from) || !sameLife(to) || Distance(from->pose.position, to->pose.position) > 2.f ||
         Distance(to->pose.position, latest->pose.position) > 2.f)
         return latest->pose;

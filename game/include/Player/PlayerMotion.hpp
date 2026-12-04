@@ -3,6 +3,7 @@
 #include <Player/Player.hpp>
 #include <Rounds.hpp>
 #include <deque>
+#include <optional>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -26,6 +27,9 @@ class PlayerMotion
     bool Restore(std::string_view _snapshot, double _tick);
     void Advance(float _deltaTime);
     PlayerPose Sample(const Player &_player, Phase _phase, int _round) const;
+    bool MatchesLatest(const Player &_player, Phase _phase, int _round) const;
+    bool CanMove(std::uint32_t _id) const;
+    std::optional<Vec3> LatestFeet(std::uint32_t _id) const;
 
   private:
     struct SampledPlayer

@@ -38,6 +38,7 @@ class NetworkGame
     PlayerMotion &Motion() { return m_motion; }
     void StageInput(Detail::MoveIntent _input);
     std::optional<Vec3> PredictedFeet(float _deltaTime);
+    std::optional<Vec3> LatestCameraFeet() const;
 
   private:
     struct Pending
@@ -51,7 +52,7 @@ class NetworkGame
     double m_accumulator = 0;
     float m_assemblyAge = 0;
     std::uint64_t m_motionRevision = 0;
-    double m_lastMotionTick = 0;
+    double m_lastMotionTick = 0, m_lastSnapshotTick = 0;
     Wire::Assembly m_motionAssembly;
     double m_tick = 0;
     PlayerMotion m_motion;
@@ -67,4 +68,5 @@ class NetworkGame
     void Tick(float _deltaTime, std::uint32_t _local);
     void UpdatePrediction(std::uint32_t _local, float _deltaTime);
     bool PredictionReady() const;
+    bool HasNewerMovement(std::uint32_t _local) const;
 };

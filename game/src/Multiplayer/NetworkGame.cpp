@@ -148,11 +148,30 @@ bool NetworkGame::PredictionReady() const
 
 std::optional<Vec3> NetworkGame::PredictedFeet(float _deltaTime)
 {
-    if (!net.IsClient() || !PredictionReady() || (state.phase != Phase::Build && state.phase != Phase::Fight))
+    if (!net.IsClient() || !PredictionReady() || HasNewerMovement(net.GetLocalClientId()) ||
+        (state.phase != Phase::Build && state.phase != Phase::Fight))
         return std::nullopt;
     auto input = m_stagedInput;
     input.jump = input.jump || m_jumpPending;
     return m_prediction.View(state, input, _deltaTime);
+}
+
+bool NetworkGame::HasNewerMovement(std::uint32_t _local) const
+{
+    if (!m_motionRevision || m_lastMotionTick < m_lastSnapshotTick ||
+        m_tick - m_lastMotionTick > .2 * PlayerMotion::tickRate)
+        return false;
+
+    const auto player = state.players.find(_local);
+    return player == state.players.end() || !m_motion.MatchesLatest(player->second, state.phase, state.round);
+}
+
+std::optional<Vec3> NetworkGame::LatestCameraFeet() const
+{
+    const auto local = net.GetLocalClientId();
+    if (net.IsClient() && HasNewerMovement(local))
+        return m_motion.LatestFeet(local);
+    return std::nullopt;
 }
 
 void NetworkGame::UpdatePrediction(std::uint32_t _local, float _deltaTime)
@@ -160,18 +179,23 @@ void NetworkGame::UpdatePrediction(std::uint32_t _local, float _deltaTime)
     if (!m_hasStagedInput)
         return;
     const auto player = state.players.find(_local);
-    if (player == state.players.end() || player->second.health <= 0 ||
-        (state.phase != Phase::Build && state.phase != Phase::Fight))
+    const bool newerMovement = HasNewerMovement(_local);
+    const bool canPredict = !newerMovement && player != state.players.end() && player->second.health > 0 &&
+                            (state.phase == Phase::Build || state.phase == Phase::Fight);
+    if (!canPredict)
     {
         m_prediction = {};
         m_confirmedRevision = 0;
-        m_jumpPending = m_firePending = false;
-        return;
+        if (!newerMovement || !m_motion.CanMove(_local))
+        {
+            m_jumpPending = m_firePending = false;
+            return;
+        }
     }
 
     std::string ack, revisionText;
     std::uint64_t revision;
-    if (m_received > m_confirmedRevision && net.TryGetGameState("rtm_prediction", ack))
+    if (canPredict && m_received > m_confirmedRevision && net.TryGetGameState("rtm_prediction", ack))
     {
         std::istringstream packet(ack);
         if (packet >> revisionText && Number(revisionText, revision) && revision == m_received)
@@ -212,7 +236,7 @@ void NetworkGame::Reset()
     m_outgoing = m_inputSequence = m_revision = m_received = 0;
     m_accumulator = 0;
     m_assemblyAge = 0;
-    m_tick = m_lastMotionTick = 0;
+    m_tick = m_lastMotionTick = m_lastSnapshotTick = 0;
     m_motionRevision = 0;
     m_motionAssembly = {};
     m_motion = {};
@@ -446,6 +470,7 @@ void NetworkGame::Tick(float _dt, std::uint32_t _local)
                 {
                     state = std::move(next);
                     m_received = nextRevision;
+                    m_lastSnapshotTick = m_tick;
                     // Older hosts only publish full snapshots. Keep interpolating
                     // from those when a separate movement stream is unavailable.
                     if (!m_motionRevision || m_tick - m_lastMotionTick > .2 * PlayerMotion::tickRate)

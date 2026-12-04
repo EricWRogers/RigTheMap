@@ -1,8 +1,12 @@
 #include <Canis/App.hpp>
 #include <Multiplayer/NetworkGame.hpp>
+#include <algorithm>
+#include <array>
 #include <cassert>
+#include <chrono>
 #include <iostream>
 #include <sstream>
+#include <thread>
 namespace
 {
 std::uint64_t Revision(Canis::NetworkSession &_net, const char *_key)
@@ -87,11 +91,118 @@ void CheckLocalPrediction()
     prediction.Confirm(state, guest, 3);
     assert(!prediction.View(state, move, step));
 }
+
+void CheckRoundTwoCamera()
+{
+    using namespace Canis;
+    using namespace std::chrono_literals;
+    constexpr float step = 1.f / PlayerMotion::tickRate;
+    constexpr auto scene = "assets/native_arena.scene";
+    App app;
+    auto &transport = app.GetNetwork();
+    NetworkGame host(transport);
+    const auto seed = std::chrono::steady_clock::now().time_since_epoch().count();
+    auto port = static_cast<std::uint16_t>(40000 + seed % 20000);
+    for (int attempt = 0; attempt < 16 && !transport.Host(port, "Host", scene); ++attempt)
+        ++port;
+    assert(transport.IsHost());
+
+    std::array<NetworkSession, 3> peers{NetworkSession(app), NetworkSession(app), NetworkSession(app)};
+    std::array<NetworkGame, 3> guests{NetworkGame(peers[0]), NetworkGame(peers[1]), NetworkGame(peers[2])};
+    for (auto &peer : peers)
+        assert(peer.Join("127.0.0.1", port, "Guest", scene));
+
+    auto pumpGuests = [&] {
+        std::this_thread::sleep_for(1ms);
+        for (auto &guest : guests)
+        {
+            guest.net.Update(step);
+            guest.Update(step);
+        }
+    };
+    auto pump = [&] {
+        transport.Update(step);
+        host.Update(step);
+        pumpGuests();
+    };
+    auto waitFor = [&](auto _condition) {
+        for (int attempts = 0; attempts < 1000 && !_condition(); ++attempts)
+            pump();
+        assert(_condition());
+    };
+
+    waitFor([&] {
+        return std::ranges::all_of(guests, [](const auto &_guest) { return _guest.state.players.size() == 4; });
+    });
+    assert(host.state.players.size() == 4);
+    for (const auto &guest : guests)
+        assert(host.state.Action(guest.net.GetLocalClientId(), "ready", "1"));
+    host.state.config.buildSeconds = step;
+    host.state.config.lives = 1;
+    assert(host.state.Action(1, "start", ""));
+    waitFor([&] {
+        return std::ranges::all_of(guests, [](const auto &_guest) { return _guest.state.phase == Phase::Fight; });
+    });
+
+    auto &guest = guests.front();
+    const auto local = guest.net.GetLocalClientId();
+    guest.StageInput({});
+    waitFor([&] { return guest.PredictedFeet(0).has_value(); });
+    assert(!guest.LatestCameraFeet());
+
+    for (auto &[id, player] : host.state.players)
+        if (player.team == 1)
+        {
+            player.health = 0;
+            player.lives = 0;
+        }
+    host.state.Tick(step);
+    assert(host.state.round == 2 && host.state.phase == Phase::Build);
+
+    // Drop the full state during the transition while delivering real movement
+    // packets to a client that still has a valid prediction for round one.
+    auto motionRevision = Revision(transport, "rtm_move_0");
+    auto sendMovement = [&] {
+        const auto packet = Wire::Pack(++motionRevision, PlayerMotion::Snapshot(host.state));
+        assert(packet.size() == 1);
+        transport.PublishGameState("rtm_move_0", packet.front());
+        pumpGuests();
+    };
+    for (int i = 0; i < 60 && !guest.LatestCameraFeet(); ++i)
+        sendMovement();
+    const auto spawn = guest.LatestCameraFeet();
+    assert(guest.state.round == 1 && spawn && !guest.PredictedFeet(0));
+    assert(Distance(*spawn, host.state.players.at(local).position) < .001f);
+
+    Detail::MoveIntent move{};
+    move.strafe = 1;
+    guest.StageInput(move);
+    bool forwarded = false;
+    for (int i = 0; i < 30; ++i)
+    {
+        sendMovement();
+        transport.Update(step);
+        for (const auto &action : transport.ConsumeGameActions())
+            if (action.senderClientId == local && action.payload.find(" input ") != std::string::npos)
+                forwarded = true;
+        assert(host.state.Action(local, "input", FormatInput(move)));
+        host.state.Tick(step);
+    }
+    const auto moving = guest.LatestCameraFeet();
+    assert(forwarded && moving && Distance(*moving, *spawn) > .25f);
+    assert(guest.state.round == 1 && !guest.PredictedFeet(0));
+    const auto &stale = guest.state.players.at(local);
+    assert(guest.Motion().Sample(stale, guest.state.phase, guest.state.round).position == stale.position);
+    assert(Distance(*moving, stale.position) > .25f);
+    waitFor([&] { return guest.state.round == 2 && guest.PredictedFeet(0).has_value(); });
+    assert(!guest.LatestCameraFeet());
+}
 }
 int main()
 {
     CheckInterpolation();
     CheckLocalPrediction();
+    CheckRoundTwoCamera();
     Canis::App app;
     auto &net = app.GetNetwork();
     NetworkGame game(net);

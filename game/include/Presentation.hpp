@@ -40,7 +40,8 @@ class Presentation
         return m_rigRoot ? m_rigRoot.GetScript<PlayerController>() : nullptr;
     }
     void Draw(const Simulation &_match, uint32_t _local, const MenuFrame &_menu, bool _showMenu,
-              Canis::Vector2 _look, const std::string &_notice, float _deltaTime, PlayerMotion *_motion, bool _guest, std::optional<Canis::Vector3> _predictedFeet);
+              Canis::Vector2 _look, const std::string &_notice, float _deltaTime, PlayerMotion *_motion, bool _guest,
+              std::optional<Canis::Vector3> _predictedFeet, std::optional<Canis::Vector3> _latestCameraFeet);
 
   private:
     Canis::App &m_app;
