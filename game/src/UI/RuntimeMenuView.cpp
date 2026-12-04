@@ -79,12 +79,16 @@ void Runtime::DrawScreen(std::uint32_t _id, float _deltaTime)
         if (m_joining)
         {
             row("Join with code", "Join with Code");
+#ifndef __EMSCRIPTEN__
             row("Join by address", "Join by Address");
+#endif
         }
         else
         {
             row("Create relay lobby", "Create Relay Lobby");
+#ifndef __EMSCRIPTEN__
             row("Create LAN lobby", "Create LAN Lobby");
+#endif
         }
         row("Back", "Back");
         break;
@@ -95,11 +99,14 @@ void Runtime::DrawScreen(std::uint32_t _id, float _deltaTime)
         row("Player name", "");
         if (m_connectionMode != 0)
             row("Address", "");
+#ifndef __EMSCRIPTEN__
         row("Port", "");
+#endif
         if (m_connectionMode == 3)
             row("Join code", "");
-        row("Connect", m_connectionMode % 2 ? "Join Game" : "Create Game");
-        row("Back", "Back");
+        row("Connect", m_networkSession ? "Connecting..." : m_connectionMode % 2 ? "Join Game" : "Create Game",
+            !m_networkSession);
+        row("Back", m_networkSession ? "Cancel" : "Back");
         break;
     }
     case Screen::Lobby:

@@ -42,7 +42,12 @@ void ConnectionMenu::Connect(const UIActionContext &_context)
 void ConnectionMenu::BackToConnectionModes(const UIActionContext &_context)
 {
     if (auto *game = Runtime::ForMenuAction(_context))
-        game->OpenScreen(MenuScreen::Multiplayer);
+    {
+        if (game->m_networkSession)
+            game->LeaveSession(MenuScreen::Multiplayer);
+        else
+            game->OpenScreen(MenuScreen::Multiplayer);
+    }
 }
 
 void ConnectionMenu::BackToMainMenu(const UIActionContext &_context)

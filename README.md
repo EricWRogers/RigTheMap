@@ -62,8 +62,8 @@ level from **Map Name**. **Create** and **Join** support LAN and CanisRelay.
 **Primary Weapons**, choose which weapons can be assigned in hosted and local
 matches. Turn all four off for pistol-only combat. In the
 lobby, choose a team and ready up before the host starts. Direct sessions use
-the host address and UDP port. Relay sessions use the relay address, UDP port
-and join code.
+the host address and UDP port. Desktop relay sessions use the relay address,
+UDP port and join code. Browser players use WebRTC and the same room codes.
 
 The rotation includes GameScene, JoshScene, Farm, IndieFest and Plaza. Each round
 starts with 40 seconds to place structures. The default is three placements and
@@ -236,6 +236,24 @@ python3 scripts/package-itch-web.py build-web-release/web build/RigTheMap-itch.z
 
 Pass the folder containing `index.html`. The packager splits large data files
 and checks itch.io's per-file and total extracted size limits.
+
+### Browser multiplayer
+
+Choose **Create Relay Lobby** or **Join with Code** in the Web build. Either a
+browser or a desktop player can host the same lobby. The player's game still
+runs the match. CanisRelay forwards packets between browser transports and
+desktop UDP. The browser tries WebRTC first and falls back to secure WebSocket
+if the WebRTC connection cannot be established.
+
+Set `MatchDirector.webRelayAddress` in the startup scene to the HTTPS base URL
+of the relay signaling endpoint. Canis posts to `/webrtc/offer` on that URL.
+The default RigTheMap scene uses `https://ericwrogers.com`. Desktop builds use
+`MatchDirector.relayAddress` and the separate UDP port. For local development,
+enter `http://127.0.0.1:8080` as the browser's relay address and run CanisRelay
+with local signaling enabled.
+
+Keep the browser host's tab visible while running a match. Browsers can pause
+the simulation loop in background tabs.
 
 ## Prefabs
 

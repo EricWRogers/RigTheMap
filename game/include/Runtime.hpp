@@ -35,7 +35,7 @@ class Runtime
     std::vector<std::string> m_visibleRows;
     const char *ScreenName() const;
     void OpenScreen(Screen);
-    void LeaveSession();
+    void LeaveSession(Screen _next = Screen::MainMenu);
     int m_focusedRow = 0, m_selectedMap = 0;
     void ChooseConnectionMode(int _mode);
     void AdjustMenuVolume(int _channel, const Canis::UIActionContext &_context);

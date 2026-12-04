@@ -1,4 +1,5 @@
 [OPENGL VERSION]
+[CANIS SHADOW SAMPLING]
 // Source-derived SG_SMEO_Master material adapter; generated.
 [CANIS DIRECT LIGHTING]
 [CANIS PROBE LIGHTING]
@@ -118,22 +119,8 @@ float ComputeDirectionalShadow(vec3 n, vec3 lightDir)
     if (projCoords.z > 1.0)
         return 0.0;
 
-    float currentDepth = projCoords.z;
     float bias = max(0.0008 * (1.0 - dot(n, lightDir)), 0.0006);
-    vec2 texelSize = 1.0 / vec2(textureSize(directionalShadowMap, 0));
-    float shadow = 0.0;
-
-    for (int y = -1; y <= 1; ++y)
-    {
-        for (int x = -1; x <= 1; ++x)
-        {
-            vec2 offset = vec2(float(x), float(y)) * texelSize;
-            float sampleDepth = texture(directionalShadowMap, projCoords.xy + offset).r;
-            shadow += (currentDepth - bias > sampleDepth) ? 1.0 : 0.0;
-        }
-    }
-
-    return shadow / 9.0;
+    return CanisSampleDirectionalShadow(directionalShadowMap, projCoords, bias);
 }
 
 void main()

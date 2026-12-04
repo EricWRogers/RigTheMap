@@ -54,6 +54,10 @@ bool Runtime::Initialize()
     if (!director->ReadAssets(m_assets))
         return false;
     m_connection.relayAddress = director->relayAddress;
+#ifdef __EMSCRIPTEN__
+    if (!director->webRelayAddress.empty())
+        m_connection.relayAddress = director->webRelayAddress;
+#endif
     ApplyTuning(m_game.state);
     m_game.state.ConfigureMap(maps[m_selectedMap].name);
     if (m_demo || m_validating || std::getenv("RTM_LOCAL"))
@@ -148,8 +152,15 @@ void Runtime::UpdateSession()
     if (m_networkSession && m_game.net.IsOffline())
     {
         auto reason = m_game.net.GetLastNetworkError();
-        LeaveSession();
+        const auto retryScreen = m_screen == Screen::Connect ? Screen::Connect : Screen::MainMenu;
+        LeaveSession(retryScreen);
         m_message = reason.empty() ? "Session disconnected" : reason;
+    }
+    else if (m_networkSession && m_screen == Screen::Connect &&
+             m_game.net.GetLobbyCode() && m_game.net.GetLocalClientId())
+    {
+        m_message.clear();
+        OpenScreen(Screen::Lobby);
     }
     if (m_game.net.IsHost())
     {

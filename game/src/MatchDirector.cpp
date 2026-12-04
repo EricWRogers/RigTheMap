@@ -30,6 +30,7 @@ template<> void Canis::EditorExports<MatchDirector>::Register(Canis::ScriptConf&
     REGISTER_PROPERTY(matchDirectorConfig, MatchDirector, buildSeconds);
     REGISTER_PROPERTY(matchDirectorConfig, MatchDirector, respawnSeconds);
     REGISTER_PROPERTY(matchDirectorConfig, MatchDirector, relayAddress);
+    REGISTER_PROPERTY(matchDirectorConfig, MatchDirector, webRelayAddress);
 }
 // CANIS EDITOR EXPORTS END MatchDirector
 namespace

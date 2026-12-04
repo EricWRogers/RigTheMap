@@ -56,6 +56,7 @@ class MatchDirector : public Canis::ScriptableEntity
     CANIS_EDITOR_EXPORT float buildSeconds = 40;
     CANIS_EDITOR_EXPORT float respawnSeconds = 5;
     CANIS_EDITOR_EXPORT std::string relayAddress = "127.0.0.1";
+    CANIS_EDITOR_EXPORT std::string webRelayAddress;
 
     bool ReadAssets(MatchAssets &_assets) const;
 };

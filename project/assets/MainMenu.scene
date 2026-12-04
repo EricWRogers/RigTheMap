@@ -96,6 +96,7 @@ Entities:
       buildSeconds: 40
       respawnSeconds: 5
       relayAddress: 64.250.39.72
+      webRelayAddress: https://ericwrogers.com
   - Entity: 16576076112829090164
     Name: Rifle definition
     Tag: ""

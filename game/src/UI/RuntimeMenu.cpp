@@ -57,7 +57,7 @@ void Runtime::OpenScreen(Screen _next)
         }
     }
 }
-void Runtime::LeaveSession()
+void Runtime::LeaveSession(Screen _next)
 {
     m_game.net.Disconnect();
     m_game.Reset();
@@ -69,14 +69,22 @@ void Runtime::LeaveSession()
     m_previousPhase = 0;
     m_game.state.ConfigureMap(maps[m_selectedMap].name);
     m_message = "";
-    OpenScreen(Screen::MainMenu);
+    OpenScreen(_next);
 }
 
 void Runtime::Connect(int _mode)
 {
+    if (m_screen == Screen::Connect && m_networkSession)
+        return;
+    if (_mode >= 2 && m_screen != Screen::Connect)
+    {
+        m_connectionMode = _mode;
+        OpenScreen(Screen::Connect);
+    }
     SaveConnectionFields();
-    int port = 0;
+    int port = 7777;
     uint32_t code = 0;
+#ifndef __EMSCRIPTEN__
     try
     {
         size_t n;
@@ -89,6 +97,7 @@ void Runtime::Connect(int _mode)
         m_message = "Port must be 1-65535";
         return;
     }
+#endif
     Simulation validator;
     if (!validator.Add(1, m_connection.playerName))
     {
@@ -132,13 +141,16 @@ void Runtime::Connect(int _mode)
     // the real host scene. A requested map is not yet a loaded map.
     if (ok && _mode == 0)
         m_loadedPath = target;
-    if (ok)
+    if (ok && _mode < 2)
     {
         m_screen = Screen::Lobby;
         m_focusedRow = 0;
         m_menu = true;
     }
-    m_message = ok ? "Waiting for players / handshake" : m_game.net.GetLastNetworkError();
+    m_message = ok
+        ? (_mode == 2 ? "Connecting to relay to create room..." :
+           _mode == 3 ? "Connecting to relay to join room..." : "Waiting for players")
+        : m_game.net.GetLastNetworkError();
 }
 
 void Runtime::ToggleReady(std::uint32_t _id)
@@ -240,7 +252,12 @@ void Runtime::UpdateMenus(bool _inputFieldHandledKey)
         else if (m_screen == Screen::Pause)
             OpenScreen(Screen::Gameplay);
         else if (m_screen == Screen::Connect)
-            OpenScreen(Screen::Multiplayer);
+        {
+            if (m_networkSession)
+                LeaveSession(Screen::Multiplayer);
+            else
+                OpenScreen(Screen::Multiplayer);
+        }
         else if (m_screen == Screen::Settings)
             OpenScreen(m_settingsReturn);
         else if (m_screen == Screen::LevelSelect)
