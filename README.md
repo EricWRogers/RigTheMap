@@ -223,6 +223,17 @@ CANIS_SKIP_EMSDK_BOOTSTRAP=1 JOBS=24 ./scripts/build-web.sh web-release
 The template includes a generic Emscripten shell and IDBFS persistence setup in
 `project/web/`. Customize the HTML title and loading presentation for the game.
 
+The editor's **Release Build** dialog adds `itch-upload.zip` to the Web
+output folder when the export fits itch.io's limits. To package an existing
+web export manually, run:
+
+```bash
+python3 scripts/package-itch-web.py build-web-release/web build/RigTheMap-itch.zip
+```
+
+Pass the folder containing `index.html`. The packager splits large data files
+and checks itch.io's per-file and total extracted size limits.
+
 ## Prefabs
 
 Prefab instances retain a source link in the editor. **Rebuild All Prefabs In
