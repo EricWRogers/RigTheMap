@@ -18,8 +18,6 @@ launchScene: 912345678901234568
 launchExecutablePath: ""
 launchWorkingDirectory: ""
 launchArguments: ""
-editorWindowWidth: 1280
-editorWindowHeight: 720
 targetGameWidth: 1280
 targetGameHeight: 720
 inputAsset: project_settings/input.canis
