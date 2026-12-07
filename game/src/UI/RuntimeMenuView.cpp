@@ -202,6 +202,6 @@ void Runtime::DrawScreen(std::uint32_t _id, float _deltaTime)
         m_menuMusicPlaying = playMusic;
     }
     m_view.Draw(state, _id, frame, m_menu || state.phase == Phase::Lobby, {m_yaw, m_pitch},
-                m_placementNotice, _deltaTime, m_game.net.IsOffline() ? nullptr : &m_game.Motion(),
+                _deltaTime, m_game.net.IsOffline() ? nullptr : &m_game.Motion(),
                 m_game.net.IsClient(), m_game.PredictedFeet(_deltaTime), m_game.LatestCameraFeet());
 }

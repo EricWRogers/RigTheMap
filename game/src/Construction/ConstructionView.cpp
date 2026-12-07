@@ -4,6 +4,7 @@
 #include <Construction/ConstructionView.hpp>
 #include <Effects/EffectEmitter.hpp>
 #include <MatchDirector.hpp>
+#include <Construction/ConstructionRules.hpp>
 #include <Simulation.hpp>
 
 using namespace Canis;
@@ -51,7 +52,7 @@ void ConstructionView::Show(const Simulation &_match, const MatchAssets &_assets
     auto aim = *_builder;
     aim.input.yaw = _look.x;
     aim.input.pitch = _look.y;
-    if (const auto preview = _match.PreviewPlacement(aim))
+    if (const auto preview = ConstructionRules::Preview(_match, aim))
     {
         ShowPiece(m_preview, *preview, _assets, true);
         if (IsPresentationTracing())

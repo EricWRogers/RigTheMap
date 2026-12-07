@@ -239,6 +239,10 @@ bool Runtime::PrepareScene()
             if (m_practice)
                 PracticeTick(_step);
         });
+        auto &tool = *m_view.BuildTool();
+        tool.scrollRequested.Connect([this](int _direction) { Send("scroll", std::to_string(_direction)); });
+        tool.rotationRequested.Connect([this](int _direction) { Send("rotate", std::to_string(_direction)); });
+        tool.placementRequested.Connect([this] { Send("place"); });
         WireWorld();
         if (m_pendingPractice >= 0)
         {
@@ -266,9 +270,6 @@ void Runtime::Update(float _dt)
     }
     _dt = Clamp(_dt, 0.f, .1f);
     m_clock += _dt;
-    m_placementNoticeTime = Max(0.f, m_placementNoticeTime - _dt);
-    if (m_placementNoticeTime == 0)
-        m_placementNotice.clear();
     UpdateSession();
     if (!PrepareScene())
         return;

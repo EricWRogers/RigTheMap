@@ -1,8 +1,38 @@
 #include <Multiplayer/NetworkGame.hpp>
 #include <cassert>
 #include <iostream>
+static void CheckCommandQueue()
+{
+    Canis::NetworkCommandQueue queue;
+    unsigned failures = 0;
+    assert(queue.Enqueue("place", ""));
+    assert(queue.Enqueue("place", ""));
+    assert(queue.Enqueue("reload", ""));
+
+    const auto *command = queue.Update(0.f, failures);
+    assert(command && command->sequence == 1 && command->name == "place");
+    assert(!queue.Update(.05f, failures));
+    command = queue.Update(.06f, failures);
+    assert(command && command->sequence == 1);
+
+    queue.Acknowledge(1);
+    command = queue.Update(0.f, failures);
+    assert(command && command->sequence == 2 && command->name == "reload");
+    queue.Acknowledge(2);
+    assert(!queue.Update(0.f, failures) && failures == 0);
+
+    for (int i = 0; i < 32; ++i)
+        assert(queue.Enqueue("request", std::to_string(i)));
+    assert(!queue.Enqueue("overflow", ""));
+    assert(!queue.Update(8.01f, failures) && failures == 32);
+    assert(queue.Enqueue("request", "next"));
+    command = queue.Update(0.f, failures);
+    assert(command && command->sequence == 35);
+}
+
 int main()
 {
+    CheckCommandQueue();
     using namespace Wire;
     std::string data(65536, 'x');
     data.replace(100, 6, "|;,\"\\\n");

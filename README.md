@@ -133,24 +133,25 @@ Press Delete to clear an existing value while the field has focus.
 
 ## Port structure
 
-- [Simulation](game/src/Simulation.cpp) owns health, movement,
-  construction, combat, round deadlines and respawns.
-  [Runtime](game/src/Runtime.cpp) connects those rules to the
-  native Canis scene and input systems. Static world queries use Canis
-  raycasts. Placed structures use editable bounds for authoritative collision.
-- [PlayerController](game/src/Player/PlayerController.cpp) reads input in
-  `Update` and drives the host and offline simulation in `FixedUpdate`.
-  [WeaponController](game/src/Weapons/WeaponController.cpp) handles viewmodel
-  motion and scene-owned feedback using the SuperPupUtilities TimerManager.
-  [ConstructionTool](game/src/Construction/ConstructionTool.cpp) explains placement
-  rejections to the local player.
-- [NetworkGame](game/src/Multiplayer/NetworkGame.cpp) uses Canis NetworkSession for
-  direct and relay play. The host validates commands, publishes movement at
-  120 Hz, and sends full match snapshots at up to 60 Hz. Large snapshots are
-  paced by size, and visual events are sent for a short time. Remote players
-  interpolate with a two-tick buffer of about 16.7 ms.
-  Placement transforms are sent until every client acknowledges them.
-  Later snapshots still report health-pickup availability.
+- [Simulation](game/src/Simulation.cpp) sets the order of the host and offline
+  gameplay update. For individual rules, open
+  [rounds](game/src/Match/RoundRules.cpp), [health](game/src/Player/MatchHealth.cpp),
+  [weapons](game/src/Weapons/MatchCombat.cpp), or
+  [the shark projectile](game/src/Weapons/SharkProjectile.cpp).
+- Start at [ConstructionTool](game/src/Construction/ConstructionTool.cpp) to
+  follow placement. It checks the local preview and emits a request. The host
+  checks it again in [ConstructionRules](game/src/Construction/ConstructionRules.cpp),
+  then [ConstructionView](game/src/Construction/ConstructionView.cpp) shows the
+  confirmed prefab. The definition's editable bounds supply collision.
+- [NetworkGame](game/src/Multiplayer/NetworkGame.cpp) handles the host and guest
+  updates. [MatchActions](game/src/Multiplayer/MatchActions.cpp) turns received
+  commands into gameplay calls. [MatchSnapshot](game/src/Multiplayer/MatchSnapshot.cpp)
+  encodes and validates current match state. Canis supplies the command retry
+  queue and snapshot framing for both direct and relay play.
+  The host sends movement at 120 Hz and match snapshots at up to 60 Hz.
+  Remote players interpolate with a two-tick buffer of about 16.7 ms.
+  Clients acknowledge placement transforms, and later snapshots still report
+  health-pickup availability.
 - [Presentation](game/src/Presentation.cpp) spawns the player, HUD,
   and menu, then connects their live instances.
   [CombatFeedback](game/src/Effects/CombatFeedback.cpp) plays confirmed combat

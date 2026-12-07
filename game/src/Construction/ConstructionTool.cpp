@@ -1,5 +1,7 @@
 #include <Canis/ConfigHelper.hpp>
 #include <Construction/ConstructionTool.hpp>
+#include <Construction/ConstructionRules.hpp>
+#include <Player/PlayerController.hpp>
 #include <Simulation.hpp>
 using namespace Canis;
 
@@ -14,6 +16,29 @@ namespace
 ScriptConf constructionToolConfig;
 }
 
+void ConstructionTool::Update(float _deltaTime)
+{
+    m_noticeTime = Max(0.f, m_noticeTime - Clamp(_deltaTime, 0.f, .1f));
+    if (m_noticeTime == 0)
+        m_notice.clear();
+}
+
+void ConstructionTool::ReadInput(const PlayerInput &_input, const Simulation &_match, const Player &_player,
+                                 Vector2 _aim)
+{
+    if (_input.selection != 0)
+        scrollRequested.Emit(_input.selection);
+    rotationRequested.Emit(_input.rotation);
+
+    if (!_input.place)
+        return;
+
+    m_notice = PlacementProblem(_match, _player, _aim);
+    m_noticeTime = noticeSeconds;
+    if (m_notice.empty())
+        placementRequested.Emit();
+}
+
 const char *ConstructionTool::PlacementProblem(const Simulation &_match, const Player &_player,
                                                Vector2 _aim) const
 {
@@ -24,7 +49,7 @@ const char *ConstructionTool::PlacementProblem(const Simulation &_match, const P
     Player preview = _player;
     preview.input.yaw = _aim.x;
     preview.input.pitch = _aim.y;
-    return _match.PreviewPlacement(preview) ? "" : "Aim at a surface to place";
+    return ConstructionRules::Preview(_match, preview) ? "" : "Aim at a surface to place";
 }
 
 void RegisterConstructionToolScript(App &_app)

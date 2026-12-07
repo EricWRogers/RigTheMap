@@ -1,24 +1,12 @@
 #pragma once
 #include <Canis/Network.hpp>
+#include <Canis/NetworkCommandQueue.hpp>
+#include <Canis/NetworkStateStream.hpp>
 #include <Simulation.hpp>
 #include <Multiplayer/LocalPrediction.hpp>
 #include <Player/PlayerMotion.hpp>
-#include <deque>
-// Application fragmentation stays below the legacy relay datagram limit and never
-// exposes serialized punctuation to NetworkSession's SanitizeToken.
-namespace Wire
-{
-constexpr size_t maxBytes = 65536, chunkBytes = 480;
-constexpr size_t maxChunks = (maxBytes + chunkBytes - 1) / chunkBytes;
-std::vector<std::string> Pack(uint64_t _revision, const std::string &_data);
-struct Assembly
-{
-    uint64_t pending = 0, checksum = 0;
-    size_t bytes = 0, count = 0;
-    std::vector<std::string> chunks;
-    bool Accept(const std::string &_packet, uint64_t &_revision, std::string &_complete);
-};
-} // namespace Wire
+#include <set>
+namespace Wire = Canis::NetworkStateStream;
 std::string FormatInput(const Detail::MoveIntent &_input);
 
 class NetworkGame
@@ -41,14 +29,8 @@ class NetworkGame
     std::optional<Vec3> LatestCameraFeet() const;
 
   private:
-    struct Pending
-    {
-        uint64_t sequence;
-        std::string command, payload;
-        float age = 0, retry = 0;
-    };
-    std::deque<Pending> m_pending;
-    uint64_t m_outgoing = 0, m_inputSequence = 0, m_revision = 0, m_received = 0;
+    Canis::NetworkCommandQueue m_commands;
+    uint64_t m_inputSequence = 0, m_revision = 0, m_received = 0;
     double m_accumulator = 0;
     float m_assemblyAge = 0;
     double m_nextSnapshotTick = 0;
@@ -74,6 +56,13 @@ class NetworkGame
     double m_confirmedTick = 0;
 
     void Tick(float _deltaTime, std::uint32_t _local);
+    void UpdateCommands(float _deltaTime, std::uint32_t _local);
+    void UpdateHost(float _deltaTime, std::uint32_t _local);
+    std::set<std::uint32_t> UpdateRoster();
+    void ApplyCommands(const std::set<std::uint32_t> &_connected, std::uint32_t _local);
+    void ExpireInputs(float _deltaTime);
+    void PublishSnapshots(const std::set<std::uint32_t> &_connected, std::uint32_t _local);
+    void UpdateGuest(float _deltaTime, std::uint32_t _local);
     void AcknowledgePlacements(std::uint32_t _sender, const std::string &_payload);
     void UpdatePrediction(std::uint32_t _local, float _deltaTime);
     bool PredictionReady() const;

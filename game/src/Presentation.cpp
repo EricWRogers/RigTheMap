@@ -77,7 +77,7 @@ void Presentation::ActivateMenu(std::string_view _row, std::string_view _directi
 }
 
 void Presentation::Draw(const Simulation &_match, uint32_t _local, const MenuFrame &_menu, bool _showMenu,
-                        Vector2 _look, const std::string &_notice, float _deltaTime, PlayerMotion *_motion, bool _guest,
+                        Vector2 _look, float _deltaTime, PlayerMotion *_motion, bool _guest,
                         std::optional<Vector3> _predictedFeet, std::optional<Vector3> _latestCameraFeet)
 {
     if (!IsReady())
@@ -135,6 +135,8 @@ void Presentation::Draw(const Simulation &_match, uint32_t _local, const MenuFra
     if (countdown != m_previousCountdown && countdown >= 1 && countdown <= 3)
         PlayCue("build-countdown", m_assets.countdownSound);
     m_previousCountdown = countdown;
-    m_hudRoot.GetScript<GameHud>()->Show(_match, player, _notice, visible);
+    static const std::string emptyNotice;
+    const auto *tool = BuildTool();
+    m_hudRoot.GetScript<GameHud>()->Show(_match, player, tool ? tool->Notice() : emptyNotice, visible);
     m_menuRoot.GetScript<MatchMenu>()->Show(_match, _menu, _showMenu);
 }

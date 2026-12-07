@@ -49,10 +49,9 @@ class Simulation
     bool ConfigureMap(std::string_view _name);
     bool Add(uint32_t _id, const std::string &_name);
     void Remove(uint32_t _id);
-    bool Action(uint32_t _sender, const std::string &_action, const std::string &_payload);
+    bool Action(uint32_t _sender, std::string_view _action, const std::string &_payload);
     void Tick(float _dt);
     void PredictMovement(Player &_player, float _dt) const;
-    std::optional<Block> PreviewPlacement(const Player &_player) const;
     std::string Snapshot() const;
     std::string NetworkSnapshot(PlacementSnapshot _placements = {}) const;
     bool Restore(const std::string &_data, PlacementSnapshot *_placements = nullptr);
@@ -69,15 +68,22 @@ class Simulation
     void StrikeHammer(Player &);
     void Spawn(Player &_p);
     void ResetPlayers();
+    void UpdateRound(float _deltaTime);
+    void UpdatePlayer(Player &_player, float _deltaTime);
+    bool SetReady(Player &_player, bool _ready);
+    bool SelectTeam(Player &_player, int _team);
+    bool StartMatch(std::uint32_t _sender);
+    bool ReturnToLobby(std::uint32_t _sender);
+    bool SelectWeapon(Player &_player, int _weapon);
+    bool Reload(Player &_player);
+    void UpdateWeapon(Player &_player, float _deltaTime);
+    void UpdateProjectiles(float _deltaTime);
     void Shoot(Player &_p);
     Player::Surface SurfaceAt(const Player &_player) const;
     void MovePlayer(Player &_player, Player::Surface _surface, float _dt) const;
     void ResolveBlock(Player &_player, const Block &_block, Vec3 _old) const;
-    void Damage(Player &_target, float _amount, Player *_attacker = nullptr);
     Player *RayPlayer(uint32_t _shooter, Vec3 _origin, Vec3 _direction, float &_distance, float _radius = 0);
     float GeometryRay(Vec3 _origin, Vec3 _direction, float _distance, float _radius = 0) const;
-    std::optional<Block> ResolvePlacement(const Player &_player, int _kind, Vec3 _origin, Vec3 _direction,
-                                          std::optional<float> _requestedDistance) const;
     void CheckWinner();
     void PushCombatEvent(CombatEvent _event);
 };

@@ -59,8 +59,6 @@ class Runtime
     float m_yaw = 0, m_pitch = 0, m_clock = 0;
     float m_nextConfigBroadcast = 0;
     std::array<int, 3> m_publishedConfig{};
-    std::string m_placementNotice;
-    float m_placementNoticeTime = 0;
     int m_previousPhase = 0, m_menuActions = 0;
     unsigned m_groundHits = 0, m_wallHits = 0, m_blockedMoves = 0, m_groundedMoves = 0;
     void Connect(int);

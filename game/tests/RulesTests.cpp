@@ -1,3 +1,6 @@
+#include <Canis/App.hpp>
+#include <Construction/ConstructionTool.hpp>
+#include <Player/PlayerController.hpp>
 #include <Simulation.hpp>
 #include <cmath>
 #include <iostream>
@@ -612,6 +615,48 @@ void saturatingStats()
         }
     }
 }
+void ConstructionToolEvents()
+{
+    Canis::App app;
+    auto entity = app.scene.CreateEntity("Construction tool");
+    ConstructionTool tool(entity);
+    tool.noticeSeconds = .1f;
+
+    Simulation match;
+    CHECK(match.Add(1, "Host"));
+    CHECK(match.Action(1, "start", ""));
+    auto &player = match.players.at(1);
+
+    int placements = 0;
+    int scroll = 0;
+    int rotation = 0;
+    tool.placementRequested.Connect([&] { ++placements; });
+    tool.scrollRequested.Connect([&](int _value) { scroll += _value; });
+    tool.rotationRequested.Connect([&](int _value) { rotation = _value; });
+
+    PlayerInput input;
+    input.selection = 1;
+    input.rotation = -1;
+    input.place = true;
+    player.builds = 0;
+    tool.ReadInput(input, match, player, {0, -.5f});
+    CHECK(scroll == 1 && rotation == -1 && placements == 0);
+    CHECK(tool.Notice() == "No placements left this round");
+    tool.Update(.1f);
+    CHECK(tool.Notice().empty());
+
+    player.builds = 1;
+    player.position = {0, 0, 0};
+    input.selection = input.rotation = 0;
+    tool.ReadInput(input, match, player, {0, -.5f});
+    CHECK(scroll == 1 && rotation == 0 && placements == 1);
+    CHECK(match.blocks.empty() && player.builds == 1);
+
+    player.input.pitch = -.5f;
+    CHECK(match.Action(1, "place", ""));
+    CHECK(match.blocks.size() == 1 && player.builds == 0);
+}
+
 void snapshotValidation()
 {
     Simulation s;
@@ -758,6 +803,7 @@ int main()
         RUN(upwardStep);
         RUN(MapRotation);
         RUN(construction);
+        RUN(ConstructionToolEvents);
         RUN(surfaces);
         RUN(combat);
         RUN(sharks);

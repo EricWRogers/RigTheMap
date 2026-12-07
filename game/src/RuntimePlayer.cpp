@@ -52,23 +52,8 @@ void Runtime::UpdatePlayer(std::uint32_t _id, float _dt)
             if (pressed.secondary)
                 Send("slot", "1");
             if (state.phase == Phase::Build)
-            {
-                if (pressed.selection != 0)
-                    Send("scroll", std::to_string(pressed.selection));
-                Send("rotate", std::to_string(pressed.rotation));
-                if (pressed.place)
-                {
-                    auto *tool = m_view.BuildTool();
-                    if (tool)
-                    {
-                        m_placementNotice =
-                            tool->PlacementProblem(state, state.players.at(_id), {m_yaw, m_pitch});
-                        m_placementNoticeTime = tool->noticeSeconds;
-                        if (m_placementNotice.empty())
-                            Send("place");
-                    }
-                }
-            }
+                if (auto *tool = m_view.BuildTool())
+                    tool->ReadInput(pressed, state, state.players.at(_id), {m_yaw, m_pitch});
         }
     }
     else if (m_game.net.IsClient())
