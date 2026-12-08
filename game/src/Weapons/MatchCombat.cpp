@@ -142,13 +142,16 @@ void Simulation::Shoot(Player &_p)
         RecordCombat(_p, Aim(_p.input.yaw, _p.input.pitch), w.range, nullptr, CombatEventKind::HammerSwing);
         return;
     }
-    else if (!_p.weapon.Fire(w.interval))
+    if (_p.selected == 1 && projectiles.size() >= 256)
         return;
+    if (!_p.weapon.Fire(w.interval))
+        return;
+    if (_p.weapon.ammo == 0)
+        Reload(_p);
+
     Vec3 origin = _p.position + Vec3{0, 1.5f, 0}, direction = Aim(_p.input.yaw, _p.input.pitch);
     if (_p.selected == 1)
     {
-        if (projectiles.size() >= 256)
-            return;
         Projectile missile;
         missile.owner = _p.id;
         missile.position = origin;

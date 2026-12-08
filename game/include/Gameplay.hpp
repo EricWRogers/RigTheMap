@@ -72,7 +72,10 @@ struct Magazine
     {
         if (reload > 0 || ammo == _capacity)
             return false;
-        reload = _duration;
+        if (_duration > 0)
+            reload = _duration;
+        else
+            ammo = _capacity;
         return true;
     }
 };

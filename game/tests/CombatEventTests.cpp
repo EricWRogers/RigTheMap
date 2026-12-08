@@ -141,6 +141,40 @@ int main()
             CHECK(e.point.z > -5);
         }
         {
+            auto s = fight(pistolWeapon);
+            auto &player = s.players.at(1);
+            const auto &rules = s.weaponRules[pistolWeapon];
+            player.weapon.ammo = 2;
+            fire(s);
+            CHECK(player.weapon.ammo == 1 && player.weapon.reload == 0);
+            advance(s, rules.interval);
+            fire(s);
+            CHECK(player.weapon.ammo == 0 && player.weapon.reload == rules.reload);
+            CHECK(s.combatEvents.size() == 2);
+
+            Simulation remote;
+            CHECK(remote.Restore(s.NetworkSnapshot()));
+            CHECK(remote.players.at(1).weapon.ammo == 0);
+            CHECK(remote.players.at(1).weapon.reload == rules.reload);
+
+            advance(s, rules.interval);
+            fire(s);
+            CHECK(s.combatEvents.size() == 2);
+            CHECK(player.weapon.ammo == 0 && player.weapon.reload > 0);
+            advance(s, rules.reload);
+            CHECK(player.weapon.ammo == rules.magazine && player.weapon.reload == 0);
+        }
+        {
+            auto s = fight(pistolWeapon);
+            s.weaponRules[pistolWeapon].reload = 0;
+            auto &player = s.players.at(1);
+            player.weapon.ammo = 1;
+            fire(s);
+            CHECK(s.combatEvents.size() == 1);
+            CHECK(player.weapon.ammo == s.weaponRules[pistolWeapon].magazine);
+            CHECK(player.weapon.reload == 0);
+        }
+        {
             auto s = fight(3);
             fire(s);
             CHECK(s.combatEvents.size() == 7);
