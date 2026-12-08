@@ -48,6 +48,15 @@ Environment:
       NearClip: 0.3
       FarClip: 1000
 Entities:
+  - Entity: 12804190600081533331
+    Name: Match scene
+    Active: true
+    MatchScene:
+      spawnPoints:
+        - 16550655047483973475
+        - 17276033088848345058
+        - 11427697279731219358
+        - 2984865705484701016
   - Entity: 905100000000000000
     Name: LightingProfile
     Active: true

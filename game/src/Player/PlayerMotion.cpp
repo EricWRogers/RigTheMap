@@ -8,7 +8,6 @@ using namespace Canis;
 
 namespace
 {
-constexpr double interpolationDelayTicks = 2; // About 16.7 ms at 120 Hz.
 constexpr std::size_t headerBytes = 2;
 constexpr std::size_t playerBytes = 29;
 constexpr std::size_t maxPlayers = 32;
@@ -117,29 +116,15 @@ bool PlayerMotion::Restore(std::string_view _snapshot, double _tick)
 void PlayerMotion::Append(Frame _frame, Phase _phase, int _round)
 {
     if (_phase != m_phase || _round != m_round)
-        m_frames.clear();
+        m_history.Clear();
     m_phase = _phase;
     m_round = _round;
-    if (m_frames.empty())
-        m_renderTick = _frame.tick - interpolationDelayTicks;
-    else if (_frame.tick <= m_frames.back().tick)
-        m_frames.pop_back();
-
-    m_frames.push_back(std::move(_frame));
-    if (m_frames.size() > PlayerMotion::tickRate / 5)
-        m_frames.pop_front();
+    m_history.Append(std::move(_frame));
 }
 
 void PlayerMotion::Advance(float _deltaTime)
 {
-    if (m_frames.empty())
-        return;
-    const double latest = m_frames.back().tick;
-    // Small speed corrections absorb arrival jitter between snapshots.
-    const float drift = static_cast<float>(latest - interpolationDelayTicks - m_renderTick);
-    const float speed = Clamp(1.f + drift * .075f, .75f, 1.25f);
-    m_renderTick = std::clamp(m_renderTick + _deltaTime * tickRate * speed,
-                              latest - 3 * interpolationDelayTicks, latest);
+    m_history.Advance(_deltaTime);
 }
 
 const PlayerMotion::SampledPlayer *PlayerMotion::Find(const Frame &_frame, std::uint32_t _id)
@@ -150,25 +135,25 @@ const PlayerMotion::SampledPlayer *PlayerMotion::Find(const Frame &_frame, std::
 
 bool PlayerMotion::MatchesLatest(const Player &_player, Phase _phase, int _round) const
 {
-    if (m_frames.empty() || _phase != m_phase || _round != m_round)
+    if (!m_history.Latest() || _phase != m_phase || _round != m_round)
         return false;
-    const auto *latest = Find(m_frames.back(), _player.id);
+    const auto *latest = Find(*m_history.Latest(), _player.id);
     return latest && latest->deaths == _player.deaths && latest->team == _player.team &&
            latest->alive == (_player.health > 0);
 }
 
 bool PlayerMotion::CanMove(std::uint32_t _id) const
 {
-    if (m_frames.empty() || (m_phase != Phase::Build && m_phase != Phase::Fight))
+    if (!m_history.Latest() || (m_phase != Phase::Build && m_phase != Phase::Fight))
         return false;
-    const auto *latest = Find(m_frames.back(), _id);
+    const auto *latest = Find(*m_history.Latest(), _id);
     return latest && latest->alive;
 }
 
 std::optional<Vec3> PlayerMotion::LatestFeet(std::uint32_t _id) const
 {
-    if (!m_frames.empty())
-        if (const auto *latest = Find(m_frames.back(), _id))
+    if (m_history.Latest())
+        if (const auto *latest = Find(*m_history.Latest(), _id))
             return latest->pose.position;
     return std::nullopt;
 }
@@ -179,25 +164,21 @@ PlayerPose PlayerMotion::Sample(const Player &_player, Phase _phase, int _round)
     if (!MatchesLatest(_player, _phase, _round))
         return current;
 
-    const double tick = m_renderTick;
-    auto right = std::ranges::upper_bound(m_frames, tick, {}, &Frame::tick);
-    if (right == m_frames.end())
-        --right;
-    const auto left = right == m_frames.begin() || tick >= right->tick ? right : std::prev(right);
-    const auto *from = Find(*left, _player.id);
-    const auto *to = Find(*right, _player.id);
+    const auto sample = m_history.AroundRenderTick();
+    const auto *from = Find(*sample.from, _player.id);
+    const auto *to = Find(*sample.to, _player.id);
     const auto sameLife = [&](const SampledPlayer *_p) {
         return _p && _p->deaths == _player.deaths && _p->team == _player.team &&
                _p->alive == (_player.health > 0);
     };
-    const auto *latest = Find(m_frames.back(), _player.id);
+    const auto *latest = Find(*m_history.Latest(), _player.id);
     if (!sameLife(from) || !sameLife(to) || Distance(from->pose.position, to->pose.position) > 2.f ||
         Distance(to->pose.position, latest->pose.position) > 2.f)
         return latest->pose;
-    if (left == right)
+    if (sample.from == sample.to)
         return from->pose;
 
-    const float weight = static_cast<float>((tick - left->tick) / (right->tick - left->tick));
+    const float weight = sample.weight;
     auto pose = weight < .5f ? from->pose : to->pose;
     Lerp(pose.position, from->pose.position, to->pose.position, weight);
     pose.input.yaw = from->pose.input.yaw +

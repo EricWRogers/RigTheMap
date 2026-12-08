@@ -1,4 +1,5 @@
 #include <Multiplayer/NetworkGame.hpp>
+#include <MatchDirector.hpp>
 #include <cmath>
 #include <sstream>
 using namespace Canis;
@@ -34,10 +35,11 @@ std::string FormatInput(const Detail::MoveIntent &_input)
 
 void NetworkGame::StageInput(Detail::MoveIntent _input)
 {
-    m_hasStagedInput = true;
-    m_stagedInput = _input;
-    m_jumpPending = m_jumpPending || _input.jump;
-    m_firePending = m_firePending || _input.fire;
+    m_inputBuffer.Stage(_input, [](Detail::MoveIntent _latest, const Detail::MoveIntent &_pending) {
+        _latest.jump = _latest.jump || _pending.jump;
+        _latest.fire = _latest.fire || _pending.fire;
+        return _latest;
+    });
 }
 
 bool NetworkGame::PredictionReady() const
@@ -51,9 +53,7 @@ std::optional<Vec3> NetworkGame::PredictedFeet(float _deltaTime)
     if (!net.IsClient() || !PredictionReady() || HasNewerMovement(net.GetLocalClientId()) ||
         (state.phase != Phase::Build && state.phase != Phase::Fight))
         return std::nullopt;
-    auto input = m_stagedInput;
-    input.jump = input.jump || m_jumpPending;
-    return m_prediction.View(state, input, _deltaTime);
+    return m_prediction.View(state, m_inputBuffer.Peek(), _deltaTime);
 }
 
 bool NetworkGame::HasNewerMovement(std::uint32_t _local) const
@@ -76,7 +76,7 @@ std::optional<Vec3> NetworkGame::LatestCameraFeet() const
 
 void NetworkGame::UpdatePrediction(std::uint32_t _local, float _deltaTime)
 {
-    if (!m_hasStagedInput)
+    if (!m_inputBuffer.HasInput())
         return;
     const auto player = state.players.find(_local);
     const bool newerMovement = HasNewerMovement(_local);
@@ -88,7 +88,7 @@ void NetworkGame::UpdatePrediction(std::uint32_t _local, float _deltaTime)
         m_confirmedRevision = 0;
         if (!newerMovement || !m_motion.CanMove(_local))
         {
-            m_jumpPending = m_firePending = false;
+            m_inputBuffer.DiscardPending();
             return;
         }
     }
@@ -121,10 +121,7 @@ void NetworkGame::UpdatePrediction(std::uint32_t _local, float _deltaTime)
             }
     }
 
-    auto input = m_stagedInput;
-    input.jump = input.jump || m_jumpPending;
-    input.fire = input.fire || m_firePending;
-    m_jumpPending = m_firePending = false;
+    const auto input = m_inputBuffer.Take();
     Send("input", FormatInput(input));
     if (PredictionReady())
         m_prediction.Step(state, m_inputSequence, input, _deltaTime);
@@ -148,8 +145,7 @@ void NetworkGame::Reset()
     m_motionRevision = 0;
     m_motionAssembly = {};
     m_motion = {};
-    m_stagedInput = {};
-    m_hasStagedInput = m_jumpPending = m_firePending = false;
+    m_inputBuffer = {};
     m_prediction = {};
     m_confirmedRevision = 0;
     m_confirmedTick = 0;
@@ -263,6 +259,11 @@ std::set<std::uint32_t> NetworkGame::UpdateRoster()
         m_inputs.erase(id);
         m_inputAge.erase(id);
     }
+    if (!removed.empty())
+    {
+        MatchDirector::OnPlayersLeft(state);
+        m_nextSnapshotTick = 0;
+    }
     std::erase_if(m_placementAcks, [&](const auto &_ack) { return !connected.contains(_ack.first); });
     return connected;
 }
@@ -324,7 +325,8 @@ void NetworkGame::ApplyCommands(const std::set<std::uint32_t> &_connected, std::
         const bool alreadyBuffered = kind == "I" && m_inputAge[a.senderClientId] == 0;
         const bool jump = alreadyBuffered && player.input.jump;
         const bool fire = alreadyBuffered && player.input.fire;
-        if (!state.Action(a.senderClientId, command, payload))
+        if ((command == "start" && state.players.size() < 2) ||
+            !state.Action(a.senderClientId, command, payload))
             ++rejected;
         else if (kind == "I")
         {

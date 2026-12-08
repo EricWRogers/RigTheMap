@@ -26,6 +26,8 @@ void Runtime::DrawScreen(std::uint32_t _id, float _deltaTime)
     frame.joining = m_joining;
     frame.hosting = m_game.net.IsHost();
     frame.practice = m_practice;
+    if (m_clock < m_departureNoticeUntil)
+        frame.notice = m_departureNotice;
     m_visibleRows.clear();
     const auto row = [&](std::string _key, std::string _label, bool _enabled = true, float _volume = -1.f) {
         frame.options.push_back({_key, std::move(_label), _enabled, _volume});
@@ -132,13 +134,13 @@ void Runtime::DrawScreen(std::uint32_t _id, float _deltaTime)
                    << std::setw(13) << (entry.ready ? "Ready" : "Not Ready")
                    << (entry.team == 0 ? "Team: Blue" : "Team: Green") << '\n';
         }
-        frame.status = roster.str();
+        frame.status = frame.notice.empty() ? roster.str() : frame.notice + "\n" + roster.str();
         const auto code = m_game.net.GetLobbyCode();
         frame.detail = code ? "Join Code: " + std::to_string(code) : "LAN Lobby   /   Port " + m_connection.port;
 
         row("Ready", "Ready", player != state.players.end());
         if (host)
-            row("Start", "Start", ready && (state.players.size() == 1 || (teams[0] && teams[1])));
+            row("Start", "Start", ready && teams[0] && teams[1]);
         row("Choose map", MapLabel(m_selectedMap), host);
         if (player != state.players.end())
             row("Switch team", player->second.team == 0 ? "Team: Blue" : "Team: Green");
@@ -161,7 +163,10 @@ void Runtime::DrawScreen(std::uint32_t _id, float _deltaTime)
         row("Leave", "Main Menu");
         break;
     case Screen::Results:
-        frame.title = state.winner == 0 ? "Blue Wins" : state.winner == 1 ? "Green Wins" : "Draw";
+        if (state.EndedByForfeit())
+            frame.title = state.winner == 0 ? "Blue Wins by Forfeit" : "Green Wins by Forfeit";
+        else
+            frame.title = state.winner == 0 ? "Blue Wins" : state.winner == 1 ? "Green Wins" : "Draw";
         frame.status = "Blue " + std::to_string(state.wins[0]) + "   /   Green " + std::to_string(state.wins[1]);
         if (m_practice)
             row("Play again", "Play Again");
@@ -203,5 +208,5 @@ void Runtime::DrawScreen(std::uint32_t _id, float _deltaTime)
     }
     m_view.Draw(state, _id, frame, m_menu || state.phase == Phase::Lobby, {m_yaw, m_pitch},
                 _deltaTime, m_game.net.IsOffline() ? nullptr : &m_game.Motion(),
-                m_game.net.IsClient(), m_game.PredictedFeet(_deltaTime), m_game.LatestCameraFeet());
+                m_game.net.IsClient(), m_game.PlacementGeneration(), m_game.PredictedFeet(_deltaTime), m_game.LatestCameraFeet());
 }

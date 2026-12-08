@@ -24,6 +24,6 @@ launchWorkingDirectory: ""
 launchArguments: ""
 targetGameWidth: 1280
 targetGameHeight: 720
-windowMode: 0
+windowMode: 2
 windowResizable: true
 windowStartMaximized: false

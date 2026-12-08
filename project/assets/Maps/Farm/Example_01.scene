@@ -29,6 +29,15 @@ Environment:
       DiffuseIntensity: 0.2
       SpecularIntensity: 1
 Entities:
+  - Entity: 12804190600081533331
+    Name: Match scene
+    Active: true
+    MatchScene:
+      spawnPoints:
+        - 15524685275653414526
+        - 2218359753813279573
+        - 5396223443016292857
+        - 1639645515607924776
   - Entity: 905100000000000000
     Name: Cube (2)
     Active: true

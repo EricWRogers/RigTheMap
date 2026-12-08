@@ -1,4 +1,5 @@
 #include <Simulation.hpp>
+#include <MatchDirector.hpp>
 
 using namespace Canis;
 
@@ -9,10 +10,10 @@ void Simulation::Tick(float _dt)
     m_combatClock += _dt;
     if (phase == Phase::Lobby || phase == Phase::Over)
         return;
-    UpdateRound(_dt);
+    MatchDirector::AdvanceBuild(*this, _dt);
     for (auto &[id, player] : players)
         UpdatePlayer(player, _dt);
     UpdateProjectiles(_dt);
     if (phase == Phase::Fight)
-        CheckWinner();
+        MatchDirector::CheckWinner(*this);
 }

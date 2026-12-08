@@ -1,4 +1,5 @@
 #include <Simulation.hpp>
+#include <MatchDirector.hpp>
 #include <Construction/ConstructionRules.hpp>
 #include <sstream>
 
@@ -30,9 +31,9 @@ bool Simulation::Action(uint32_t _sender, std::string_view _action, const std::s
         return Parse(_data, team) && SelectTeam(player, team);
     }
     if (_action == "return")
-        return _data.empty() && ReturnToLobby(_sender);
+        return _data.empty() && MatchDirector::ReturnToLobby(*this, _sender);
     if (_action == "start")
-        return _data.empty() && StartMatch(_sender);
+        return _data.empty() && MatchDirector::Start(*this, _sender);
     if (phase != Phase::Build && phase != Phase::Fight)
         return false;
     if (player.health <= 0)
@@ -59,17 +60,6 @@ bool Simulation::Action(uint32_t _sender, std::string_view _action, const std::s
         int weapon;
         return Parse(_data, weapon) && SelectWeapon(player, weapon);
     }
-    if (_action == "building" || _action == "scroll" || _action == "rotate")
-    {
-        int value;
-        if (!Parse(_data, value))
-            return false;
-        if (_action == "building")
-            return ConstructionRules::Select(*this, player, value);
-        if (_action == "scroll")
-            return ConstructionRules::Scroll(*this, player, value);
-        return ConstructionRules::Rotate(*this, player, value);
-    }
     if (_action == "slot")
     {
         int n;
@@ -77,11 +67,8 @@ bool Simulation::Action(uint32_t _sender, std::string_view _action, const std::s
             return false;
         return SelectWeapon(player, n == 0 ? player.primary : pistolWeapon);
     }
-    if (_action == "place")
+    if (_action == "place" && !_data.empty())
     {
-        if (_data.empty())
-            return ConstructionRules::Place(*this, player);
-
         // Explicit aim is supported by the headless game probes.
         ConstructionAim aim;
         if (!Parse(_data, aim.kind, aim.point.x, aim.point.y, aim.point.z))
@@ -92,5 +79,10 @@ bool Simulation::Action(uint32_t _sender, std::string_view _action, const std::s
         }
         return ConstructionRules::Place(*this, player, aim);
     }
-    return false;
+    static const auto requests = [] {
+        NetworkRequestRouter<Simulation> router;
+        ConstructionRules::BindRequests(router);
+        return router;
+    }();
+    return requests.Dispatch(*this, _sender, _action, _data).value_or(false);
 }

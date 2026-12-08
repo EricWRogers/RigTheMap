@@ -1,6 +1,7 @@
 #pragma once
 
 #include <Canis/App.hpp>
+#include <Canis/LocalPlayerLifecycle.hpp>
 #include <UI/ConnectionFields.hpp>
 #include <Construction/ConstructionTool.hpp>
 #include <UI/GameHud.hpp>
@@ -41,12 +42,13 @@ class Presentation
     }
     void Draw(const Simulation &_match, uint32_t _local, const MenuFrame &_menu, bool _showMenu,
               Canis::Vector2 _look, float _deltaTime, PlayerMotion *_motion, bool _guest,
-              std::optional<Canis::Vector3> _predictedFeet, std::optional<Canis::Vector3> _latestCameraFeet);
+              std::uint64_t _placementGeneration, std::optional<Canis::Vector3> _predictedFeet, std::optional<Canis::Vector3> _latestCameraFeet);
 
   private:
     Canis::App &m_app;
     const MatchAssets &m_assets;
     Canis::Entity m_rigRoot = nullptr, m_hudRoot = nullptr, m_menuRoot = nullptr;
     Canis::Entity m_camera = nullptr;
+    Canis::LocalPlayerLifecycle m_localPlayer;
     int m_previousCountdown = 0;
 };

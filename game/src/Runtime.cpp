@@ -1,3 +1,4 @@
+#include <Construction/ConstructionRequests.hpp>
 #include <Canis/AssetManager.hpp>
 #include <Canis/AudioManager.hpp>
 #include <Canis/Canis.hpp>
@@ -162,6 +163,16 @@ void Runtime::UpdateSession()
         m_message.clear();
         OpenScreen(Screen::Lobby);
     }
+    if (m_networkSession)
+    {
+        const auto departures = m_game.net.ConsumeDepartedPlayers();
+        if (!departures.empty())
+        {
+            m_departureNotice = departures.size() == 1 ? departures.front().name + " left" :
+                                                        std::to_string(departures.size()) + " players left";
+            m_departureNoticeUntil = m_clock + 4.f;
+        }
+    }
     if (m_game.net.IsHost())
     {
         const auto &rules = m_game.state.config;
@@ -240,9 +251,9 @@ bool Runtime::PrepareScene()
                 PracticeTick(_step);
         });
         auto &tool = *m_view.BuildTool();
-        tool.scrollRequested.Connect([this](int _direction) { Send("scroll", std::to_string(_direction)); });
-        tool.rotationRequested.Connect([this](int _direction) { Send("rotate", std::to_string(_direction)); });
-        tool.placementRequested.Connect([this] { Send("place"); });
+        tool.scrollRequested.Connect([this](int _direction) { Send(ConstructionRequests::scroll, _direction); });
+        tool.rotationRequested.Connect([this](int _direction) { Send(ConstructionRequests::rotate, _direction); });
+        tool.placementRequested.Connect([this] { Send(ConstructionRequests::place); });
         WireWorld();
         if (m_pendingPractice >= 0)
         {

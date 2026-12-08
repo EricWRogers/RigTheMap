@@ -10,6 +10,7 @@ class App;
 }
 
 struct Player;
+namespace Canis { struct LocalPlayer; }
 
 class PlayerFeedback : public Canis::ScriptableEntity
 {
@@ -26,10 +27,12 @@ class PlayerFeedback : public Canis::ScriptableEntity
     CANIS_EDITOR_EXPORT void OnHurt();
     CANIS_EDITOR_EXPORT void OnDeath();
 
+    void OnLocalPlayerReady(const Canis::LocalPlayer &_player);
+    void OnLocalPlayerLost(const Canis::LocalPlayer &_player);
     void Show(const Player *_player, bool _visible);
 
   private:
-    std::uint32_t m_observedPlayer = 0;
+    bool m_bindHealth = true;
     void SyncHealth(const Player &_player);
 };
 

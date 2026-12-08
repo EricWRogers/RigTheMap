@@ -1,6 +1,7 @@
 #pragma once
 
 #include <Multiplayer/NetworkGame.hpp>
+#include <Canis/NetworkRequest.hpp>
 #include <Presentation.hpp>
 #include <array>
 class Runtime
@@ -56,6 +57,8 @@ class Runtime
     } m_connection;
     bool m_connectionInitialized = false;
     std::string m_message, m_loadedPath;
+    std::string m_departureNotice;
+    float m_departureNoticeUntil = 0;
     float m_yaw = 0, m_pitch = 0, m_clock = 0;
     float m_nextConfigBroadcast = 0;
     std::array<int, 3> m_publishedConfig{};
@@ -63,6 +66,11 @@ class Runtime
     unsigned m_groundHits = 0, m_wallHits = 0, m_blockedMoves = 0, m_groundedMoves = 0;
     void Connect(int);
     void Send(const std::string &, const std::string & = "");
+    template<class T>
+    void Send(Canis::NetworkRequest<T> _request, const T &_payload = {})
+    {
+        Send(std::string(_request.name), _request.Encode(_payload));
+    }
     void StartPractice(bool _build = false);
     void PracticeTick(float);
     void CyclePracticeWeapon(int _direction);

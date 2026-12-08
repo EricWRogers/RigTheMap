@@ -17,6 +17,15 @@ Environment:
     StaticShadows: true
     Occlusion: true
 Entities:
+  - Entity: 12804190600081533331
+    Name: Match scene
+    Active: true
+    MatchScene:
+      spawnPoints:
+        - 13311200246163759530
+        - 11399617500484843885
+        - 16873337131778710369
+        - 971190665181269497
   - Entity: 905100000000000000
     Name: LowCover (2)
     Active: true

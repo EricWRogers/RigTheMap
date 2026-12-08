@@ -13,6 +13,8 @@ namespace Canis
 class App;
 }
 
+class Simulation;
+
 struct WeaponSetup
 {
     Canis::SceneAssetHandle viewmodel;
@@ -59,6 +61,12 @@ class MatchDirector : public Canis::ScriptableEntity
     CANIS_EDITOR_EXPORT std::string webRelayAddress;
 
     bool ReadAssets(MatchAssets &_assets) const;
+
+    static bool Start(Simulation &_match, std::uint32_t _sender);
+    static bool ReturnToLobby(Simulation &_match, std::uint32_t _sender);
+    static void AdvanceBuild(Simulation &_match, float _deltaTime);
+    static void CheckWinner(Simulation &_match);
+    static void OnPlayersLeft(Simulation &_match);
 };
 
 void RegisterMatchDirectorScript(Canis::App &_app);

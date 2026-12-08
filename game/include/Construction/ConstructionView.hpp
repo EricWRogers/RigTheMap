@@ -3,7 +3,7 @@
 #include <Canis/AssetHandle.hpp>
 #include <Canis/Entity.hpp>
 #include <Canis/Math.hpp>
-#include <vector>
+#include <Canis/NetworkPrefabSet.hpp>
 
 namespace Canis
 {
@@ -26,7 +26,8 @@ class ConstructionView : public Canis::ScriptableEntity
     CANIS_EDITOR_EXPORT Canis::Color previewColor{.2f, 1.f, .7f, .55f};
 
     void Show(const Simulation &_match, const MatchAssets &_assets, const Player *_builder,
-              Canis::Vector2 _look, float _deltaTime);
+              Canis::Vector2 _look, std::uint64_t _generation,
+              Canis::NetworkClientId _localClient, Canis::NetworkReplicaRole _role);
 
   private:
     struct Piece
@@ -35,14 +36,15 @@ class ConstructionView : public Canis::ScriptableEntity
         int kind = -1;
     };
 
-    std::vector<Piece> m_pieces;
-    std::vector<Canis::Entity> m_pickups;
+    Canis::NetworkPrefabSet m_pieces;
+    Canis::NetworkPrefabSet m_pickups;
     Piece m_preview;
+    std::uint64_t m_generation = 0;
     std::size_t m_previousCount = 0;
-    float m_animationTime = 0;
 
-    void ShowPiece(Piece &_piece, const Block &_block, const MatchAssets &_assets, bool _preview);
-    void ShowPickup(Canis::Entity &_pickup, const Block *_block);
+    void ShowPreview(const Block &_block, const MatchAssets &_assets);
+    void ShowPickup(Canis::NetworkObjectId _id, const Block &_block, Canis::NetworkClientId _localClient,
+                    Canis::NetworkReplicaRole _role);
 };
 
 void RegisterConstructionViewScript(Canis::App &_app);

@@ -66,6 +66,8 @@ void Runtime::LeaveSession(Screen _next)
     m_lobbyPage = 0;
     m_pendingPractice = -1;
     m_networkSession = false;
+    m_departureNotice.clear();
+    m_departureNoticeUntil = 0;
     m_previousPhase = 0;
     m_game.state.ConfigureMap(maps[m_selectedMap].name);
     m_message = "";

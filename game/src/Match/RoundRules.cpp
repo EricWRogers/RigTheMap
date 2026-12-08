@@ -1,4 +1,5 @@
 #include <Simulation.hpp>
+#include <MatchDirector.hpp>
 #include <algorithm>
 
 using namespace Canis;
@@ -70,9 +71,12 @@ bool Simulation::Add(uint32_t _id, const std::string &_name)
 }
 void Simulation::Remove(uint32_t _id)
 {
-    players.erase(_id);
-    if (phase == Phase::Fight)
-        CheckWinner();
+    if (!players.erase(_id))
+        return;
+    std::erase_if(projectiles, [_id](const auto &_missile) { return _missile.owner == _id; });
+    for (auto &missile : projectiles)
+        if (missile.target == _id)
+            missile.target = 0;
 }
 void Simulation::ResetPlayers()
 {
@@ -84,43 +88,63 @@ void Simulation::ResetPlayers()
     }
 }
 
-void Simulation::CheckWinner()
+void MatchDirector::OnPlayersLeft(Simulation &_match)
+{
+    if (_match.phase != Phase::Build && _match.phase != Phase::Fight)
+        return;
+
+    bool present[2] = {};
+    for (const auto &[id, player] : _match.players)
+        present[player.team] = true;
+
+    if (present[0] && present[1])
+        return;
+
+    // Preserve the earned round score. A winner with fewer than two round
+    // wins is a forfeit in the existing snapshot format.
+    _match.winner = present[0] ? 0 : present[1] ? 1 : -1;
+    _match.phase = Phase::Over;
+    _match.remaining = 0;
+    _match.projectiles.clear();
+}
+
+void MatchDirector::CheckWinner(Simulation &_match)
 {
     bool alive[2] = {};
-    for (auto &[id, p] : players)
+    for (auto &[id, p] : _match.players)
         if (p.lives > 0)
             alive[p.team] = true;
     if (alive[0] && alive[1])
         return;
-    winner = -1;
+    _match.winner = -1;
     if (alive[0] || alive[1])
     {
-        winner = alive[0] ? 0 : 1;
-        if (++wins[winner] >= 2)
+        _match.winner = alive[0] ? 0 : 1;
+        if (++_match.wins[_match.winner] >= 2)
         {
-            phase = Phase::Over;
+            _match.phase = Phase::Over;
             return;
         }
-        ++round;
+        ++_match.round;
     }
     // Simultaneous elimination replays the round and preserves the built map.
-    phase = Phase::Build;
-    remaining = config.buildSeconds;
-    projectiles.clear();
-    ResetPlayers();
+    _match.phase = Phase::Build;
+    _match.remaining = _match.config.buildSeconds;
+    _match.projectiles.clear();
+    _match.ResetPlayers();
 }
 
-void Simulation::UpdateRound(float _dt)
+void MatchDirector::AdvanceBuild(Simulation &_match, float _dt)
 {
-    if (phase == Phase::Build)
+    if (_match.phase == Phase::Build)
     {
-        if (players.size() > 1)
-            remaining -= _dt;
-        if (remaining <= 0)
+        if (_match.players.size() > 1)
+            _match.remaining -= _dt;
+        if (_match.remaining <= 0)
         {
-            remaining = 0;
-            phase = Phase::Fight;
-            ResetPlayers();
+            _match.remaining = 0;
+            _match.phase = Phase::Fight;
+            _match.ResetPlayers();
         }
     }
 }
@@ -147,39 +171,39 @@ bool Simulation::SelectTeam(Player &_player, int _team)
     return true;
 }
 
-bool Simulation::ReturnToLobby(std::uint32_t _sender)
+bool MatchDirector::ReturnToLobby(Simulation &_match, std::uint32_t _sender)
 {
     if (_sender != 1)
         return false;
-    phase = Phase::Lobby;
-    blocks.clear();
-    projectiles.clear();
-    combatEvents.clear();
-    round = 1;
-    wins[0] = wins[1] = 0;
-    winner = -1;
-    ResetPlayers();
+    _match.phase = Phase::Lobby;
+    _match.blocks.clear();
+    _match.projectiles.clear();
+    _match.combatEvents.clear();
+    _match.round = 1;
+    _match.wins[0] = _match.wins[1] = 0;
+    _match.winner = -1;
+    _match.ResetPlayers();
     return true;
 }
 
-bool Simulation::StartMatch(std::uint32_t _sender)
+bool MatchDirector::Start(Simulation &_match, std::uint32_t _sender)
 {
-    if (_sender != 1 || phase != Phase::Lobby || players.empty())
+    if (_sender != 1 || _match.phase != Phase::Lobby || _match.players.empty())
         return false;
 
     bool teams[2] = {};
-    for (const auto &[id, player] : players)
+    for (const auto &[id, player] : _match.players)
     {
         if (!player.ready)
             return false;
         teams[player.team] = true;
     }
-    if (players.size() > 1 && (!teams[0] || !teams[1]))
+    if (_match.players.size() > 1 && (!teams[0] || !teams[1]))
         return false;
 
-    combatEvents.clear();
-    phase = Phase::Build;
-    ResetPlayers();
-    remaining = config.buildSeconds;
+    _match.combatEvents.clear();
+    _match.phase = Phase::Build;
+    _match.ResetPlayers();
+    _match.remaining = _match.config.buildSeconds;
     return true;
 }

@@ -5,6 +5,7 @@
 #include <Effects/EffectEmitter.hpp>
 #include <MatchDirector.hpp>
 #include <Construction/ConstructionRules.hpp>
+#include <Construction/HealthPickup.hpp>
 #include <Simulation.hpp>
 
 using namespace Canis;
@@ -23,25 +24,40 @@ ScriptConf constructionViewConfig;
 }
 
 void ConstructionView::Show(const Simulation &_match, const MatchAssets &_assets, const Player *_builder,
-                            Vector2 _look, float _deltaTime)
+                            Vector2 _look, std::uint64_t _generation, NetworkClientId _localClient,
+                            NetworkReplicaRole _role)
 {
-    m_animationTime += _deltaTime;
-    const auto count = _match.blocks.size();
-    m_pieces.resize(Max(m_pieces.size(), count));
-    m_pickups.resize(m_pieces.size());
-    for (std::size_t index = 0; index < m_pieces.size(); ++index)
+    if (_generation != m_generation)
     {
-        auto &piece = m_pieces[index];
-        const auto *block = index < count ? &_match.blocks[index] : nullptr;
-        if (block)
+        m_pieces.Begin(_generation);
+        m_pickups.Begin(_generation);
+        m_generation = _generation;
+        m_previousCount = 0;
+    }
+
+    const auto count = _match.blocks.size();
+    for (std::size_t index = 0; index < count; ++index)
+    {
+        const auto id = static_cast<NetworkObjectId>(2 * index + 1);
+        const auto &block = _match.blocks[index];
+        if (!m_pieces.Find(id))
         {
-            ShowPiece(piece, *block, _assets, false);
-            if (index >= m_previousCount)
-                EffectEmitter::Spawn(entity.scene, placementBurst, {block->x, block->y, block->z});
+            auto piece = m_pieces.Spawn(entity.scene, {
+                .id = id,
+                .prefab = _assets.constructionPieces[block.kind],
+                .position = {block.x, block.y, block.z},
+                .rotation = BlockRotation(block, _assets.buildingRules[block.kind])
+            }, _role, _localClient);
+            if (piece && index >= m_previousCount)
+                EffectEmitter::Spawn(entity.scene, placementBurst, {block.x, block.y, block.z});
         }
-        else if (piece.entity)
-            piece.entity.SetActive(false);
-        ShowPickup(m_pickups[index], block);
+        ShowPickup(id + 1, block, _localClient, _role);
+    }
+    for (std::size_t index = count; index < m_previousCount; ++index)
+    {
+        const auto id = static_cast<NetworkObjectId>(2 * index + 1);
+        m_pieces.Despawn(id);
+        m_pickups.Despawn(id + 1);
     }
     m_previousCount = count;
 
@@ -54,51 +70,60 @@ void ConstructionView::Show(const Simulation &_match, const MatchAssets &_assets
     aim.input.pitch = _look.y;
     if (const auto preview = ConstructionRules::Preview(_match, aim))
     {
-        ShowPiece(m_preview, *preview, _assets, true);
+        ShowPreview(*preview, _assets);
         if (IsPresentationTracing())
             TracePresentation("{\"event\":\"preview\",\"active\":true,\"kind\":" + std::to_string(preview->kind) +
                               ",\"rotation\":" + std::to_string(preview->rotation) + "}");
     }
 }
 
-void ConstructionView::ShowPiece(Piece &_piece, const Block &_block, const MatchAssets &_assets, bool _preview)
+void ConstructionView::ShowPreview(const Block &_block, const MatchAssets &_assets)
 {
-    if (_piece.kind != _block.kind || !_piece.entity)
+    if (m_preview.kind != _block.kind || !m_preview.entity)
     {
-        if (_piece.entity)
+        if (m_preview.entity)
         {
-            _piece.entity.SetActive(false);
-            _piece.entity.Destroy();
+            m_preview.entity.SetActive(false);
+            m_preview.entity.Destroy();
         }
-        _piece.entity = SpawnPrefab(entity.scene, _assets.constructionPieces[_block.kind]);
-        _piece.kind = _block.kind;
+        m_preview.entity = SpawnPrefab(entity.scene, _assets.constructionPieces[_block.kind]);
+        m_preview.kind = _block.kind;
     }
-    if (!_piece.entity)
+    if (!m_preview.entity)
         return;
 
-    auto &transform = _piece.entity.GetComponent<Transform>();
-    transform.position = {_block.x, _block.y + (_preview ? .025f : 0.f), _block.z};
+    auto &transform = m_preview.entity.GetComponent<Transform>();
+    transform.position = {_block.x, _block.y + .025f, _block.z};
     transform.rotation = BlockRotation(_block, _assets.buildingRules[_block.kind]);
-    if (_preview)
-        if (auto *material = _piece.entity.TryGetComponent<Material>())
-            material->color = previewColor;
-    _piece.entity.SetActive(true);
+    if (auto *material = m_preview.entity.TryGetComponent<Material>())
+        material->color = previewColor;
+    m_preview.entity.SetActive(true);
 }
 
-void ConstructionView::ShowPickup(Entity &_pickup, const Block *_block)
+void ConstructionView::ShowPickup(NetworkObjectId _id, const Block &_block, NetworkClientId _localClient,
+                                  NetworkReplicaRole _role)
 {
-    const bool available = _block && _block->kind == 5 && _block->pickupAvailable;
-    if (available && !_pickup)
-        _pickup = SpawnPrefab(entity.scene, healthPickup);
-    if (!_pickup)
+    if (_block.kind != 5)
+    {
+        m_pickups.Despawn(_id);
         return;
-    _pickup.SetActive(available);
-    if (!available)
-        return;
+    }
 
-    auto &transform = _pickup.GetComponent<Transform>();
-    transform.position = {_block->x, _block->y + .3f + Sin(m_animationTime * 2) * .06f, _block->z};
-    transform.rotation = AngleAxis(m_animationTime, {0, 1, 0});
+    auto pickup = m_pickups.Find(_id);
+    if (!_block.pickupAvailable)
+    {
+        if (auto *script = pickup ? pickup.GetScript<HealthPickup>() : nullptr)
+            script->ApplyAvailability(false);
+        m_pickups.Despawn(_id);
+        return;
+    }
+
+    if (!pickup)
+        m_pickups.Spawn(entity.scene, {
+            .id = _id,
+            .prefab = healthPickup,
+            .position = {_block.x, _block.y + .3f, _block.z}
+        }, _role, _localClient);
 }
 
 void RegisterConstructionViewScript(App &_app)

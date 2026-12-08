@@ -24,6 +24,7 @@ struct MenuFrame
     std::string title;
     std::string status;
     std::string detail;
+    std::string notice;
     std::vector<MenuOption> options;
     std::string focusedRow;
     int connectionMode = 0;

@@ -2,10 +2,9 @@
 #include <Canis/Debug.hpp>
 #include <Maps.hpp>
 #include <Runtime.hpp>
-#include <TeamSpawn.hpp>
+#include <Match/MatchScene.hpp>
 #include <array>
 #include <fstream>
-#include <map>
 
 using namespace Canis;
 
@@ -13,26 +12,15 @@ void Runtime::ReadTeamSpawns(Simulation &_match)
 {
     if (m_app.scene.GetPath() != MapPath(m_selectedMap))
         return;
-    std::array<std::map<int, Vec3>, 2> spawns;
     for (auto *entity : m_app.scene.GetEntities())
     {
-        auto *spawn = entity ? entity->GetScript<TeamSpawn>() : nullptr;
-        if (spawn && spawn->team >= 0 && spawn->team < 2 && entity->HasComponent<Transform>())
-            spawns[spawn->team].emplace(spawn->lane,
-                                        entity->GetComponent<Transform>().GetGlobalPosition());
-    }
-    for (std::size_t team = 0; team < spawns.size(); ++team)
-    {
-        if (spawns[team].empty())
+        if (const auto *matchScene = entity ? entity->GetScript<MatchScene>() : nullptr)
         {
-            Debug::Error("%s: missing TeamSpawn for team %zu", m_app.scene.GetPath().c_str(), team);
-            continue;
+            matchScene->LoadSpawns(_match);
+            return;
         }
-        auto &positions = _match.spawns[team];
-        positions.clear();
-        for (const auto &[lane, position] : spawns[team])
-            positions.push_back(position);
     }
+    Debug::Error("%s: add a MatchScene and assign TeamSpawn markers", m_app.scene.GetPath().c_str());
 }
 
 

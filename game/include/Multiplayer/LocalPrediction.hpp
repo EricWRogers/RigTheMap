@@ -2,7 +2,7 @@
 
 #include <Player/PlayerMotion.hpp>
 #include <Rounds.hpp>
-#include <deque>
+#include <Canis/NetworkCharacterMovement.hpp>
 #include <optional>
 
 class Simulation;
@@ -15,20 +15,12 @@ class LocalPrediction
     std::optional<Vec3> View(const Simulation &_match, Detail::MoveIntent _input, float _deltaTime);
 
   private:
-    struct Command
-    {
-        std::uint64_t sequence;
-        Detail::MoveIntent input;
-        float deltaTime;
-    };
+    bool Matches(const Simulation &_match) const;
 
-    void Apply(const Simulation &_match, const Command &_command);
-
-    std::deque<Command> m_pending;
-    Player m_player;
+    Canis::NetworkCharacterMovement<Player, Detail::MoveIntent> m_movement;
+    std::uint32_t m_playerId = 0;
+    int m_deaths = 0;
     Phase m_phase = Phase::Lobby;
     int m_round = 0;
-    Vec3 m_correction{0};
-    float m_renderRemainder = 0;
-    float m_step = 1.f / PlayerMotion::tickRate;
+    bool m_alive = false;
 };

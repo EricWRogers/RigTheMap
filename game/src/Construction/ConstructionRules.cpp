@@ -1,8 +1,26 @@
 #include <Simulation.hpp>
 #include <Construction/ConstructionRules.hpp>
+#include <Construction/ConstructionRequests.hpp>
 
 using namespace Canis;
 using namespace Detail;
+
+void ConstructionRules::BindRequests(NetworkRequestRouter<Simulation> &_router)
+{
+    _router.Bind(ConstructionRequests::select, [](Simulation &_match, NetworkClientId _sender, int _kind) {
+        return Select(_match, _match.players.at(_sender), _kind);
+    });
+    _router.Bind(ConstructionRequests::scroll, [](Simulation &_match, NetworkClientId _sender, int _direction) {
+        return Scroll(_match, _match.players.at(_sender), _direction);
+    });
+    _router.Bind(ConstructionRequests::rotate, [](Simulation &_match, NetworkClientId _sender, int _direction) {
+        return Rotate(_match, _match.players.at(_sender), _direction);
+    });
+    _router.Bind(ConstructionRequests::place,
+        [](Simulation &_match, NetworkClientId _sender, EmptyNetworkRequest) {
+            return Place(_match, _match.players.at(_sender));
+        });
+}
 
 bool ConstructionRules::Select(const Simulation &_match, Player &_player, int _kind)
 {
@@ -56,21 +74,6 @@ bool ConstructionRules::Place(Simulation &_match, Player &_player, std::optional
     --_player.weapon.ammo;
     _player.weapon.cooldown = _match.weaponRules[buildWeapon].interval;
     return true;
-}
-
-void ConstructionRules::TryHealthPickup(Player &_player, Block &_block)
-{
-    if (_block.kind != 5 || !_block.pickupAvailable || _player.health >= 100)
-        return;
-
-    const Vec3 pickup{_block.x - .023f, _block.y + .1035f, _block.z + .025f};
-    Vec3 closest = _player.position;
-    closest.y = Clamp(pickup.y, _player.position.y + .5f, _player.position.y + 1.5f);
-    if (Length(closest - pickup) < 1.3f)
-    {
-        _player.health = Min(100.f, _player.health + 40);
-        _block.pickupAvailable = false;
-    }
 }
 
 std::optional<Block> ConstructionRules::Preview(const Simulation &_match, const Player &_player)

@@ -29,6 +29,15 @@ Environment:
       DiffuseIntensity: 0.2
       SpecularIntensity: 1
 Entities:
+  - Entity: 12804190600081533331
+    Name: Match scene
+    Active: true
+    MatchScene:
+      spawnPoints:
+        - 17593576270373348061
+        - 4153549004262247433
+        - 1192817313425447792
+        - 16511572893832533879
   - Entity: 905100000000000000
     Name: LightingProfile
     Active: true

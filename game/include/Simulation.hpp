@@ -49,6 +49,10 @@ class Simulation
     bool ConfigureMap(std::string_view _name);
     bool Add(uint32_t _id, const std::string &_name);
     void Remove(uint32_t _id);
+    bool EndedByForfeit() const
+    {
+        return phase == Phase::Over && winner >= 0 && wins[winner] < 2;
+    }
     bool Action(uint32_t _sender, std::string_view _action, const std::string &_payload);
     void Tick(float _dt);
     void PredictMovement(Player &_player, float _dt) const;
@@ -58,6 +62,7 @@ class Simulation
     std::uint64_t LastCombatSerial() const { return m_nextCombatSerial - 1; }
 
   private:
+    friend class MatchDirector;
     std::mt19937 m_random{1};
     std::uint64_t m_nextCombatSerial = 1;
     double m_combatClock = 0;
@@ -68,12 +73,9 @@ class Simulation
     void StrikeHammer(Player &);
     void Spawn(Player &_p);
     void ResetPlayers();
-    void UpdateRound(float _deltaTime);
     void UpdatePlayer(Player &_player, float _deltaTime);
     bool SetReady(Player &_player, bool _ready);
     bool SelectTeam(Player &_player, int _team);
-    bool StartMatch(std::uint32_t _sender);
-    bool ReturnToLobby(std::uint32_t _sender);
     bool SelectWeapon(Player &_player, int _weapon);
     bool Reload(Player &_player);
     void UpdateWeapon(Player &_player, float _deltaTime);
@@ -84,6 +86,5 @@ class Simulation
     void ResolveBlock(Player &_player, const Block &_block, Vec3 _old) const;
     Player *RayPlayer(uint32_t _shooter, Vec3 _origin, Vec3 _direction, float &_distance, float _radius = 0);
     float GeometryRay(Vec3 _origin, Vec3 _direction, float _distance, float _radius = 0) const;
-    void CheckWinner();
     void PushCombatEvent(CombatEvent _event);
 };

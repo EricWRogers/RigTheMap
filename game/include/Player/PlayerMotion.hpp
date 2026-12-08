@@ -2,7 +2,7 @@
 
 #include <Player/Player.hpp>
 #include <Rounds.hpp>
-#include <deque>
+#include <Canis/NetworkCharacterMovement.hpp>
 #include <optional>
 #include <string>
 #include <string_view>
@@ -48,8 +48,7 @@ class PlayerMotion
     static Frame Capture(const Simulation &_match, double _tick);
     void Append(Frame _frame, Phase _phase, int _round);
     static const SampledPlayer *Find(const Frame &_frame, std::uint32_t _id);
-    std::deque<Frame> m_frames;
-    double m_renderTick = 0;
+    Canis::NetworkMovementHistory<Frame, tickRate, 2> m_history;
     Phase m_phase = Phase::Lobby;
     int m_round = 0;
 };

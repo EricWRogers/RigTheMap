@@ -23,6 +23,10 @@ class NetworkGame
     void Update(float _dt);
     void Send(const std::string &_action, const std::string &_payload = "");
     void Reset();
+    std::uint64_t PlacementGeneration() const
+    {
+        return net.IsClient() ? m_receivedPlacements.epoch : m_placementEpoch;
+    }
     PlayerMotion &Motion() { return m_motion; }
     void StageInput(Detail::MoveIntent _input);
     std::optional<Vec3> PredictedFeet(float _deltaTime);
@@ -49,8 +53,7 @@ class NetworkGame
     Wire::Assembly m_assembly;
     std::map<uint32_t, uint64_t> m_sequences, m_inputs;
     std::map<uint32_t, float> m_inputAge;
-    Detail::MoveIntent m_stagedInput;
-    bool m_hasStagedInput = false, m_jumpPending = false, m_firePending = false;
+    Canis::NetworkInputBuffer<Detail::MoveIntent> m_inputBuffer;
     LocalPrediction m_prediction;
     std::uint64_t m_confirmedRevision = 0;
     double m_confirmedTick = 0;

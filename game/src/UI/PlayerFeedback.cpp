@@ -38,12 +38,22 @@ void PlayerFeedback::OnDeath()
     PlayCue("death", deathSound);
 }
 
+void PlayerFeedback::OnLocalPlayerReady(const LocalPlayer &)
+{
+    m_bindHealth = true;
+}
+
+void PlayerFeedback::OnLocalPlayerLost(const LocalPlayer &)
+{
+    m_bindHealth = true;
+}
+
 void PlayerFeedback::SyncHealth(const Player &_player)
 {
     auto &health = entity.GetComponent<SuperPupUtilities::Helper::Health>();
-    if (m_observedPlayer != _player.id)
+    if (m_bindHealth)
     {
-        m_observedPlayer = _player.id;
+        m_bindHealth = false;
         health.currentHealth = _player.health;
         health.healthChanged.Emit({health.maxHealth, health.currentHealth, 0.f});
     }
@@ -63,9 +73,7 @@ void PlayerFeedback::SyncHealth(const Player &_player)
 
 void PlayerFeedback::Show(const Player *_player, bool _visible)
 {
-    if (!_player)
-        m_observedPlayer = 0;
-    else
+    if (_player)
         SyncHealth(*_player);
 
     const float blind = _player && _player->health > 0 ? _player->blind : 0.f;

@@ -2,6 +2,9 @@ Entities:
 - Entity: 9493840929400657262
   Name: Health pickup
   Active: true
+  HealthPickup:
+    bobHeight: 0.06
+    spinSpeed: 1
   Canis::Transform:
     active: true
     position:

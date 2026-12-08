@@ -1,4 +1,4 @@
-#include <Construction/ConstructionRules.hpp>
+#include <Construction/HealthPickup.hpp>
 #include <Player/MatchHealth.hpp>
 #include <Simulation.hpp>
 
@@ -33,7 +33,7 @@ void Simulation::UpdatePlayer(Player &_player, float _dt)
     MovePlayer(_player, surface, _dt);
     for (auto &block : blocks)
     {
-        ConstructionRules::TryHealthPickup(_player, block);
+        HealthPickup::TryCollect(_player, block);
         ResolveBlock(_player, block, old);
     }
     _player.placementRotation = Remainder(_player.placementRotation + _player.rotateDirection * 70 * _dt, 360.f);

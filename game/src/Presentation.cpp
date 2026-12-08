@@ -21,6 +21,8 @@ using namespace Canis;
 
 bool Presentation::Create()
 {
+    m_localPlayer.Clear();
+    m_localPlayer = {};
     m_camera = nullptr;
     m_previousCountdown = 0;
     auto &scene = m_app.scene;
@@ -58,6 +60,9 @@ bool Presentation::Create()
     // HUD and player are instantiated separately. Connect their runtime instances here.
     const auto hud = m_hudRoot.GetScriptHandle<GameHud>();
     combat->hitConfirmed.Connect(hud, &GameHud::ConfirmHit);
+    const auto playerFeedback = m_hudRoot.GetScriptHandle<PlayerFeedback>();
+    m_localPlayer.ready.Connect(playerFeedback, &PlayerFeedback::OnLocalPlayerReady);
+    m_localPlayer.lost.Connect(playerFeedback, &PlayerFeedback::OnLocalPlayerLost);
     return true;
 }
 
@@ -78,13 +83,14 @@ void Presentation::ActivateMenu(std::string_view _row, std::string_view _directi
 
 void Presentation::Draw(const Simulation &_match, uint32_t _local, const MenuFrame &_menu, bool _showMenu,
                         Vector2 _look, float _deltaTime, PlayerMotion *_motion, bool _guest,
-                        std::optional<Vector3> _predictedFeet, std::optional<Vector3> _latestCameraFeet)
+                        std::uint64_t _placementGeneration, std::optional<Vector3> _predictedFeet, std::optional<Vector3> _latestCameraFeet)
 {
     if (!IsReady())
         return;
 
     const auto local = _match.players.find(_local);
     const Player *player = local != _match.players.end() ? &local->second : nullptr;
+    m_localPlayer.Bind(player ? _local : 0, m_rigRoot);
     const bool visible = !_showMenu;
     const float dt = Clamp(_deltaTime, 0.f, .1f);
     auto &rig = *m_rigRoot.GetScript<PlayerRig>();
@@ -128,15 +134,16 @@ void Presentation::Draw(const Simulation &_match, uint32_t _local, const MenuFra
         builder = *player;
         builder->position = feet;
     }
-    m_rigRoot.GetScript<ConstructionView>()->Show(_match, m_assets, builder ? &*builder : nullptr, _look, dt);
+    m_rigRoot.GetScript<ConstructionView>()->Show(_match, m_assets, builder ? &*builder : nullptr, _look,
+        _placementGeneration, _local, _guest ? NetworkReplicaRole::Guest : NetworkReplicaRole::Authority);
     m_hudRoot.GetScript<PlayerFeedback>()->Show(player, visible);
 
     const int countdown = _match.phase == Phase::Build ? int(Ceil(_match.remaining)) : 0;
     if (countdown != m_previousCountdown && countdown >= 1 && countdown <= 3)
         PlayCue("build-countdown", m_assets.countdownSound);
     m_previousCountdown = countdown;
-    static const std::string emptyNotice;
     const auto *tool = BuildTool();
-    m_hudRoot.GetScript<GameHud>()->Show(_match, player, tool ? tool->Notice() : emptyNotice, visible);
+    const auto &notice = !_menu.notice.empty() || !tool ? _menu.notice : tool->Notice();
+    m_hudRoot.GetScript<GameHud>()->Show(_match, player, notice, visible);
     m_menuRoot.GetScript<MatchMenu>()->Show(_match, _menu, _showMenu);
 }

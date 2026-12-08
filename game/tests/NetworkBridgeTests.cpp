@@ -1,4 +1,5 @@
 #include <Canis/App.hpp>
+#include <Construction/ConstructionRequests.hpp>
 #include <Multiplayer/NetworkGame.hpp>
 #include <algorithm>
 #include <array>
@@ -281,12 +282,218 @@ void CheckRoundTwoCamera()
         });
     });
 }
+void CheckLatePickup()
+{
+    using namespace Canis;
+    using namespace std::chrono_literals;
+    constexpr float step = 1.f / PlayerMotion::tickRate;
+    constexpr auto scene = "assets/native_arena.scene";
+    App app;
+    NetworkGame host(app.GetNetwork());
+    NetworkSession firstSession(app), lateSession(app), afterSession(app);
+    NetworkGame first(firstSession), late(lateSession), after(afterSession);
+    std::array<NetworkGame *, 3> guests{&first, &late, &after};
+    const auto seed = std::chrono::steady_clock::now().time_since_epoch().count();
+    auto port = static_cast<std::uint16_t>(40000 + seed % 20000);
+    for (int attempt = 0; attempt < 16 && !host.net.Host(port, "Host", scene); ++attempt)
+        ++port;
+    assert(host.net.IsHost());
+    assert(first.net.Join("127.0.0.1", port, "First", scene));
+
+    auto waitFor = [&](auto _condition) {
+        for (int attempts = 0; attempts < 1000 && !_condition(); ++attempts)
+        {
+            std::this_thread::sleep_for(1ms);
+            host.net.Update(step);
+            host.Update(step);
+            for (auto *guest : guests)
+            {
+                guest->net.Update(step);
+                guest->Update(step);
+            }
+        }
+        assert(_condition());
+    };
+
+    waitFor([&] { return first.net.GetLocalClientId() && first.state.players.size() == 2; });
+    first.Send("ready", "1");
+    waitFor([&] { return host.state.players.at(first.net.GetLocalClientId()).ready; });
+    host.Send("start");
+    waitFor([&] { return first.state.phase == Phase::Build; });
+
+    Detail::MoveIntent aim;
+    aim.pitch = -.5f;
+    first.StageInput(aim);
+    first.Send(std::string(ConstructionRequests::select.name), ConstructionRequests::select.Encode(5));
+    waitFor([&] {
+        const auto &player = host.state.players.at(first.net.GetLocalClientId());
+        return player.building == 5 && player.input.pitch < -.4f;
+    });
+    first.Send(std::string(ConstructionRequests::place.name), ConstructionRequests::place.Encode());
+    waitFor([&] { return first.state.blocks.size() == 1 && first.state.blocks.front().pickupAvailable; });
+
+    assert(late.net.Join("127.0.0.1", port, "Late", scene));
+    waitFor([&] {
+        return late.net.GetLocalClientId() && late.state.blocks.size() == 1 &&
+               late.state.blocks.front().pickupAvailable;
+    });
+    assert(late.PlacementGeneration() == first.PlacementGeneration());
+    assert(late.state.blocks.front().kind == 5);
+    assert(!late.state.players.contains(late.net.GetLocalClientId()));
+
+    const auto &block = host.state.blocks.front();
+    auto &collector = host.state.players.at(1);
+    collector.position = {block.x, block.y, block.z};
+    collector.health = 25;
+    waitFor([&] { return !late.state.blocks.front().pickupAvailable && late.state.players.at(1).health == 65; });
+    assert(host.state.players.at(1).health == 65);
+
+    assert(after.net.Join("127.0.0.1", port, "After", scene));
+    waitFor([&] {
+        return after.net.GetLocalClientId() && after.state.blocks.size() == 1 &&
+               !after.state.blocks.front().pickupAvailable;
+    });
+    assert(after.state.players.at(1).health == 65);
 }
-int main()
+
+void CheckDepartures(std::uint16_t _relayPort)
+{
+    using namespace Canis;
+    using namespace std::chrono_literals;
+    constexpr float step = 1.f / PlayerMotion::tickRate;
+    constexpr auto scene = "assets/native_arena.scene";
+    App app;
+    NetworkGame host(app.GetNetwork());
+    NetworkSession greenSession(app), blueSession(app), lastSession(app);
+    NetworkGame green(greenSession), blue(blueSession), last(lastSession);
+    std::array<NetworkGame *, 3> guests{&green, &blue, &last};
+    const auto seed = std::chrono::steady_clock::now().time_since_epoch().count();
+    auto port = static_cast<std::uint16_t>(40000 + seed % 20000);
+    if (_relayPort)
+        assert(host.net.HostRelay("127.0.0.1", _relayPort, "Host", scene, 4));
+    else
+        for (int attempt = 0; attempt < 16 && !host.net.Host(port, "Host", scene); ++attempt)
+            ++port;
+    assert(host.net.IsHost());
+
+    auto waitFor = [&](auto _condition) {
+        for (int attempts = 0; attempts < 1500 && !_condition(); ++attempts)
+        {
+            std::this_thread::sleep_for(1ms);
+            host.net.Update(step);
+            host.Update(step);
+            for (auto *guest : guests)
+            {
+                guest->net.Update(step);
+                guest->Update(step);
+            }
+        }
+        assert(_condition());
+    };
+
+    auto join = [&](NetworkGame &_guest, const char *_name, std::size_t _size) {
+        if (_relayPort)
+        {
+            waitFor([&] { return host.net.GetLobbyCode() != 0; });
+            assert(_guest.net.JoinRelay("127.0.0.1", host.net.GetLobbyCode(), _relayPort, _name, scene));
+        }
+        else
+            assert(_guest.net.Join("127.0.0.1", port, _name, scene));
+        waitFor([&] { return _guest.net.GetLocalClientId() && _guest.state.players.size() == _size; });
+    };
+
+    waitFor([&] { return host.state.players.size() == 1; });
+    host.Send("start");
+    waitFor([&] { return host.rejected > 0; });
+    assert(host.state.phase == Phase::Lobby);
+
+    join(last, "Silent guest", 2);
+    waitFor([&] { return last.net.GetPlayers().size() == 2; });
+    const auto silentId = last.net.GetLocalClientId();
+    // Stop pumping the guest, without sending BYE or asking the relay to remove it.
+    for (int i = 0; i < 4; ++i)
+    {
+        std::this_thread::sleep_for(1ms);
+        host.net.Update(step);
+    }
+    host.net.Update(13.f);
+    waitFor([&] { return host.state.players.size() == 1 && last.net.IsOffline(); });
+    const auto &timeoutReason = last.net.GetLastNetworkError();
+    assert(timeoutReason == "You lost connection to the host" ||
+           (!_relayPort && timeoutReason == "Host timed out"));
+    const auto expired = host.net.ConsumeDepartedPlayers();
+    assert(expired.size() == 1 && expired.front().id == silentId);
+    last.Reset();
+
+    join(green, "First green", 2);
+    join(blue, "Second blue", 3);
+    join(last, "Last green", 4);
+    const auto firstId = green.net.GetLocalClientId();
+    const auto lastId = last.net.GetLocalClientId();
+    green.net.Disconnect();
+    waitFor([&] {
+        return host.state.players.size() == 3 && blue.state.players.size() == 3 &&
+               blue.net.GetPlayers().size() == 3;
+    });
+    assert(!host.state.players.contains(firstId) && !blue.state.players.contains(firstId));
+    auto hostDepartures = host.net.ConsumeDepartedPlayers();
+    auto guestDepartures = blue.net.ConsumeDepartedPlayers();
+    assert(hostDepartures.size() == 1 && hostDepartures.front().id == firstId);
+    assert(guestDepartures.size() == 1 && guestDepartures.front().id == firstId);
+
+    auto start = [&] {
+        for (auto *guest : guests)
+            if (guest->net.IsClient())
+                guest->Send("ready", "1");
+        waitFor([&] {
+            return std::ranges::all_of(host.state.players, [](const auto &_row) { return _row.second.ready; });
+        });
+        host.Send("start");
+        waitFor([&] { return blue.state.phase == Phase::Build || blue.state.phase == Phase::Fight; });
+    };
+    start();
+    assert(blue.state.phase == Phase::Build);
+    last.net.Disconnect();
+    waitFor([&] { return blue.state.EndedByForfeit(); });
+    assert(host.state.EndedByForfeit() && host.state.winner == 0 && blue.state.winner == 0);
+    assert(!blue.state.players.contains(lastId) && blue.state.wins[0] == 0);
+
+    host.Send("return");
+    waitFor([&] { return blue.state.phase == Phase::Lobby; });
+    green.Reset();
+    last.Reset();
+    join(green, "Returning green", 3);
+    join(last, "New green", 4);
+    assert(green.net.GetLocalClientId() != firstId);
+    host.state.config.buildSeconds = .1f;
+    start();
+    waitFor([&] { return blue.state.phase == Phase::Fight; });
+
+    Projectile departingMissile;
+    departingMissile.owner = green.net.GetLocalClientId();
+    departingMissile.direction = {0, 0, -1};
+    host.state.projectiles.push_back(departingMissile);
+    green.net.Disconnect();
+    waitFor([&] { return host.state.players.size() == 3 && blue.state.players.size() == 3; });
+    assert(host.state.phase == Phase::Fight && blue.state.phase == Phase::Fight);
+    assert(host.state.projectiles.empty());
+
+    last.net.Disconnect();
+    waitFor([&] { return blue.state.EndedByForfeit(); });
+    assert(blue.state.winner == 0 && blue.state.wins[0] == 0);
+    host.net.Disconnect();
+    waitFor([&] { return blue.net.IsOffline(); });
+    assert(!blue.net.GetLastNetworkError().empty());
+}
+
+}
+int main(int argc, char **argv)
 {
     CheckInterpolation();
     CheckLocalPrediction();
     CheckRoundTwoCamera();
+    CheckLatePickup();
+    CheckDepartures(argc > 1 ? static_cast<std::uint16_t>(std::stoi(argv[1])) : 0);
     Canis::App app;
     auto &net = app.GetNetwork();
     NetworkGame game(net);

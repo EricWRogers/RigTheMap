@@ -1,8 +1,13 @@
 #include <Canis/App.hpp>
+#include <Canis/Components.hpp>
+#include <Canis/Editor.hpp>
+#include <Canis/NetworkPrefabSet.hpp>
+#include <Construction/HealthPickup.hpp>
 #include <Construction/ConstructionTool.hpp>
 #include <Player/PlayerController.hpp>
 #include <Simulation.hpp>
 #include <cmath>
+#include <filesystem>
 #include <iostream>
 #include <limits>
 #include <stdexcept>
@@ -657,6 +662,51 @@ void ConstructionToolEvents()
     CHECK(match.blocks.size() == 1 && player.builds == 0);
 }
 
+void NetworkPickupPrefab()
+{
+    using namespace Canis;
+
+    App app;
+    Editor editor;
+    app.scene.app = &app;
+    app.RegisterDefaults(editor);
+    RegisterHealthPickupScript(app);
+    NetworkPrefabSet pickups;
+
+    const auto root = std::filesystem::path(__FILE__).parent_path().parent_path().parent_path();
+    const NetworkPrefabSpawn spawn{
+        .id = 17,
+        .prefab = {.path = (root / "project/assets/Prefabs/HealthPickup.scene").string()},
+        .position = {2, 4, 6}
+    };
+
+    pickups.Begin(3);
+    auto first = pickups.Spawn(app.scene, spawn, NetworkReplicaRole::Guest, 2);
+    CHECK(first && pickups.Spawn(app.scene, spawn, NetworkReplicaRole::Guest, 2) == first);
+    CHECK(first.GetComponent<NetworkIdentity>().netId == 17);
+    CHECK(!first.GetComponent<NetworkIdentity>().localOwned);
+    CHECK(!first.GetComponent<NetworkIdentity>().replicateTransform);
+    auto *pickup = first.GetScript<HealthPickup>();
+    CHECK(pickup && pickup->available.Value());
+    pickup->Update(.2f);
+    CHECK(first.GetComponent<Transform>().position.y > spawn.position.y);
+
+    int collected = 0;
+    pickup->collected.Connect([&] { ++collected; });
+    pickup->ApplyAvailability(false);
+    pickup->ApplyAvailability(false);
+    CHECK(collected == 1 && !pickup->available.Value());
+    CHECK(pickups.Despawn(17) && !first && !pickups.Find(17));
+
+    pickups.Begin(4);
+    auto second = pickups.Spawn(app.scene, spawn, NetworkReplicaRole::Authority, 1);
+    CHECK(second && second.GetComponent<NetworkIdentity>().localOwned);
+    pickups.Begin(4);
+    CHECK(pickups.Find(17) == second);
+    pickups.Begin(5);
+    CHECK(!second && !pickups.Find(17));
+}
+
 void snapshotValidation()
 {
     Simulation s;
@@ -804,6 +854,7 @@ int main()
         RUN(MapRotation);
         RUN(construction);
         RUN(ConstructionToolEvents);
+        RUN(NetworkPickupPrefab);
         RUN(surfaces);
         RUN(combat);
         RUN(sharks);
