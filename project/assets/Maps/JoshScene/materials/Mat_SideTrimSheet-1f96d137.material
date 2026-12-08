@@ -10,9 +10,9 @@ metallicValue: 1
 specularValue: 0.3
 backFaceCulling: true
 albedo:
-  path: assets/Maps/JoshScene/textures/source-converted/Mat_SideTrimSheet-1f96d137-albedo.png
+  path: assets/Maps/GameScene/textures/source-converted/Mat_SideTrimSheet-1f96d137-albedo.png
 normal:
-  path: assets/Maps/JoshScene/textures/source-converted/Mat_SideTrimSheet-1f96d137-normal.png
+  path: assets/Maps/GameScene/textures/source-converted/Mat_SideTrimSheet-1f96d137-normal.png
 normalScale: 2
 emissionColor:
 - 1
@@ -21,8 +21,8 @@ emissionColor:
 - 1
 emissionIntensity: 1.0
 roughness:
-  path: assets/Maps/JoshScene/textures/source-converted/Mat_SideTrimSheet-1f96d137-roughness-ao.png
+  path: assets/Maps/GameScene/textures/source-converted/Mat_SideTrimSheet-1f96d137-roughness-ao.png
 metallic:
-  path: assets/Maps/JoshScene/textures/source-converted/Mat_SideTrimSheet-1f96d137-metallic.png
+  path: assets/Maps/GameScene/textures/source-converted/Mat_SideTrimSheet-1f96d137-metallic.png
 emission:
-  path: assets/Maps/JoshScene/textures/source-converted/Mat_SideTrimSheet-1f96d137-emission.png
+  path: assets/Maps/GameScene/textures/source-converted/Mat_SideTrimSheet-1f96d137-emission.png

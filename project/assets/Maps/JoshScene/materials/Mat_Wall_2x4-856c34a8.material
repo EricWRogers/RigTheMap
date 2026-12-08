@@ -10,9 +10,9 @@ metallicValue: 1
 specularValue: 0.3
 backFaceCulling: true
 albedo:
-  path: assets/Maps/JoshScene/textures/source-converted/Mat_Wall_2x4-856c34a8-albedo.png
+  path: assets/Maps/GameScene/textures/source-converted/Mat_Wall_2x4-856c34a8-albedo.png
 normal:
-  path: assets/Maps/JoshScene/textures/source-converted/Mat_Wall_2x4-856c34a8-normal.png
+  path: assets/Maps/GameScene/textures/source-converted/Mat_Wall_2x4-856c34a8-normal.png
 normalScale: 1
 emissionColor:
 - 1
@@ -21,8 +21,8 @@ emissionColor:
 - 1
 emissionIntensity: 1.0
 roughness:
-  path: assets/Maps/JoshScene/textures/source-converted/Mat_Wall_2x4-856c34a8-roughness-ao.png
+  path: assets/Maps/GameScene/textures/source-converted/Mat_Wall_2x4-856c34a8-roughness-ao.png
 metallic:
-  path: assets/Maps/JoshScene/textures/source-converted/Mat_Wall_2x4-856c34a8-metallic.png
+  path: assets/Maps/GameScene/textures/source-converted/Mat_Wall_2x4-856c34a8-metallic.png
 emission:
-  path: assets/Maps/JoshScene/textures/source-converted/Mat_Wall_2x4-856c34a8-emission.png
+  path: assets/Maps/GameScene/textures/source-converted/Mat_Floor_1x1-4d3d05ff-emission.png

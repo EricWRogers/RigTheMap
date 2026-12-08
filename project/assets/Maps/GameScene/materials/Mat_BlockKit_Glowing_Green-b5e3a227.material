@@ -17,12 +17,12 @@ emissionColor:
 - 1
 emissionIntensity: 1.0
 albedo:
-  path: assets/Maps/GameScene/textures/source-converted/Mat_BlockKit_Glowing_Green-b5e3a227-albedo.png
+  path: assets/Maps/GameScene/textures/source-converted/Mat_BlockKit_Glowing_Blue-e60250fb-albedo.png
 normal:
-  path: assets/Maps/GameScene/textures/source-converted/Mat_BlockKit_Glowing_Green-b5e3a227-normal.png
+  path: assets/Maps/GameScene/textures/source-converted/Mat_BlockKit_Glowing_Blue-e60250fb-normal.png
 roughness:
-  path: assets/Maps/GameScene/textures/source-converted/Mat_BlockKit_Glowing_Green-b5e3a227-roughness-ao.png
+  path: assets/Maps/GameScene/textures/source-converted/Mat_BlockKit_Glowing_Blue-e60250fb-roughness-ao.png
 metallic:
-  path: assets/Maps/GameScene/textures/source-converted/Mat_BlockKit_Glowing_Green-b5e3a227-metallic.png
+  path: assets/Maps/GameScene/textures/source-converted/Mat_BlockKit_Glowing_Blue-e60250fb-metallic.png
 emission:
   path: assets/Maps/GameScene/textures/source-converted/Mat_BlockKit_Glowing_Green-b5e3a227-emission.png

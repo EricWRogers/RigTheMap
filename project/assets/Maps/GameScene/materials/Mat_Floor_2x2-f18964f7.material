@@ -12,7 +12,7 @@ backFaceCulling: true
 albedo:
   path: assets/Maps/GameScene/textures/source-converted/Mat_Floor_2x2-f18964f7-albedo.png
 normal:
-  path: assets/Maps/GameScene/textures/source-converted/Mat_Floor_2x2-f18964f7-normal.png
+  path: assets/Maps/GameScene/textures/source-converted/Mat_Floor_1x1-4d3d05ff-normal.png
 normalScale: 1
 emissionColor:
 - 1
@@ -23,6 +23,6 @@ emissionIntensity: 1.0
 roughness:
   path: assets/Maps/GameScene/textures/source-converted/Mat_Floor_2x2-f18964f7-roughness-ao.png
 metallic:
-  path: assets/Maps/GameScene/textures/source-converted/Mat_Floor_2x2-f18964f7-metallic.png
+  path: assets/Maps/GameScene/textures/source-converted/Mat_Floor_1x1-4d3d05ff-metallic.png
 emission:
-  path: assets/Maps/GameScene/textures/source-converted/Mat_Floor_2x2-f18964f7-emission.png
+  path: assets/Maps/GameScene/textures/source-converted/Mat_Floor_1x1-4d3d05ff-emission.png

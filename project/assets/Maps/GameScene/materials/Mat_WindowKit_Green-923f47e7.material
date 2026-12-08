@@ -19,10 +19,10 @@ emissionIntensity: 1.3679883480072021
 albedo:
   path: assets/Maps/GameScene/textures/source-converted/Mat_WindowKit_Green-923f47e7-albedo.png
 normal:
-  path: assets/Maps/GameScene/textures/source-converted/Mat_WindowKit_Green-923f47e7-normal.png
+  path: assets/Maps/GameScene/textures/source-converted/Mat_WindowKit-947680b2-normal.png
 roughness:
-  path: assets/Maps/GameScene/textures/source-converted/Mat_WindowKit_Green-923f47e7-roughness-ao.png
+  path: assets/Maps/GameScene/textures/source-converted/Mat_WindowKit-947680b2-roughness-ao.png
 metallic:
-  path: assets/Maps/GameScene/textures/source-converted/Mat_WindowKit_Green-923f47e7-metallic.png
+  path: assets/Maps/GameScene/textures/source-converted/Mat_WindowKit-947680b2-metallic.png
 emission:
   path: assets/Maps/GameScene/textures/source-converted/Mat_WindowKit_Green-923f47e7-emission.png

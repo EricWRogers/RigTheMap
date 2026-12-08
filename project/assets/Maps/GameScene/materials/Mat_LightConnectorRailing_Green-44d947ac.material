@@ -17,12 +17,12 @@ emissionColor:
 - 1
 emissionIntensity: 1.0907647609710693
 albedo:
-  path: assets/Maps/GameScene/textures/source-converted/Mat_LightConnectorRailing_Green-44d947ac-albedo.png
+  path: assets/Maps/GameScene/textures/source-converted/Mat_LightConnectorRailing-1a78f62f-albedo.png
 normal:
-  path: assets/Maps/GameScene/textures/source-converted/Mat_LightConnectorRailing_Green-44d947ac-normal.png
+  path: assets/Maps/GameScene/textures/source-converted/Mat_LightConnectorRailing-1a78f62f-normal.png
 roughness:
-  path: assets/Maps/GameScene/textures/source-converted/Mat_LightConnectorRailing_Green-44d947ac-roughness-ao.png
+  path: assets/Maps/GameScene/textures/source-converted/Mat_LightConnectorRailing-1a78f62f-roughness-ao.png
 metallic:
-  path: assets/Maps/GameScene/textures/source-converted/Mat_LightConnectorRailing_Green-44d947ac-metallic.png
+  path: assets/Maps/GameScene/textures/source-converted/Mat_LightConnectorRailing-1a78f62f-metallic.png
 emission:
   path: assets/Maps/GameScene/textures/source-converted/Mat_LightConnectorRailing_Green-44d947ac-emission.png

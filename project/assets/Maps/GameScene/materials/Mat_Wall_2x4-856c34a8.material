@@ -25,4 +25,4 @@ roughness:
 metallic:
   path: assets/Maps/GameScene/textures/source-converted/Mat_Wall_2x4-856c34a8-metallic.png
 emission:
-  path: assets/Maps/GameScene/textures/source-converted/Mat_Wall_2x4-856c34a8-emission.png
+  path: assets/Maps/GameScene/textures/source-converted/Mat_Floor_1x1-4d3d05ff-emission.png
