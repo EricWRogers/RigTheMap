@@ -98,9 +98,12 @@ void Presentation::Draw(const Simulation &_match, uint32_t _local, const MenuFra
     auto &window = m_app.scene.GetWindow();
     const bool fitWidth = window.GetScreenWidth() / 1280.f < window.GetScreenHeight() / 720.f;
     for (auto root : {m_hudRoot, m_menuRoot})
-        root.GetComponent<Canvas>().scaleMode = fitWidth
-            ? CanvasScaleMode::SCALE_WITH_SCREEN_WIDTH
-            : CanvasScaleMode::SCALE_WITH_SCREEN_HEIGHT;
+    {
+        auto &canvas = root.GetComponent<Canvas>();
+        if (canvas.scaleMode != CanvasScaleMode::SCALE_TO_FIT_SCREEN)
+            canvas.scaleMode = fitWidth ? CanvasScaleMode::SCALE_WITH_SCREEN_WIDTH
+                                        : CanvasScaleMode::SCALE_WITH_SCREEN_HEIGHT;
+    }
 
     if (_motion)
         _motion->Advance(dt);
