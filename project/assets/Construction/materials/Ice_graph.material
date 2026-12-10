@@ -1,0 +1,5 @@
+shader:
+  path: assets/Construction/materials/Ice.shadergraph
+# Canis uses material tint alpha to select the transparent draw pass.
+color: [1, 1, 1, 0.998]
+backFaceCulling: true

@@ -1,0 +1,553 @@
+# Based on the Unity IceShader and tuned against the RigTheMap Ice prefab reference.
+nextNodeId: 89
+nextPropertyId: 14
+outputColor: {node: 88, slot: value}
+outputAlpha: {node: 74, slot: value}
+properties:
+  - id: 1
+    name: Dark Ice
+    type: color
+    colorValue: [0.4, 0.55, 0.87, 1]
+  - id: 2
+    name: Ice Color
+    type: color
+    colorValue: [0.55, 0.72, 1, 1]
+  - id: 3
+    name: Noise Scale
+    type: float
+    floatValue: -3.9
+  - id: 4
+    name: Crack Scale
+    type: float
+    floatValue: 15.73
+  - id: 5
+    name: Crack Strength
+    type: float
+    floatValue: 0.06
+  - id: 6
+    name: Crack Color
+    type: color
+    colorValue: [0.15, 0.29, 0.55, 1]
+  - id: 7
+    name: Rim Strength
+    type: float
+    floatValue: 3.4
+  - id: 8
+    name: Rim Color
+    type: color
+    colorValue: [0.81, 0.96, 1, 1]
+  - id: 9
+    name: Transparency
+    type: float
+    floatValue: 1.01
+  - id: 10
+    name: Gloss Strength
+    type: float
+    floatValue: 0.85
+  - id: 11
+    name: Highlight Power
+    type: float
+    floatValue: 28
+  - id: 12
+    name: Reflection Roughness
+    type: float
+    floatValue: 0.19
+  - id: 13
+    name: Environment Reflectance
+    type: float
+    floatValue: 0.22
+nodes:
+  - id: 1
+    type: UV
+    position: [0, 450]
+  - id: 2
+    type: Property
+    position: [0, -580]
+    title: Noise Scale
+    propertyId: 3
+    propertyType: float
+  - id: 3
+    type: Float
+    position: [0, -390]
+    title: Frost Frequency
+    floatValue: 2.5
+  - id: 4
+    type: Multiply
+    position: [320, -580]
+    title: Frost Scale
+    inputA: {node: 2, slot: value}
+    inputB: {node: 3, slot: value}
+  - id: 5
+    type: Multiply
+    position: [640, -580]
+    title: Frost UV
+    inputA: {node: 1, slot: uv}
+    inputB: {node: 4, slot: value}
+  - id: 6
+    type: ValueNoise
+    position: [960, -580]
+    title: Frost Variation
+    inputUV: {node: 5, slot: value}
+  - id: 7
+    type: Property
+    position: [2560, -960]
+    title: Dark Ice
+    propertyId: 1
+    propertyType: color
+  - id: 8
+    type: Property
+    position: [2560, -760]
+    title: Ice Color
+    propertyId: 2
+    propertyType: color
+  - id: 9
+    type: Property
+    position: [0, 40]
+    title: Crack Scale
+    propertyId: 4
+    propertyType: float
+  - id: 10
+    type: Multiply
+    position: [320, 40]
+    title: Crack UV
+    inputA: {node: 1, slot: uv}
+    inputB: {node: 9, slot: value}
+  - id: 11
+    type: Float
+    position: [320, 500]
+    title: Fracture Detail Frequency
+    floatValue: 3
+  - id: 12
+    type: Multiply
+    position: [640, 500]
+    title: Fracture Detail UV
+    inputA: {node: 10, slot: value}
+    inputB: {node: 11, slot: value}
+  - id: 13
+    type: ValueNoise
+    position: [960, 500]
+    title: Fracture Variation
+    inputUV: {node: 12, slot: value}
+  - id: 14
+    type: Vector2
+    position: [960, 280]
+    title: Fracture Warp
+    vec2Value: [0.12, -0.095]
+  - id: 15
+    type: Multiply
+    position: [1280, 280]
+    title: Warp Amount
+    inputA: {node: 13, slot: value}
+    inputB: {node: 14, slot: value}
+  - id: 16
+    type: Add
+    position: [1600, 40]
+    title: Warped Crack UV
+    inputA: {node: 10, slot: value}
+    inputB: {node: 15, slot: value}
+  - id: 17
+    type: VoronoiNoise
+    position: [1920, 40]
+    title: Ice Cell Edges
+    inputUV: {node: 16, slot: value}
+  - id: 18
+    type: Float
+    position: [1920, -355]
+    title: Cell Tint Weight
+    floatValue: 0.34
+  - id: 19
+    type: Lerp
+    position: [2240, -580]
+    title: Frost and Cell Tint
+    inputA: {node: 6, slot: value}
+    inputB: {node: 17, slot: value}
+    inputT: {node: 18, slot: value}
+  - id: 20
+    type: Posterize
+    position: [2560, -530]
+    title: Blue Ice Facets
+    inputA: {node: 19, slot: value}
+    floatValue: 9
+  - id: 21
+    type: Lerp
+    position: [2880, -580]
+    title: Blue Ice
+    inputA: {node: 7, slot: color}
+    inputB: {node: 8, slot: color}
+    inputT: {node: 20, slot: value}
+  - id: 22
+    type: Float
+    position: [2240, 40]
+    title: Crack Threshold
+    floatValue: 0.8
+  - id: 23
+    type: Float
+    position: [2560, 260]
+    title: Crack Sharpness
+    floatValue: 6
+  - id: 24
+    type: Subtract
+    position: [2560, 40]
+    title: Narrow the Crack
+    inputA: {node: 17, slot: value}
+    inputB: {node: 22, slot: value}
+  - id: 25
+    type: Multiply
+    position: [2880, 40]
+    title: Sharpen the Crack
+    inputA: {node: 24, slot: value}
+    inputB: {node: 23, slot: value}
+  - id: 26
+    type: Saturate
+    position: [3200, 40]
+    title: Crack Mask
+    inputA: {node: 25, slot: value}
+  - id: 27
+    type: Vector2
+    position: [1600, 710]
+    title: Ice Bevel Offset
+    vec2Value: [0.041, -0.031]
+  - id: 28
+    type: Add
+    position: [1920, 500]
+    title: Offset Crack UV
+    inputA: {node: 16, slot: value}
+    inputB: {node: 27, slot: value}
+  - id: 29
+    type: VoronoiNoise
+    position: [2240, 500]
+    title: Offset Cell Edges
+    inputUV: {node: 28, slot: value}
+  - id: 30
+    type: Subtract
+    position: [2560, 500]
+    title: Narrow the Crack
+    inputA: {node: 29, slot: value}
+    inputB: {node: 22, slot: value}
+  - id: 31
+    type: Multiply
+    position: [2880, 500]
+    title: Sharpen the Crack
+    inputA: {node: 30, slot: value}
+    inputB: {node: 23, slot: value}
+  - id: 32
+    type: Saturate
+    position: [3200, 500]
+    title: Crack Mask
+    inputA: {node: 31, slot: value}
+  - id: 33
+    type: Property
+    position: [2560, 950]
+    title: Crack Strength
+    propertyId: 5
+    propertyType: float
+  - id: 34
+    type: Float
+    position: [2560, 1130]
+    title: Crack Contrast
+    floatValue: 12
+  - id: 35
+    type: Multiply
+    position: [2880, 950]
+    title: Crack Contrast
+    inputA: {node: 33, slot: value}
+    inputB: {node: 34, slot: value}
+  - id: 36
+    type: Float
+    position: [960, 920]
+    title: Fracture Breakup Threshold
+    floatValue: 0.25
+  - id: 37
+    type: Subtract
+    position: [1280, 710]
+    title: Variable Fracture
+    inputA: {node: 13, slot: value}
+    inputB: {node: 36, slot: value}
+  - id: 38
+    type: Float
+    position: [1280, 920]
+    title: Fracture Breakup Contrast
+    floatValue: 3.25
+  - id: 39
+    type: Multiply
+    position: [1600, 920]
+    title: Fracture Breakup
+    inputA: {node: 37, slot: value}
+    inputB: {node: 38, slot: value}
+  - id: 40
+    type: Saturate
+    position: [1920, 920]
+    title: Intermittent Fractures
+    inputA: {node: 39, slot: value}
+  - id: 41
+    type: Multiply
+    position: [3200, 950]
+    title: Fracture Intensity
+    inputA: {node: 35, slot: value}
+    inputB: {node: 40, slot: value}
+  - id: 42
+    type: Multiply
+    position: [3520, 40]
+    inputA: {node: 26, slot: value}
+    inputB: {node: 41, slot: value}
+  - id: 43
+    type: Saturate
+    position: [3840, 40]
+    title: Dark Crack Blend
+    inputA: {node: 42, slot: value}
+  - id: 44
+    type: Property
+    position: [3840, -300]
+    title: Crack Color
+    propertyId: 6
+    propertyType: color
+  - id: 45
+    type: Lerp
+    position: [4160, -580]
+    title: Blue Ice with Cracks
+    inputA: {node: 21, slot: value}
+    inputB: {node: 44, slot: color}
+    inputT: {node: 43, slot: value}
+  - id: 46
+    type: Subtract
+    position: [3520, 500]
+    inputA: {node: 32, slot: value}
+    inputB: {node: 26, slot: value}
+  - id: 47
+    type: Saturate
+    position: [3840, 500]
+    title: Lit Crack Edge
+    inputA: {node: 46, slot: value}
+  - id: 48
+    type: Multiply
+    position: [4160, 500]
+    inputA: {node: 47, slot: value}
+    inputB: {node: 41, slot: value}
+  - id: 49
+    type: Saturate
+    position: [4480, 500]
+    title: Crack Highlights
+    inputA: {node: 48, slot: value}
+  - id: 50
+    type: Property
+    position: [4480, 110]
+    title: Rim Color
+    propertyId: 8
+    propertyType: color
+  - id: 51
+    type: Lerp
+    position: [4800, -580]
+    title: Ice with Crack Highlights
+    inputA: {node: 45, slot: value}
+    inputB: {node: 50, slot: color}
+    inputT: {node: 49, slot: value}
+  - id: 52
+    type: Vector2
+    position: [320, 1470]
+    title: UV Center
+    vec2Value: [0.5, 0.5]
+  - id: 53
+    type: Difference
+    position: [640, 1470]
+    title: Distance from UV Center
+    inputA: {node: 1, slot: uv}
+    inputB: {node: 52, slot: value}
+  - id: 54
+    type: Float
+    position: [640, 1700]
+    title: Rim Start
+    floatValue: 0.463
+  - id: 55
+    type: Subtract
+    position: [960, 1470]
+    title: Outer Rim
+    inputA: {node: 53, slot: value}
+    inputB: {node: 54, slot: value}
+  - id: 56
+    type: Float
+    position: [960, 1700]
+    title: Rim Falloff
+    floatValue: 27
+  - id: 57
+    type: Multiply
+    position: [1280, 1470]
+    title: Rim Width
+    inputA: {node: 55, slot: value}
+    inputB: {node: 56, slot: value}
+  - id: 58
+    type: Saturate
+    position: [1600, 1470]
+    title: Rim on Each Axis
+    inputA: {node: 57, slot: value}
+  - id: 59
+    type: Vector2
+    position: [1600, 1700]
+    title: Both UV Axes
+    vec2Value: [1, 1]
+  - id: 60
+    type: Dot
+    position: [1920, 1470]
+    title: Ice Perimeter
+    inputA: {node: 58, slot: value}
+    inputB: {node: 59, slot: value}
+  - id: 61
+    type: Fresnel
+    position: [1920, 1980]
+    title: View-Angle Fresnel
+    floatValue: 3
+  - id: 62
+    type: Add
+    position: [2240, 1470]
+    title: Perimeter and Fresnel
+    inputA: {node: 60, slot: value}
+    inputB: {node: 61, slot: value}
+  - id: 63
+    type: Property
+    position: [2240, 1700]
+    title: Rim Strength
+    propertyId: 7
+    propertyType: float
+  - id: 64
+    type: Multiply
+    position: [2560, 1470]
+    title: Rim Strength
+    inputA: {node: 62, slot: value}
+    inputB: {node: 63, slot: value}
+  - id: 65
+    type: Float
+    position: [2560, 1700]
+    title: Rim Blend Weight
+    floatValue: 0.28
+  - id: 66
+    type: Multiply
+    position: [2880, 1470]
+    inputA: {node: 64, slot: value}
+    inputB: {node: 65, slot: value}
+  - id: 67
+    type: Saturate
+    position: [3200, 1470]
+    title: Pale Rim Blend
+    inputA: {node: 66, slot: value}
+  - id: 68
+    type: Float
+    position: [4480, -970]
+    title: Point Light Softness
+    floatValue: 1
+  - id: 69
+    type: ToonLighting
+    position: [4800, -970]
+    title: Scene Lighting
+    floatValue: 128
+    inputT: {node: 68, slot: value}
+  - id: 70
+    type: Multiply
+    position: [5120, -580]
+    title: Lit Ice
+    inputA: {node: 51, slot: value}
+    inputB: {node: 69, slot: value}
+  - id: 71
+    type: Lerp
+    position: [5440, -580]
+    title: Ice with Pale Rim
+    inputA: {node: 84, slot: value}
+    inputB: {node: 50, slot: color}
+    inputT: {node: 67, slot: value}
+  - id: 72
+    type: OneMinus
+    position: [2560, 1980]
+    title: View-Angle Opacity
+    inputA: {node: 61, slot: value}
+  - id: 73
+    type: Property
+    position: [2560, 2190]
+    title: Transparency
+    propertyId: 9
+    propertyType: float
+  - id: 74
+    type: Multiply
+    position: [3520, 1980]
+    title: Ice Opacity
+    inputA: {node: 82, slot: value}
+    inputB: {node: 73, slot: value}
+  - id: 75
+    type: Preview
+    position: [6400, -240]
+    inputA: {node: 88, slot: value}
+    previewMesh: custom
+    previewModelPath: assets/Construction/models/Ice.gltf
+  - id: 76
+    type: Property
+    position: [4480, -1370]
+    propertyId: 11
+    propertyType: float
+    title: Highlight Power
+  - id: 77
+    type: SpecularLighting
+    position: [4800, -1370]
+    floatValue: 28
+    inputB: {node: 76, slot: value}
+  - id: 78
+    type: Property
+    position: [4800, -1170]
+    propertyId: 10
+    propertyType: float
+    title: Gloss Strength
+  - id: 79
+    type: Multiply
+    position: [5120, -1370]
+    inputA: {node: 77, slot: color}
+    inputB: {node: 78, slot: value}
+    title: Gloss Highlights
+  - id: 80
+    type: Add
+    position: [5760, -580]
+    inputA: {node: 71, slot: value}
+    inputB: {node: 79, slot: value}
+    title: Glossy Ice
+  - id: 81
+    type: Float
+    position: [2560, 2410]
+    floatValue: 0.72
+    title: Minimum Angle Opacity Factor
+  - id: 82
+    type: Lerp
+    position: [3200, 1980]
+    inputA: {node: 81, slot: value}
+    inputT: {node: 72, slot: value}
+    title: Grazing-Angle Opacity
+  - id: 83
+    type: Float
+    position: [4800, -342]
+    floatValue: 0.28
+    title: Shaded Ice Tint Weight
+  - id: 84
+    type: Lerp
+    position: [5120, -340]
+    inputA: {node: 70, slot: value}
+    inputB: {node: 51, slot: value}
+    inputT: {node: 83, slot: value}
+    title: Ice Tint in Shade
+  - id: 85
+    type: Property
+    position: [5440, -1760]
+    propertyId: 12
+    propertyType: float
+    title: Reflection Roughness
+  - id: 86
+    type: Property
+    position: [5440, -1570]
+    propertyId: 13
+    propertyType: float
+    title: Environment Reflectance
+  - id: 87
+    type: ProbeReflection
+    position: [5760, -1760]
+    floatValue: 0.19
+    inputB: {node: 85, slot: value}
+    inputT: {node: 86, slot: value}
+  - id: 88
+    type: Add
+    position: [6080, -580]
+    inputA: {node: 80, slot: value}
+    inputB: {node: 87, slot: color}
+    title: Ice with Environment Reflections

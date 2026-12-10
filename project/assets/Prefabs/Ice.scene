@@ -20,6 +20,7 @@ Entities:
     parent: 0
     children: []
   Canis::Model:
+    castShadow: false
     ModelAsset:
       uuid: 12015098893243305792
   Canis::Material:

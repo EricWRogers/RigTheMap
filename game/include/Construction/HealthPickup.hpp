@@ -1,15 +1,15 @@
 #pragma once
 
-#include <Canis/NetworkBehaviour.hpp>
+#include <Canis/NetworkEntity.hpp>
 #include <Canis/Math.hpp>
 
 struct Block;
 struct Player;
 
-class HealthPickup : public Canis::NetworkBehaviour
+class HealthPickup : public Canis::NetworkEntity
 {
   public:
-    using Canis::NetworkBehaviour::NetworkBehaviour;
+    using Canis::NetworkEntity::NetworkEntity;
     static constexpr const char *ScriptName = "HealthPickup";
 
     CANIS_EDITOR_EXPORT float bobHeight = .06f;
