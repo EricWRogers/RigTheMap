@@ -59,6 +59,24 @@ Environment:
       SpecularIntensity: 1
       NearClip: 0.15
       FarClip: 160
+    - Enabled: true
+      CachePath: assets/Maps/GameScene/baked/probe-west-lane.probe
+      Position: [-26, 2.2, 13.5]
+      HalfExtents: [5, 2.1, 18]
+      BlendDistance: 2
+      DiffuseIntensity: 0.1
+      SpecularIntensity: 1
+      NearClip: 0.15
+      FarClip: 160
+    - Enabled: true
+      CachePath: assets/Maps/GameScene/baked/probe-east-lane.probe
+      Position: [21, 2.2, 13.5]
+      HalfExtents: [4.4, 2.1, 18]
+      BlendDistance: 2
+      DiffuseIntensity: 0.1
+      SpecularIntensity: 1
+      NearClip: 0.15
+      FarClip: 160
 Entities:
   - Entity: 12804190600081533331
     Name: Match scene

@@ -18,16 +18,32 @@ Environment:
     Occlusion: true
   LightingProbes:
     - Enabled: true
-      Position:
-        - 1.9
-        - 1.89
-        - -5.391
-      HalfExtents:
-        - 12
-        - 12
-        - 12
-      DiffuseIntensity: 0.2
+      CachePath: assets/Maps/IFestMap1/baked/probe-center.probe
+      Position: [-5.35, 5.5, 18]
+      HalfExtents: [20, 7, 20]
+      BlendDistance: 3
+      DiffuseIntensity: 0.1
       SpecularIntensity: 1
+      NearClip: 0.15
+      FarClip: 160
+    - Enabled: true
+      CachePath: assets/Maps/IFestMap1/baked/probe-blue-approach.probe
+      Position: [-13, 4, 47]
+      HalfExtents: [25, 6, 17]
+      BlendDistance: 3
+      DiffuseIntensity: 0.1
+      SpecularIntensity: 1
+      NearClip: 0.15
+      FarClip: 160
+    - Enabled: true
+      CachePath: assets/Maps/IFestMap1/baked/probe-green-approach.probe
+      Position: [2, 4, -19]
+      HalfExtents: [30, 6, 17]
+      BlendDistance: 3
+      DiffuseIntensity: 0.1
+      SpecularIntensity: 1
+      NearClip: 0.15
+      FarClip: 160
 Entities:
   - Entity: 12804190600081533331
     Name: Match scene
